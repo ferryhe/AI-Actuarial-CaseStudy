@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "timezone": "America/New_York",
+  "last_run": null,
+  "sources": [
+    {
+      "id": "iaa-case-studies",
+      "name": "IAA Actuarial AI Case Studies",
+      "kind": "github",
+      "url": "https://github.com/IAA-AITF/Actuarial-AI-Case-Studies",
+      "region": "Global",
+      "topic": "Case study",
+      "summary": "A public catalog of actuarial AI examples, including insurance claims, computer vision, and multi-agent workflows."
+    },
+    {
+      "id": "iaa-ai-tools",
+      "name": "IAA AI Tools for Actuaries",
+      "kind": "github",
+      "url": "https://github.com/IAA-AITF/AI-Tools-for-Actuaries",
+      "region": "Global",
+      "topic": "Tooling",
+      "summary": "Practical tutorials and code for using AI in actuarial workflows, including document conversion and LLM integrations."
+    },
+    {
+      "id": "iaa-organization-profile",
+      "name": "IAA-AITF Organization Profile",
+      "kind": "github",
+      "url": "https://github.com/IAA-AITF",
+      "region": "Global",
+      "topic": "Education",
+      "summary": "Organization-level guidance, repository listings, and contribution links."
+    },
+    {
+      "id": "actuarial-data-science-tutorials",
+      "name": "Actuarial Data Science Tutorials",
+      "kind": "github",
+      "url": "https://github.com/actuarial-data-science/Tutorials",
+      "region": "Global",
+      "topic": "Case study",
+      "summary": "Open code and data for tutorials on actuarial pricing, mortality, natural language processing, and model calibration."
+    },
+    {
+      "id": "soa-bulletin",
+      "name": "SOA Actuarial Intelligence Bulletin",
+      "kind": "web",
+      "url": "https://www.soa.org/resources/research-reports/2025/research-ai-bulletin/",
+      "region": "North America",
+      "topic": "Research",
+      "summary": "The Society of Actuaries periodical on AI applications, tools, and professional practice."
+    },
+    {
+      "id": "soa-research",
+      "name": "SOA Innovation & Technology Research",
+      "kind": "web",
+      "url": "https://www.soa.org/programs/act-innov-tech/research/",
+      "region": "North America",
+      "topic": "Research",
+      "summary": "Research from the SOA strategic program, filtered for actuarial AI or machine-learning work."
+    },
+    {
+      "id": "cas-ai",
+      "name": "CAS AI Tools and Resources",
+      "kind": "web",
+      "url": "https://www.casact.org/publications-research/research/ai-tools-and-resources",
+      "region": "North America",
+      "topic": "Education",
+      "summary": "The Casualty Actuarial Society’s AI primer, research news, and resources for property and casualty actuaries."
+    },
+    {
+      "id": "aae-european-actuary",
+      "name": "The European Actuary",
+      "kind": "web",
+      "url": "https://actuary.eu/category/tea/",
+      "region": "Europe",
+      "topic": "Research",
+      "summary": "Actuarial Association of Europe magazine and a source of European actuarial AI perspectives. New issues enter the local review queue."
+    },
+    {
+      "id": "actuaries-institute-au",
+      "name": "Actuaries Institute Data Science and AI",
+      "kind": "web",
+      "url": "https://www.actuaries.asn.au/practice-areas/data-science-ai",
+      "region": "Asia-Pacific",
+      "topic": "Education",
+      "summary": "Australian Actuaries Institute articles and practice resources on AI and data science."
+    }
+  ],
+  "topics": [
+    "Case study",
+    "Tooling",
+    "Research",
+    "Governance",
+    "Education"
+  ],
+  "events": [
+    {
+      "source": "iaa-case-studies",
+      "title": "Using LLM-extracted features to predict claim costs",
+      "url": "https://github.com/IAA-AITF/Actuarial-AI-Case-Studies/tree/main/case-studies/2025/claim_cost_prediction_with_LLM-extracted_features",
+      "observed_on": "2026-12-07",
+      "publication_label": "2025 case study",
+      "topic": "Case study",
+      "kind": "Catalog highlight",
+      "summary": "An IAA catalog example combines text-derived features with claims severity modeling. A replication should compare against a structured-data baseline and check for leakage."
+    },
+    {
+      "source": "actuarial-data-science-tutorials",
+      "title": "Open actuarial machine-learning tutorials",
+      "url": "https://github.com/actuarial-data-science/Tutorials",
+      "observed_on": "2026-12-07",
+      "topic": "Case study",
+      "kind": "Catalog highlight",
+      "summary": "The repository pairs code and data with work on motor claims, recurrent mortality models, claims text, and calibration. Several tutorials offer starting points for reproducing published actuarial methods."
+    },
+    {
+      "source": "iaa-ai-tools",
+      "title": "Document-to-Markdown toolkit for actuaries",
+      "url": "https://github.com/IAA-AITF/AI-Tools-for-Actuaries/tree/main/tutorials-and-guides/doc_to_md",
+      "observed_on": "2026-12-07",
+      "topic": "Tooling",
+      "kind": "Catalog highlight",
+      "summary": "The IAA tutorial illustrates a document ingestion workflow for scans, PDFs, and Office files. It includes OCR options and benchmarking code for assessing conversion quality."
+    },
+    {
+      "source": "aae-european-actuary",
+      "title": "The European Actuary features algorithmic fairness",
+      "url": "https://actuary.eu/new-edition-of-the-european-actuary-issue-48-december-2026",
+      "observed_on": "2026-12-07",
+      "publication_label": "December 2026",
+      "topic": "Governance",
+      "kind": "Publication",
+      "summary": "Issue 48 features an article on actuarial responsibilities around bias, discrimination, and fairness in AI."
+    },
+    {
+      "source": "soa-research",
+      "title": "SOA and MIT release interviews on AI risks in actuarial work",
+      "url": "https://www.soa.org/resources/research-reports/2026/ai-risks-actuarial-profession",
+      "observed_on": "2026-12-07",
+      "published_on": "2026-12-01",
+      "topic": "Governance",
+      "kind": "Research report",
+      "summary": "The first MIT FutureTech Foresight report draws on interviews with actuarial leaders about AI adoption, oversight and skills. The interviews frame questions for governance and training, with a broader survey planned."
+    },
+    {
+      "source": "actuaries-institute-au",
+      "title": "Evaluating AI output as a core actuarial skill",
+      "url": "https://www.actuaries.asn.au/research-analysis/actuarial-judgement-ai-evaluation",
+      "observed_on": "2026-12-07",
+      "published_on": "2026-11-16",
+      "topic": "Education",
+      "kind": "Practice perspective",
+      "summary": "Fei Huang argues that evaluating AI output is becoming central to actuarial work and discusses how education and industry can build that skill."
+    },
+    {
+      "source": "soa-bulletin",
+      "title": "November Actuarial Intelligence Bulletin",
+      "url": "https://www.soa.org/globalassets/assets/files/resources/research-report/2026/2026-11-ait170.pdf",
+      "observed_on": "2026-12-07",
+      "publication_label": "November 2026",
+      "topic": "Research",
+      "kind": "Publication",
+      "summary": "The November issue covers approaches to AI governance, hallucination testing and legacy code migration. It is a resource for teams deciding how to test and supervise AI-assisted work."
+    },
+    {
+      "source": "cas-ai",
+      "title": "CAS AI Primer adds agentic AI and reserving guidance",
+      "url": "https://www.casact.org/article/second-edition-cas-ai-primer-now-available",
+      "observed_on": "2026-12-07",
+      "published_on": "2026-07-27",
+      "topic": "Education",
+      "kind": "Practice guidance",
+      "summary": "The second edition expands coverage of model customization and agentic AI. It illustrates how AI could fit into a reserving workflow and discusses validation and professional judgement."
+    },
+    {
+      "source": "aae-european-actuary",
+      "title": "European Actuary highlights the IAA open case study repositories",
+      "url": "https://actuary.eu/iaa-ai-task-force-github-repositories-on-case-studies-and-tools",
+      "observed_on": "2026-12-07",
+      "publication_label": "June 2026",
+      "topic": "Education",
+      "kind": "Publication",
+      "summary": "The June edition introduces the IAA’s case studies and tools repositories and calls for examples from European practitioners."
+    }
+  ],
+  "quarters": {
+    "2026-Q4": [
+      "https://actuary.eu/new-edition-of-the-european-actuary-issue-48-december-2026",
+      "https://www.soa.org/resources/research-reports/2026/ai-risks-actuarial-profession",
+      "https://www.actuaries.asn.au/research-analysis/actuarial-judgement-ai-evaluation",
+      "https://www.soa.org/globalassets/assets/files/resources/research-report/2026/2026-11-ait170.pdf"
+    ],
+    "2026-Q3": [
+      "https://www.casact.org/article/second-edition-cas-ai-primer-now-available"
+    ],
+    "2026-Q2": [
+      "https://actuary.eu/iaa-ai-task-force-github-repositories-on-case-studies-and-tools"
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Track actuarial AI case studies, public repositories, and research through daily and weekly updates.">
+  <meta name="theme-color" content="#f4f6f1">
+  <title>Actuarial AI Monitor</title>
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#updates">Skip to updates</a>
+  <header class="topbar">
+    <div class="shell topbar-content">
+      <a href="./" class="brand" aria-label="Actuarial AI Monitor home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Actuarial AI Monitor</a>
+      <nav aria-label="Site navigation">
+        <a href="?view=daily#updates" data-view="daily">Updates</a>
+        <a href="?view=sources#updates" data-view="sources">Sources</a>
+        <a href="?view=radar#updates" data-view="radar">Quarterly Radar</a>
+      </nav>
+      <a class="utility" href="https://github.com/ferryhe/AI-Actuarial-CaseStudy">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">Actuarial AI<br><em>across the globe</em></h1>
+        <p>Follow new case studies, code, and research on how actuaries use AI.</p>
+        <dl class="metrics">
+          <div><dt>Tracked sources</dt><dd id="total-sources">—</dd></div>
+          <div><dt>Source regions</dt><dd id="total-regions">—</dd></div>
+          <div><dt>Indexed updates</dt><dd id="total-events">—</dd></div>
+        </dl>
+      </div>
+      <div class="coverage">
+        <div class="coverage-top">
+          <h2>Global coverage</h2>
+          <button type="button" id="reset-globe" class="globe-reset" title="Reset globe view" aria-label="Reset globe view">↻</button>
+        </div>
+        <canvas id="globe" aria-label="Coverage globe. Drag or use the arrow keys to rotate. Region buttons provide the same filter." tabindex="0"></canvas>
+        <div id="region-controls" class="regions" aria-label="Filter by source region"></div>
+      </div>
+    </section>
+    <section class="stream" id="updates" aria-labelledby="stream-title">
+      <div class="stream-header">
+        <div>
+          <h2 id="stream-title">Daily updates</h2>
+          <p id="period-caption" aria-live="polite">Loading the public snapshot…</p>
+        </div>
+        <nav class="period-nav" aria-label="Update views">
+          <a href="?view=daily#updates" data-view="daily">Daily</a>
+          <a href="?view=weekly#updates" data-view="weekly">Weekly</a>
+          <a href="?view=sources#updates" data-view="sources">Sources</a>
+          <a href="?view=radar#updates" data-view="radar">Radar</a>
+        </nav>
+      </div>
+      <div class="monitor-layout">
+        <div class="main-panel">
+          <div class="toolbar" id="toolbar" hidden>
+            <label class="field period-field"><span id="period-label">Day</span><select id="period"></select></label>
+            <label class="field"><span>Topic</span><select id="topic"><option value="">All topics</option></select></label>
+            <label class="field search-field"><span>Search</span><input id="search" type="search" placeholder="Title, summary, or source"></label>
+          </div>
+          <div id="results" aria-live="polite"></div>
+          <div id="pagination" class="pagination" hidden><button id="previous-page" type="button">Previous</button><span id="page-status"></span><button id="next-page" type="button">Next</button></div>
+          <noscript><p class="empty">Use the <a href="data/updates.json">public feed</a> or enable JavaScript to browse the archive.</p></noscript>
+        </div>
+        <aside class="sidebar" aria-label="Reports and publication status">
+          <div class="side-block">
+            <h3>Upstream briefs</h3>
+            <a href="data/iaa-brief.md">IAA-AITF contribution review <span aria-hidden="true">↗</span></a>
+            <a href="data/quarterly-radar.md">Quarterly Radar Markdown <span aria-hidden="true">↗</span></a>
+            <a href="data/updates.json">Public JSON feed <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="side-block">
+            <h3>Snapshot status</h3>
+            <p id="snapshot-status">Loading source status…</p>
+            <p>Archive dates are monitor inclusion dates. Weeks start Monday in Eastern Time.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>Actuarial AI Monitor</span><a href="https://www.naturalearthdata.com/">Map data by Natural Earth <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>
