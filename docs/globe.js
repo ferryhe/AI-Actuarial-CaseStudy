@@ -46,7 +46,7 @@ export async function loadCountries() {
   return data.features.map(clockwise);
 }
 
-export function mountGlobe(earth, countries, counts, countryName, selectCountry) {
+export function mountGlobe(earth, countries, countryName, selectCountry) {
   const stage = earth.parentElement;
   const tooltip = document.getElementById("map-tooltip");
   const zoomIn = document.getElementById("zoom-in");
@@ -54,10 +54,9 @@ export function mountGlobe(earth, countries, counts, countryName, selectCountry)
   const reset = document.getElementById("reset-globe");
   const points = new Map(countries.map((feature) => [feature.id, POINTS.get(feature.id) || geoCentroid(feature)]));
   const shapes = countries.map((feature) => [feature, svg("path", {
-    class: "land land-" + countryBin(counts.get(feature.id) || 0),
+    class: "land land-0",
     "data-country": feature.id,
   })]);
-  const ranked = [...counts].sort(([a, aCount], [b, bCount]) => bCount - aCount || countryName(a).localeCompare(countryName(b)));
   const definition = svg("defs");
   const ocean = svg("radialGradient", {id: "ocean", cx: "36%", cy: "30%", r: "73%"});
   ocean.append(svg("stop", {offset: "0%", "stop-color": "#305566"}), svg("stop", {offset: "100%", "stop-color": "#182f40"}));
@@ -74,6 +73,8 @@ export function mountGlobe(earth, countries, counts, countryName, selectCountry)
 
   let view = {...DEFAULT_VIEW};
   let selected = "";
+  let counts = new Map();
+  let ranked = [];
   let drag;
   let hovered;
   let frame;
@@ -96,12 +97,11 @@ export function mountGlobe(earth, countries, counts, countryName, selectCountry)
     grid.setAttribute("d", path(GRID) || "");
     for (const [feature, node] of shapes) {
       node.setAttribute("d", path(feature) || "");
-      node.classList.toggle("selected-land", feature.id === selected);
     }
     const labelBoxes = [];
     const markers = [];
     const labels = [];
-    const ordered = selected ? [selected, ...ranked.map(([id]) => id).filter((id) => id !== selected)] : ranked.map(([id]) => id);
+    const ordered = selected ? [selected, ...ranked.filter((id) => id !== selected)] : ranked;
     for (const id of ordered) {
       const location = points.get(id);
       if (!location || geoDistance([view.lon, view.lat], location) >= Math.PI / 2 - .035) continue;
@@ -188,7 +188,7 @@ export function mountGlobe(earth, countries, counts, countryName, selectCountry)
       if (hit.classList.contains("land")) hit.classList.add("hovered-land");
     }
     const count = counts.get(id) || 0;
-    tooltip.textContent = countryName(id) + " · " + count + (count === 1 ? " source" : " sources");
+    tooltip.textContent = countryName(id) + " · " + count + (count === 1 ? " matching source" : " matching sources");
     tooltip.hidden = false;
     const box = stage.getBoundingClientRect();
     const x = event.clientX - box.left;
@@ -228,7 +228,19 @@ export function mountGlobe(earth, countries, counts, countryName, selectCountry)
   setView(view);
 
   return {
-    highlight(id) { selected = id; redraw(); },
+    setCoverage(nextCounts, selection) {
+      const sameCounts = counts.size === nextCounts.size && [...nextCounts].every(([id, count]) => counts.get(id) === count);
+      if (sameCounts && selected === selection) return;
+      clearHover();
+      counts = nextCounts;
+      selected = selection;
+      ranked = [...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a) || countryName(a).localeCompare(countryName(b)));
+      for (const [feature, node] of shapes) {
+        const fill = "land land-" + countryBin(counts.get(feature.id) || 0);
+        node.setAttribute("class", fill + (feature.id === selected ? " selected-land" : ""));
+      }
+      redraw();
+    },
     focus(id, region) {
       const point = points.get(id) || REGIONS[region];
       if (point) rotate(...point);
