@@ -1,0 +1,22 @@
+[
+  {
+    "source": "richman-ratemaking-scaling",
+    "title": "Ratemaking benchmark compares scaling across model families",
+    "url": "https://github.com/RonRichman/frmtpl-scaling-laws",
+    "observed_on": "2026-12-08",
+    "publication_label": "September 2026",
+    "topic": "Research",
+    "kind": "Research benchmark",
+    "summary": "The freMTPL2 experiments compare GLMs and multiple neural architectures across training-data sizes using held-out Poisson deviance."
+  },
+  {
+    "source": "cas-ai",
+    "title": "CAS AI Primer adds agentic AI and reserving guidance",
+    "url": "https://www.casact.org/article/second-edition-cas-ai-primer-now-available",
+    "observed_on": "2026-12-07",
+    "published_on": "2026-07-27",
+    "topic": "Education",
+    "kind": "Practice guidance",
+    "summary": "The second edition expands coverage of model customization and agentic AI. It illustrates how AI could fit into a reserving workflow and discusses validation and professional judgement."
+  }
+]

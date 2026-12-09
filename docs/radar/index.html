@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f2f5f6">
   <title>Quarterly Actuarial AI Radar · Actuarial AI Monitor</title>
   <link rel="stylesheet" href="../site.css?v=feed">
-  <script type="module" src="../site.js?v=update-pages"></script>
+  <script type="module" src="../site.js?v=quarter-archive"></script>
 </head>
 <body data-page="radar">
   <a class="skip" href="#updates">Skip to results</a>
@@ -25,7 +25,7 @@
   <main class="shell directory">
     <section class="intro" aria-labelledby="title">
       <div><h1 id="title">Quarterly Actuarial AI Radar</h1><p>Browse the evidence behind the radar by quarter.</p></div>
-      <a class="utility" href="../data/quarterly-radar.md" download>Download Markdown <span aria-hidden="true">↓</span></a>
+      <a class="utility" id="radar-download" hidden download><span id="radar-download-label">Download quarter Markdown</span> <span aria-hidden="true">↓</span></a>
     </section>
     <section class="panel filters" aria-labelledby="filters-title">
       <div class="panel-header"><h2 id="filters-title">Filters</h2><button id="reset-filters" class="text-button" type="button" disabled>Reset</button></div>
@@ -42,7 +42,7 @@
       <div class="main-panel">
         <div id="results" aria-live="polite"></div>
         <div id="pagination" class="pagination" hidden><button id="previous-page" type="button">Previous</button><span id="page-status"></span><button id="next-page" type="button">Next</button></div>
-        <noscript><p class="empty">Use the <a href="../data/quarterly-radar.md">Radar Markdown</a> or enable JavaScript to browse.</p></noscript>
+        <noscript><p class="empty">Use the <a href="../data/quarterly-radar.md">Radar archive index</a> or enable JavaScript to browse.</p></noscript>
       </div>
     </section>
   </main>

@@ -1,0 +1,62 @@
+[
+  {
+    "source": "ifoa-actuarial-tabpfn",
+    "title": "IFoA experiments benchmark TabPFN on actuarial tasks",
+    "url": "https://github.com/IFoA-ADSWP/tabular-foundation-model",
+    "observed_on": "2026-12-08",
+    "publication_label": "November 2026",
+    "topic": "Research",
+    "kind": "Research benchmark",
+    "summary": "The working party compares TabPFN with actuarial GLM and boosted-tree baselines across lapse and claims tasks. The repository distinguishes results by model version, target, and available data."
+  },
+  {
+    "source": "soa-life-ai-challenge",
+    "title": "Mortality experience-study code from the SOA life insurance AI challenge",
+    "url": "https://github.com/Society-of-actuaries-research-institute/ML281-AI-and-Individual-Life-Insurance-Challenge",
+    "observed_on": "2026-12-08",
+    "publication_label": "October 2026",
+    "topic": "Case study",
+    "kind": "Research collection",
+    "summary": "The challenge compilation includes agent-led experience analysis, actual-to-expected mortality comparisons, and neural mortality models. The public repository links supporting submissions."
+  },
+  {
+    "source": "aae-european-actuary",
+    "title": "The European Actuary features algorithmic fairness",
+    "url": "https://actuary.eu/new-edition-of-the-european-actuary-issue-48-december-2026",
+    "observed_on": "2026-12-07",
+    "publication_label": "December 2026",
+    "topic": "Governance",
+    "kind": "Publication",
+    "summary": "Issue 48 features an article on actuarial responsibilities around bias, discrimination, and fairness in AI."
+  },
+  {
+    "source": "soa-research",
+    "title": "SOA and MIT release interviews on AI risks in actuarial work",
+    "url": "https://www.soa.org/resources/research-reports/2026/ai-risks-actuarial-profession",
+    "observed_on": "2026-12-07",
+    "published_on": "2026-12-01",
+    "topic": "Governance",
+    "kind": "Research report",
+    "summary": "The first MIT FutureTech Foresight report draws on interviews with actuarial leaders about AI adoption, oversight and skills. The interviews frame questions for governance and training, with a broader survey planned."
+  },
+  {
+    "source": "actuaries-institute-au",
+    "title": "Evaluating AI output as a core actuarial skill",
+    "url": "https://www.actuaries.asn.au/research-analysis/actuarial-judgement-ai-evaluation",
+    "observed_on": "2026-12-07",
+    "published_on": "2026-11-16",
+    "topic": "Education",
+    "kind": "Practice perspective",
+    "summary": "Fei Huang argues that evaluating AI output is becoming central to actuarial work and discusses how education and industry can build that skill."
+  },
+  {
+    "source": "soa-bulletin",
+    "title": "November Actuarial Intelligence Bulletin",
+    "url": "https://www.soa.org/globalassets/assets/files/resources/research-report/2026/2026-11-ait170.pdf",
+    "observed_on": "2026-12-07",
+    "publication_label": "November 2026",
+    "topic": "Research",
+    "kind": "Publication",
+    "summary": "The November issue covers approaches to AI governance, hallucination testing and legacy code migration. It is a resource for teams deciding how to test and supervise AI-assisted work."
+  }
+]

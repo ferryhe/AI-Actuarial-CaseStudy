@@ -2,6 +2,7 @@ const get = (id) => document.getElementById(id);
 const standalone = document.body.dataset.page;
 const PAGE_SIZE = standalone ? 12 : 15;
 const pagePaths = {sources: "sources/", radar: "radar/"};
+const dataFiles = {sources: "sources.json", radar: "radar/index.json"};
 const dateRanges = new Map([
   ["today", "Today"],
   ["last-7-days", "Last 7 days"],
@@ -111,7 +112,7 @@ async function readJson(path, options) {
 }
 
 async function start() {
-  const data = await readJson(standalone ? "updates.json" : "update-index.json", {cache: "no-cache"});
+  const data = await readJson(dataFiles[standalone] || "update-index.json", {cache: "no-cache"});
   if (data.schema_version !== 1) throw new Error("Unsupported public snapshot.");
   const sources = new Map(data.sources.map((source) => [source.id, source]));
   const regions = distinct(data.sources.map((source) => source.region)).sort();
@@ -120,9 +121,10 @@ async function start() {
   const countryLabel = (id) => locationNames.get(id) || (/^[A-Z]{2}$/.test(id) && regionNames.of(id)) || names.get(id) || id;
   const sourceLocation = (source) => source.country ? countryLabel(source.country) : source.region;
   const run = data.last_run;
-  const today = new Intl.DateTimeFormat("sv-SE", {timeZone: data.timezone}).format(new Date());
-  const quarters = Object.keys(data.quarters || {}).sort().reverse();
-  const eventsByUrl = standalone === "radar" ? new Map(data.events.map((event) => [event.url, event])) : null;
+  const today = standalone ? "" : new Intl.DateTimeFormat("sv-SE", {timeZone: data.timezone}).format(new Date());
+  const radar = standalone === "radar";
+  const quarters = data.quarters || [];
+  const download = get("radar-download");
   const inputs = {period: get("period"), topic: get("topic"), search: get("search"), country: get("country"), region: get("region")};
   const earth = get("globe");
   const ranking = get("top-countries");
@@ -132,6 +134,7 @@ async function start() {
   let coverageSources = [];
   let pageRequest;
   let searchIndex;
+  let radarQuarter;
 
   function readLocation() {
     const params = new URLSearchParams(location.search);
@@ -238,7 +241,7 @@ async function start() {
 
   async function render() {
     const legacyDate = earth && isDate(state.period);
-    const available = earth ? [...dateRanges.keys()] : standalone === "radar" ? quarters : [];
+    const available = earth ? [...dateRanges.keys()] : quarters;
     if (legacyDate) available.push(state.period);
     const defaultPeriod = earth ? defaultRange : available[0] || "";
     if (!available.includes(state.period)) state.period = defaultPeriod;
@@ -258,10 +261,17 @@ async function start() {
     if (inputs.country.value !== state.country) countryOptions();
     if (inputs.search.value !== state.search) inputs.search.value = state.search;
     get("reset-filters").disabled = !(state.country || state.region || state.topic || state.search || state.period !== defaultPeriod);
+    if (radar) {
+      download.hidden = !state.period;
+      if (state.period) {
+        download.href = new URL("data/radar/" + state.period + ".md", import.meta.url);
+        get("radar-download-label").textContent = "Download " + state.period.replace("-", " ") + " Markdown";
+      }
+    }
     const results = get("results");
     const query = state.search.trim().toLowerCase();
     pageRequest?.abort();
-    const request = earth ? new AbortController() : null;
+    const request = earth || radar ? new AbortController() : null;
     pageRequest = request;
     if (earth) results.replaceChildren(element("p", "empty", "Loading updates…"));
 
@@ -283,7 +293,19 @@ async function start() {
 
       let items = data.sources;
       if (earth) items = bounds ? data.events.filter((event) => event.observed_on >= bounds[0] && event.observed_on <= bounds[1]) : data.events;
-      if (standalone === "radar") items = (data.quarters[state.period] || []).map((url) => eventsByUrl.get(url)).filter(Boolean);
+      if (radar) {
+        const period = state.period;
+        if (period && radarQuarter?.period !== period) {
+          radarQuarter = undefined;
+          get("pagination").hidden = true;
+          get("period-caption").textContent = "Loading " + period.replace("-", " ") + "…";
+          results.replaceChildren(element("p", "empty", "Loading quarterly evidence…"));
+          const events = await readJson("radar/" + period + ".json", {cache: "no-cache", signal: request.signal});
+          if (request.signal.aborted) return;
+          radarQuarter = {period, events};
+        }
+        items = radarQuarter?.events || [];
+      }
       const matching = items.filter((item) => {
         const source = sources.get(item.source) || item;
         return (!state.region || source.region === state.region) && matchesContent(item, source, query, searchText);
@@ -305,7 +327,7 @@ async function start() {
       const heading = earth
         ? (bounds ? dateSpan(...bounds) : "All dates")
         : standalone === "sources" ? "Public sources" : (state.period ? state.period.replace("-", " ") : "Archive");
-      const noun = standalone === "sources" ? "source" : standalone === "radar" ? "evidence item" : "update";
+      const noun = standalone === "sources" ? "source" : radar ? "evidence item" : "update";
       const area = state.country ? countryLabel(state.country) : state.region;
       get("period-caption").textContent = heading + " · " + items.length + " " + noun + (items.length === 1 ? "" : "s") + (area ? " · " + area : "");
 
@@ -326,7 +348,7 @@ async function start() {
         const source = sources.get(item.source);
         const published = item.published_on ? formatDate(item.published_on) : item.publication_label;
         const meta = [source.name, item.kind, published ? "Source date: " + published : ""].filter(Boolean).join(" · ");
-        const shownOn = standalone === "radar" ? (item.published_on ? shortDate(item.published_on) : item.publication_label || "Observed " + shortDate(item.observed_on)) : formatDate(item.observed_on);
+        const shownOn = radar ? (item.published_on ? shortDate(item.published_on) : item.publication_label || "Observed " + shortDate(item.observed_on)) : formatDate(item.observed_on);
         return row(item.title, item.url, item.summary, shownOn, item.topic, meta);
       }));
     } catch (error) {
@@ -419,6 +441,6 @@ if (!redirectLegacyView()) {
     get("period-caption").textContent = "The public snapshot could not be loaded.";
     const status = get("snapshot-status");
     if (status) status.textContent = "Snapshot unavailable.";
-    get("results").append(element("p", "empty", "Reload the page or open the public JSON feed."));
+    get("results").append(element("p", "empty", "Reload the page to try again."));
   });
 }

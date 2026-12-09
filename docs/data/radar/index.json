@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "topics": [
+    "Case study",
+    "Tooling",
+    "Research",
+    "Governance",
+    "Education"
+  ],
+  "sources": [
+    {
+      "id": "iaa-case-studies",
+      "name": "IAA Actuarial AI Case Studies",
+      "kind": "github",
+      "url": "https://github.com/IAA-AITF/Actuarial-AI-Case-Studies",
+      "region": "Global",
+      "topic": "Case study"
+    },
+    {
+      "id": "iaa-ai-tools",
+      "name": "IAA AI Tools for Actuaries",
+      "kind": "github",
+      "url": "https://github.com/IAA-AITF/AI-Tools-for-Actuaries",
+      "region": "Global",
+      "topic": "Tooling"
+    },
+    {
+      "id": "iaa-organization-profile",
+      "name": "IAA-AITF Organization Profile",
+      "kind": "github",
+      "url": "https://github.com/IAA-AITF",
+      "region": "Global",
+      "topic": "Education"
+    },
+    {
+      "id": "actuarial-data-science-tutorials",
+      "name": "Actuarial Data Science Tutorials",
+      "kind": "github",
+      "url": "https://github.com/actuarial-data-science/Tutorials",
+      "region": "Europe",
+      "topic": "Case study",
+      "country": "CH"
+    },
+    {
+      "id": "cas-github",
+      "name": "Casualty Actuarial Society on GitHub",
+      "kind": "github",
+      "url": "https://github.com/casact",
+      "region": "North America",
+      "topic": "Tooling",
+      "country": "US"
+    },
+    {
+      "id": "cas-tryangle",
+      "name": "CAS Tryangle",
+      "kind": "github",
+      "url": "https://github.com/casact/tryangle",
+      "region": "North America",
+      "topic": "Tooling",
+      "country": "US"
+    },
+    {
+      "id": "cas-bayesian-claims",
+      "name": "CAS Bayesian Individual Claims Forecasting",
+      "kind": "github",
+      "url": "https://github.com/casact/rp-bnn-claims",
+      "region": "North America",
+      "topic": "Research",
+      "country": "US"
+    },
+    {
+      "id": "cas-chainladder-python",
+      "name": "CAS chainladder-python",
+      "kind": "github",
+      "url": "https://github.com/casact/chainladder-python",
+      "region": "North America",
+      "topic": "Tooling",
+      "country": "US"
+    },
+    {
+      "id": "cas-actsim",
+      "name": "CAS ActSim",
+      "kind": "github",
+      "url": "https://github.com/casact/actsim",
+      "region": "North America",
+      "topic": "Tooling",
+      "country": "US"
+    },
+    {
+      "id": "soa-life-ai-challenge",
+      "name": "SOA AI and Individual Life Insurance Challenge",
+      "kind": "github",
+      "url": "https://github.com/Society-of-actuaries-research-institute/ML281-AI-and-Individual-Life-Insurance-Challenge",
+      "region": "North America",
+      "topic": "Case study",
+      "country": "US"
+    },
+    {
+      "id": "soa-synthetic-medical-claims",
+      "name": "SOA Synthetic Medical Claims Generation",
+      "kind": "github",
+      "url": "https://github.com/Society-of-actuaries-research-institute/AIT168-AI-Based-Synthetic-Medical-Claims-Data-Generation",
+      "region": "North America",
+      "topic": "Research",
+      "country": "US"
+    },
+    {
+      "id": "ifoa-actuarial-tabpfn",
+      "name": "IFoA Tabular Foundation Model Research",
+      "kind": "github",
+      "url": "https://github.com/IFoA-ADSWP/tabular-foundation-model",
+      "region": "Europe",
+      "topic": "Research",
+      "country": "GB"
+    },
+    {
+      "id": "dav-fairness-notebooks",
+      "name": "DAV Bias and Discrimination Notebooks",
+      "kind": "github",
+      "url": "https://github.com/DeutscheAktuarvereinigung/WorkingGroup_Bias_Discrimination_Notebooks",
+      "region": "Europe",
+      "topic": "Governance",
+      "country": "DE"
+    },
+    {
+      "id": "dav-ai-claims-notebooks",
+      "name": "DAV AI Claims Handling Notebooks",
+      "kind": "github",
+      "url": "https://github.com/DeutscheAktuarvereinigung/2026_CADS_Completion_Best_Notebooks",
+      "region": "Europe",
+      "topic": "Case study",
+      "country": "DE"
+    },
+    {
+      "id": "richman-ratemaking-scaling",
+      "name": "Actuarial Ratemaking Scaling Laws",
+      "kind": "github",
+      "url": "https://github.com/RonRichman/frmtpl-scaling-laws",
+      "region": "Africa",
+      "topic": "Research",
+      "country": "ZA"
+    },
+    {
+      "id": "deprez-tabpfn-insurance",
+      "name": "TabPFN Insurance Pricing Experiments",
+      "kind": "github",
+      "url": "https://github.com/B-Deprez/tabpfn-insurance",
+      "region": "Europe",
+      "topic": "Research",
+      "country": "BE"
+    },
+    {
+      "id": "deeptriangle-v2",
+      "name": "DeepTriangle Comparison Experiments",
+      "kind": "github",
+      "url": "https://github.com/Steve4three/deeptriangle-v2",
+      "region": "Global",
+      "topic": "Research"
+    },
+    {
+      "id": "llm-claims-analysis",
+      "name": "LLM Claims Analysis",
+      "kind": "github",
+      "url": "https://github.com/mdsight/llm-claims-analysis",
+      "region": "North America",
+      "topic": "Case study"
+    },
+    {
+      "id": "nonlife-pricing-agent",
+      "name": "Non-Life Pricing Agent",
+      "kind": "github",
+      "url": "https://github.com/fischerdm/nonlife-pricing-agent",
+      "region": "Global",
+      "topic": "Case study"
+    },
+    {
+      "id": "au-actuarial-cookbook",
+      "name": "Actuaries’ Analytical Cookbook",
+      "kind": "github",
+      "url": "https://github.com/ActuariesInstitute/cookbook",
+      "region": "Asia-Pacific",
+      "topic": "Education",
+      "country": "AU"
+    },
+    {
+      "id": "soa-bulletin",
+      "name": "SOA Actuarial Intelligence Bulletin",
+      "kind": "web",
+      "url": "https://www.soa.org/resources/research-reports/2025/research-ai-bulletin/",
+      "region": "North America",
+      "topic": "Research",
+      "country": "US"
+    },
+    {
+      "id": "soa-research",
+      "name": "SOA Innovation & Technology Research",
+      "kind": "web",
+      "url": "https://www.soa.org/programs/act-innov-tech/research/",
+      "region": "North America",
+      "topic": "Research",
+      "country": "US"
+    },
+    {
+      "id": "cas-ai",
+      "name": "CAS AI Tools and Resources",
+      "kind": "web",
+      "url": "https://www.casact.org/publications-research/research/ai-tools-and-resources",
+      "region": "North America",
+      "topic": "Education",
+      "country": "US"
+    },
+    {
+      "id": "aae-european-actuary",
+      "name": "The European Actuary",
+      "kind": "web",
+      "url": "https://actuary.eu/category/tea/",
+      "region": "Europe",
+      "topic": "Research",
+      "country": "BE"
+    },
+    {
+      "id": "actuaries-institute-au",
+      "name": "Actuaries Institute Data Science and AI",
+      "kind": "web",
+      "url": "https://www.actuaries.asn.au/practice-areas/data-science-ai",
+      "region": "Asia-Pacific",
+      "topic": "Education",
+      "country": "AU"
+    }
+  ],
+  "quarters": [
+    "2026-Q4",
+    "2026-Q3",
+    "2026-Q2"
+  ]
+}
