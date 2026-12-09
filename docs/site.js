@@ -1,6 +1,5 @@
 const get = (id) => document.getElementById(id);
 const PAGE_SIZE = 12;
-const titles = {daily: "Daily updates", weekly: "Weekly updates", sources: "Source directory", radar: "Quarterly Actuarial AI Radar"};
 const standalone = document.body.dataset.page;
 const pagePaths = {sources: "sources/", radar: "radar/"};
 const dateRanges = new Map([
@@ -24,7 +23,6 @@ function offset(value, days) {
   return date.toISOString().slice(0, 10);
 }
 
-const monday = (value) => offset(value, -((calendar(value).getUTCDay() + 6) % 7));
 const distinct = (values) => [...new Set(values)];
 
 function dateSpan(first, last) {
@@ -49,9 +47,9 @@ function isDate(value) {
   return Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === value;
 }
 
-function dateBounds(period, view, today) {
+function dateBounds(period, today, legacyWeek) {
   if (period === "all") return null;
-  if (isDate(period)) return [period, view === "weekly" ? offset(period, 6) : period];
+  if (isDate(period)) return [period, legacyWeek ? offset(period, 6) : period];
   const first = {
     today,
     "last-7-days": offset(today, -6),
@@ -112,6 +110,7 @@ async function start() {
   const today = new Intl.DateTimeFormat("sv-SE", {timeZone: data.timezone}).format(new Date());
   const quarters = Object.keys(data.quarters).sort().reverse();
   const eventsByUrl = new Map(data.events.map((event) => [event.url, event]));
+  const updates = data.events.toSorted((a, b) => b.observed_on.localeCompare(a.observed_on));
   const inputs = {period: get("period"), topic: get("topic"), search: get("search"), country: get("country"), region: get("region")};
   const earth = get("globe");
   const ranking = get("top-countries");
@@ -121,12 +120,12 @@ async function start() {
 
   function readLocation() {
     const params = new URLSearchParams(location.search);
-    const view = params.get("view");
+    const period = (!standalone && params.get("range")) || params.get("period") || "";
     const country = params.get("country") || "";
     const validCountry = /^(?:[A-Z]{2}|NE-\d+)$/.test(country) && (!names.size || names.has(country) || counts.has(country));
     return {
-      view: standalone || (view === "weekly" ? "weekly" : "daily"),
-      period: (!standalone && params.get("range")) || params.get("period") || "",
+      period,
+      legacyWeek: !standalone && params.get("view") === "weekly" && isDate(period),
       topic: data.topics.includes(params.get("topic")) ? params.get("topic") : "",
       country: validCountry ? country : "",
       region: !validCountry && regions.includes(params.get("region")) ? params.get("region") : "",
@@ -141,13 +140,13 @@ async function start() {
     }
   }
 
-  function saveLocation(push) {
+  function saveLocation() {
     const url = new URL(location.href);
     url.search = "";
-    if (!standalone) url.searchParams.set("view", state.view);
+    if (state.legacyWeek && isDate(state.period)) url.searchParams.set("view", "weekly");
     if (state.period) url.searchParams.set(!standalone && dateRanges.has(state.period) ? "range" : "period", state.period);
     writeFilters(url);
-    history[push ? "pushState" : "replaceState"](null, "", url);
+    history.replaceState(null, "", url);
   }
 
   function matchesLocation(source) {
@@ -221,16 +220,14 @@ async function start() {
   }
 
   function render() {
-    const view = state.view;
     const legacyDate = earth && isDate(state.period);
-    const available = earth ? [...dateRanges.keys()] : view === "radar" ? quarters : [];
+    const available = earth ? [...dateRanges.keys()] : standalone === "radar" ? quarters : [];
     if (legacyDate) available.push(state.period);
     const defaultPeriod = earth ? defaultRange : available[0] || "";
     if (!available.includes(state.period)) state.period = defaultPeriod;
-    const bounds = earth ? dateBounds(state.period, view, today) : null;
-    if (earth) get("stream-title").textContent = titles[view];
+    const bounds = earth ? dateBounds(state.period, today, state.legacyWeek) : null;
     if (inputs.period) {
-      const optionsKey = view + (legacyDate ? state.period : "");
+      const optionsKey = available.join(",");
       if (inputs.period.dataset.options !== optionsKey) {
         const label = (period) => earth ? dateRanges.get(period) || dateSpan(...bounds) : period.replace("-", " ");
         inputs.period.replaceChildren(...available.map((period) => option(period, label(period))));
@@ -244,13 +241,9 @@ async function start() {
     if (inputs.country.value !== state.country) countryOptions();
     if (inputs.search.value !== state.search) inputs.search.value = state.search;
     get("reset-filters").disabled = !(state.country || state.region || state.topic || state.search || state.period !== defaultPeriod);
-    for (const link of document.querySelectorAll("[data-view]")) {
-      if (link.dataset.view === view) link.setAttribute("aria-current", "page");
-      else link.removeAttribute("aria-current");
-    }
     let items = data.sources;
-    if (earth) items = bounds ? data.events.filter((event) => event.observed_on >= bounds[0] && event.observed_on <= bounds[1]) : data.events;
-    if (view === "radar") items = (data.quarters[state.period] || []).map((url) => eventsByUrl.get(url)).filter(Boolean);
+    if (earth) items = bounds ? updates.filter((event) => event.observed_on >= bounds[0] && event.observed_on <= bounds[1]) : updates;
+    if (standalone === "radar") items = (data.quarters[state.period] || []).map((url) => eventsByUrl.get(url)).filter(Boolean);
     const matching = items.filter((item) => {
       const source = sources.get(item.source) || item;
       return (!state.region || source.region === state.region) && matchesContent(item, source);
@@ -258,51 +251,46 @@ async function start() {
     if (earth) renderCoverage(matching);
     items = matching.filter((item) => matchesLocation(sources.get(item.source) || item));
 
-    const pages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
-    state.page = Math.min(state.page, pages - 1);
-    const current = items.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE);
+    let current = items;
+    if (standalone) {
+      const pages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+      state.page = Math.min(state.page, pages - 1);
+      current = items.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE);
+      get("pagination").hidden = pages <= 1;
+      get("page-status").textContent = "Page " + (state.page + 1) + " of " + pages;
+      get("previous-page").disabled = state.page === 0;
+      get("next-page").disabled = state.page + 1 >= pages;
+    }
     const heading = earth
       ? (bounds ? dateSpan(...bounds) : "All dates")
-      : view === "sources" ? "Public sources" : (state.period ? state.period.replace("-", " ") : "Archive");
-    const noun = view === "sources" ? "source" : view === "radar" ? "evidence item" : "update";
+      : standalone === "sources" ? "Public sources" : (state.period ? state.period.replace("-", " ") : "Archive");
+    const noun = standalone === "sources" ? "source" : standalone === "radar" ? "evidence item" : "update";
     const area = state.country ? countryLabel(state.country) : state.region;
     get("period-caption").textContent = heading + " · " + items.length + " " + noun + (items.length === 1 ? "" : "s") + (area ? " · " + area : "");
 
-    let groupWeek;
     const results = get("results");
     results.replaceChildren();
     for (const item of current) {
-      if (view === "sources") {
+      if (standalone === "sources") {
         results.append(row(item.name, item.url, item.summary, item.kind === "github" ? "GitHub" : "Website", item.topic, sourceLocation(item)));
         continue;
-      }
-      if (view === "weekly") {
-        const week = monday(item.observed_on);
-        if (week !== groupWeek) {
-          results.append(element("h3", "week-heading", dateSpan(week, offset(week, 6))));
-          groupWeek = week;
-        }
       }
       const source = sources.get(item.source);
       const published = item.published_on ? formatDate(item.published_on) : item.publication_label;
       const meta = [source.name, item.kind, published ? "Source date: " + published : ""].filter(Boolean).join(" · ");
-      const shownOn = view === "radar" ? (item.published_on ? shortDate(item.published_on) : item.publication_label || "Observed " + shortDate(item.observed_on)) : formatDate(item.observed_on);
+      const shownOn = standalone === "radar" ? (item.published_on ? shortDate(item.published_on) : item.publication_label || "Observed " + shortDate(item.observed_on)) : formatDate(item.observed_on);
       results.append(row(item.title, item.url, item.summary, shownOn, item.topic, meta));
     }
     if (!items.length) {
       const message = state.country || state.region || state.topic || state.search ? "No matches for these filters." : "No entries found for this period.";
       get("results").append(element("p", "empty", message));
     }
-    get("pagination").hidden = pages <= 1;
-    get("page-status").textContent = "Page " + (state.page + 1) + " of " + pages;
-    get("previous-page").disabled = state.page === 0;
-    get("next-page").disabled = state.page + 1 >= pages;
   }
 
-  function update(changes, push = false) {
+  function update(changes) {
     state = {...state, ...changes, page: 0};
     render();
-    saveLocation(push);
+    saveLocation();
   }
 
   function selectCountry(country, focus) {
@@ -325,27 +313,20 @@ async function start() {
 
   for (const region of regions) inputs.region.append(option(region, region));
   for (const topic of data.topics) inputs.topic.append(option(topic, topic));
-  for (const link of document.querySelectorAll("[data-view]")) {
-    link.addEventListener("click", (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      update({view: link.dataset.view, period: dateRanges.has(state.period) ? state.period : ""}, true);
-    });
-  }
   inputs.country.addEventListener("change", () => selectCountry(inputs.country.value, true));
   inputs.region.addEventListener("change", () => {
     update({region: inputs.region.value, country: ""});
     globe?.focus("", state.region);
   });
-  inputs.period?.addEventListener("change", () => update({period: inputs.period.value}));
+  inputs.period?.addEventListener("change", () => update({period: inputs.period.value, legacyWeek: false}));
   inputs.topic.addEventListener("change", () => update({topic: inputs.topic.value}));
   inputs.search.addEventListener("input", () => update({search: inputs.search.value}));
   get("reset-filters").addEventListener("click", () => {
-    update({country: "", region: "", topic: "", search: "", period: ""});
+    update({country: "", region: "", topic: "", search: "", period: "", legacyWeek: false});
     globe?.focus("", "");
   });
-  get("previous-page").addEventListener("click", () => { state.page -= 1; render(); });
-  get("next-page").addEventListener("click", () => { state.page += 1; render(); });
+  get("previous-page")?.addEventListener("click", () => { state.page -= 1; render(); });
+  get("next-page")?.addEventListener("click", () => { state.page += 1; render(); });
   addEventListener("popstate", () => { state = readLocation(); render(); globe?.focus(state.country, state.region); });
   render();
 

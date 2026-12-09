@@ -6,8 +6,8 @@
   <meta name="description" content="Explore actuarial AI case studies, public repositories, and research by country and date.">
   <meta name="theme-color" content="#f2f5f6">
   <title>Actuarial AI Monitor</title>
-  <link rel="stylesheet" href="site.css?v=ranges">
-  <script type="module" src="site.js?v=ranges"></script>
+  <link rel="stylesheet" href="site.css?v=feed">
+  <script type="module" src="site.js?v=feed"></script>
 </head>
 <body>
   <a class="skip" href="#updates">Skip to results</a>
@@ -82,16 +82,11 @@
     </div>
     <section class="stream" id="updates" aria-labelledby="stream-title">
       <div class="stream-header">
-        <div><h2 id="stream-title">Daily updates</h2><p id="period-caption" aria-live="polite">Loading the public snapshot…</p></div>
-        <nav class="period-nav" aria-label="Update views">
-          <a href="?view=daily#updates" data-view="daily">Daily</a>
-          <a href="?view=weekly#updates" data-view="weekly">Weekly</a>
-        </nav>
+        <div><h2 id="stream-title">Updates</h2><p id="period-caption" aria-live="polite">Loading the public snapshot…</p></div>
       </div>
       <div class="monitor-layout">
         <div class="main-panel">
           <div id="results" aria-live="polite"></div>
-          <div id="pagination" class="pagination" hidden><button id="previous-page" type="button">Previous</button><span id="page-status"></span><button id="next-page" type="button">Next</button></div>
           <noscript><p class="empty">Use the <a href="data/updates.json">public feed</a> or enable JavaScript to browse the archive.</p></noscript>
         </div>
         <aside class="sidebar" aria-label="Reports and publication status">
@@ -104,7 +99,7 @@
           <div class="side-block">
             <h3>Snapshot status</h3>
             <p id="snapshot-status">Loading source status…</p>
-            <p>Archive dates are monitor inclusion dates. Weeks start Monday in Eastern Time.</p>
+            <p>The date filter uses monitor inclusion dates in Eastern Time.</p>
           </div>
         </aside>
       </div>
