@@ -35,9 +35,153 @@
       "name": "Actuarial Data Science Tutorials",
       "kind": "github",
       "url": "https://github.com/actuarial-data-science/Tutorials",
-      "region": "Global",
+      "region": "Europe",
       "topic": "Case study",
       "summary": "Open code and data for tutorials on actuarial pricing, mortality, natural language processing, and model calibration."
+    },
+    {
+      "id": "cas-github",
+      "name": "Casualty Actuarial Society on GitHub",
+      "kind": "github",
+      "url": "https://github.com/casact",
+      "region": "North America",
+      "topic": "Tooling",
+      "summary": "The CAS open-source organization publishes P&C actuarial software, datasets, and research code."
+    },
+    {
+      "id": "cas-tryangle",
+      "name": "CAS Tryangle",
+      "kind": "github",
+      "url": "https://github.com/casact/tryangle",
+      "region": "North America",
+      "topic": "Tooling",
+      "summary": "Uses scikit-learn search and triangle cross-validation to tune or blend chain ladder, Bornhuetter–Ferguson, and Cape Cod reserving models."
+    },
+    {
+      "id": "cas-bayesian-claims",
+      "name": "CAS Bayesian Individual Claims Forecasting",
+      "kind": "github",
+      "url": "https://github.com/casact/rp-bnn-claims",
+      "region": "North America",
+      "topic": "Research",
+      "summary": "Research code for forecasting individual claim cash flows with Bayesian mixture-density networks and simulated data."
+    },
+    {
+      "id": "cas-chainladder-python",
+      "name": "CAS chainladder-python",
+      "kind": "github",
+      "url": "https://github.com/casact/chainladder-python",
+      "region": "North America",
+      "topic": "Tooling",
+      "summary": "Python loss-triangle and IBNR software used as a classical comparison baseline for AI and machine-learning reserving models."
+    },
+    {
+      "id": "cas-actsim",
+      "name": "CAS ActSim",
+      "kind": "github",
+      "url": "https://github.com/casact/actsim",
+      "region": "North America",
+      "topic": "Tooling",
+      "summary": "Simulates policy-level and claim-level data from configurable statistical distributions for reserving and benchmark tests."
+    },
+    {
+      "id": "soa-life-ai-challenge",
+      "name": "SOA AI and Individual Life Insurance Challenge",
+      "kind": "github",
+      "url": "https://github.com/Society-of-actuaries-research-institute/ML281-AI-and-Individual-Life-Insurance-Challenge",
+      "region": "North America",
+      "topic": "Case study",
+      "summary": "Published challenge submissions cover agent-led mortality experience studies, actual-to-expected analysis, and neural mortality modeling."
+    },
+    {
+      "id": "soa-synthetic-medical-claims",
+      "name": "SOA Synthetic Medical Claims Generation",
+      "kind": "github",
+      "url": "https://github.com/Society-of-actuaries-research-institute/AIT168-AI-Based-Synthetic-Medical-Claims-Data-Generation",
+      "region": "North America",
+      "topic": "Research",
+      "summary": "Research and examples for generating synthetic medical claims and prescription histories, with a worked Transformer example."
+    },
+    {
+      "id": "ifoa-actuarial-tabpfn",
+      "name": "IFoA Tabular Foundation Model Research",
+      "kind": "github",
+      "url": "https://github.com/IFoA-ADSWP/tabular-foundation-model",
+      "region": "Europe",
+      "topic": "Research",
+      "summary": "The IFoA working party compares TabPFN with GLM and boosted-tree baselines for actuarial tasks including lapse, frequency, and severity."
+    },
+    {
+      "id": "dav-fairness-notebooks",
+      "name": "DAV Bias and Discrimination Notebooks",
+      "kind": "github",
+      "url": "https://github.com/DeutscheAktuarvereinigung/WorkingGroup_Bias_Discrimination_Notebooks",
+      "region": "Europe",
+      "topic": "Governance",
+      "summary": "German Actuarial Association working-group notebooks for assessing and mitigating bias and discrimination in actuarial models."
+    },
+    {
+      "id": "dav-ai-claims-notebooks",
+      "name": "DAV AI Claims Handling Notebooks",
+      "kind": "github",
+      "url": "https://github.com/DeutscheAktuarvereinigung/2026_CADS_Completion_Best_Notebooks",
+      "region": "Europe",
+      "topic": "Case study",
+      "summary": "German-language 2026 training notebooks on AI-assisted claims handling and customer benefits under Product Oversight and Governance."
+    },
+    {
+      "id": "richman-ratemaking-scaling",
+      "name": "Actuarial Ratemaking Scaling Laws",
+      "kind": "github",
+      "url": "https://github.com/RonRichman/frmtpl-scaling-laws",
+      "region": "Africa",
+      "topic": "Research",
+      "summary": "Ronald Richman's research code for comparing how GLMs, feed-forward networks, Transformers, and TabM scale on French motor frequency data."
+    },
+    {
+      "id": "deprez-tabpfn-insurance",
+      "name": "TabPFN Insurance Pricing Experiments",
+      "kind": "github",
+      "url": "https://github.com/B-Deprez/tabpfn-insurance",
+      "region": "Europe",
+      "topic": "Research",
+      "summary": "Reproduces comparisons of TabPFN, GLM, and XGBoost for claims frequency, severity, and telematics, with shared cross-validation and SHAP."
+    },
+    {
+      "id": "deeptriangle-v2",
+      "name": "DeepTriangle Comparison Experiments",
+      "kind": "github",
+      "url": "https://github.com/Steve4three/deeptriangle-v2",
+      "region": "Global",
+      "topic": "Research",
+      "summary": "Compares a DeepTriangle-style GRU baseline with two attention variants in aggregate loss-triangle reserving under matched training conditions."
+    },
+    {
+      "id": "llm-claims-analysis",
+      "name": "LLM Claims Analysis",
+      "kind": "github",
+      "url": "https://github.com/mdsight/llm-claims-analysis",
+      "region": "North America",
+      "topic": "Case study",
+      "summary": "Code for turning FHIR-based health claim documents into structured actuarial variables through two-stage LLM extraction and synthesis."
+    },
+    {
+      "id": "nonlife-pricing-agent",
+      "name": "Non-Life Pricing Agent",
+      "kind": "github",
+      "url": "https://github.com/fischerdm/nonlife-pricing-agent",
+      "region": "Global",
+      "topic": "Case study",
+      "summary": "Python prototype that proposes a GLM from gradient-boosting findings, with actuary approvals for features, groups, model terms, and coefficients."
+    },
+    {
+      "id": "au-actuarial-cookbook",
+      "name": "Actuaries’ Analytical Cookbook",
+      "kind": "github",
+      "url": "https://github.com/ActuariesInstitute/cookbook",
+      "region": "Asia-Pacific",
+      "topic": "Education",
+      "summary": "The Australian Actuaries Institute working group's reproducible cookbook of actuarial analytics and data-science notebooks."
     },
     {
       "id": "soa-bulletin",
@@ -93,6 +237,73 @@
     "Education"
   ],
   "events": [
+    {
+      "source": "nonlife-pricing-agent",
+      "title": "Non-life pricing prototype keeps actuary approvals in the modeling workflow",
+      "url": "https://github.com/fischerdm/nonlife-pricing-agent",
+      "observed_on": "2026-12-08",
+      "topic": "Case study",
+      "kind": "Catalog highlight",
+      "summary": "A prototype uses a boosted model to identify candidate interactions and fits an interpretable GLM, with human review of features, terms, and coefficients."
+    },
+    {
+      "source": "dav-ai-claims-notebooks",
+      "title": "DAV notebooks connect claims automation with product governance",
+      "url": "https://github.com/DeutscheAktuarvereinigung/2026_CADS_Completion_Best_Notebooks",
+      "observed_on": "2026-12-08",
+      "publication_label": "2026 training notebooks",
+      "topic": "Case study",
+      "kind": "Catalog highlight",
+      "summary": "The winning CADS training notebooks provide German-language examples on using AI in claims handling and evaluating benefits to policyholders."
+    },
+    {
+      "source": "llm-claims-analysis",
+      "title": "CAS-supported health claims study publishes LLM extraction code",
+      "url": "https://github.com/mdsight/llm-claims-analysis",
+      "observed_on": "2026-12-08",
+      "topic": "Case study",
+      "kind": "Catalog highlight",
+      "summary": "The research code takes FHIR-based claim documents through extraction and synthesis of actuarial variables. Public examples use synthetic data."
+    },
+    {
+      "source": "cas-github",
+      "title": "CAS official GitHub joins the actuarial AI monitor",
+      "url": "https://github.com/casact",
+      "observed_on": "2026-12-08",
+      "topic": "Tooling",
+      "kind": "Catalog highlight",
+      "summary": "The official CAS organization contains research and reusable P&C tools, including Tryangle, Bayesian individual claims code, ActSim, and the chainladder-python baseline."
+    },
+    {
+      "source": "ifoa-actuarial-tabpfn",
+      "title": "IFoA experiments benchmark TabPFN on actuarial tasks",
+      "url": "https://github.com/IFoA-ADSWP/tabular-foundation-model",
+      "observed_on": "2026-12-08",
+      "publication_label": "November 2026",
+      "topic": "Research",
+      "kind": "Research benchmark",
+      "summary": "The working party compares TabPFN with actuarial GLM and boosted-tree baselines across lapse and claims tasks. The repository distinguishes results by model version, target, and available data."
+    },
+    {
+      "source": "soa-life-ai-challenge",
+      "title": "Mortality experience-study code from the SOA life insurance AI challenge",
+      "url": "https://github.com/Society-of-actuaries-research-institute/ML281-AI-and-Individual-Life-Insurance-Challenge",
+      "observed_on": "2026-12-08",
+      "publication_label": "October 2026",
+      "topic": "Case study",
+      "kind": "Research collection",
+      "summary": "The challenge compilation includes agent-led experience analysis, actual-to-expected mortality comparisons, and neural mortality models. The public repository links supporting submissions."
+    },
+    {
+      "source": "richman-ratemaking-scaling",
+      "title": "Ratemaking benchmark compares scaling across model families",
+      "url": "https://github.com/RonRichman/frmtpl-scaling-laws",
+      "observed_on": "2026-12-08",
+      "publication_label": "September 2026",
+      "topic": "Research",
+      "kind": "Research benchmark",
+      "summary": "The freMTPL2 experiments compare GLMs and multiple neural architectures across training-data sizes using held-out Poisson deviance."
+    },
     {
       "source": "iaa-case-studies",
       "title": "Using LLM-extracted features to predict claim costs",
@@ -184,12 +395,15 @@
   ],
   "quarters": {
     "2026-Q4": [
+      "https://github.com/IFoA-ADSWP/tabular-foundation-model",
+      "https://github.com/Society-of-actuaries-research-institute/ML281-AI-and-Individual-Life-Insurance-Challenge",
       "https://actuary.eu/new-edition-of-the-european-actuary-issue-48-december-2026",
       "https://www.soa.org/resources/research-reports/2026/ai-risks-actuarial-profession",
       "https://www.actuaries.asn.au/research-analysis/actuarial-judgement-ai-evaluation",
       "https://www.soa.org/globalassets/assets/files/resources/research-report/2026/2026-11-ait170.pdf"
     ],
     "2026-Q3": [
+      "https://github.com/RonRichman/frmtpl-scaling-laws",
       "https://www.casact.org/article/second-edition-cas-ai-primer-now-available"
     ],
     "2026-Q2": [
