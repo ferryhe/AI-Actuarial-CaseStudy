@@ -1,0 +1,9 @@
+{
+  "source": "iaa-ai-tools",
+  "title": "Document-to-Markdown toolkit for actuaries",
+  "url": "https://github.com/IAA-AITF/AI-Tools-for-Actuaries/tree/main/tutorials-and-guides/doc_to_md",
+  "observed_on": "2026-12-07",
+  "topic": "Tooling",
+  "kind": "Catalog highlight",
+  "summary": "The IAA tutorial illustrates a document ingestion workflow for scans, PDFs, and Office files. It includes OCR options and benchmarking code for assessing conversion quality."
+}

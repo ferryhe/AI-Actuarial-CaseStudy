@@ -1,0 +1,10 @@
+{
+  "source": "richman-ratemaking-scaling",
+  "title": "Ratemaking benchmark compares scaling across model families",
+  "url": "https://github.com/RonRichman/frmtpl-scaling-laws",
+  "observed_on": "2026-12-08",
+  "publication_label": "September 2026",
+  "topic": "Research",
+  "kind": "Research benchmark",
+  "summary": "The freMTPL2 experiments compare GLMs and multiple neural architectures across training-data sizes using held-out Poisson deviance."
+}

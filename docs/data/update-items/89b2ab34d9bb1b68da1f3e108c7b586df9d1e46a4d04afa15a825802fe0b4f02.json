@@ -1,0 +1,10 @@
+{
+  "source": "ifoa-actuarial-tabpfn",
+  "title": "IFoA experiments benchmark TabPFN on actuarial tasks",
+  "url": "https://github.com/IFoA-ADSWP/tabular-foundation-model",
+  "observed_on": "2026-12-08",
+  "publication_label": "November 2026",
+  "topic": "Research",
+  "kind": "Research benchmark",
+  "summary": "The working party compares TabPFN with actuarial GLM and boosted-tree baselines across lapse and claims tasks. The repository distinguishes results by model version, target, and available data."
+}

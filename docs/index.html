@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f2f5f6">
   <title>Actuarial AI Monitor</title>
   <link rel="stylesheet" href="site.css?v=feed">
-  <script type="module" src="site.js?v=locations"></script>
+  <script type="module" src="site.js?v=update-pages"></script>
 </head>
 <body>
   <a class="skip" href="#updates">Skip to results</a>
@@ -82,11 +82,12 @@
     </div>
     <section class="stream" id="updates" aria-labelledby="stream-title">
       <div class="stream-header">
-        <div><h2 id="stream-title">Updates</h2><p id="period-caption" aria-live="polite">Loading the public snapshot…</p></div>
+        <div><h2 id="stream-title" tabindex="-1">Updates</h2><p id="period-caption" aria-live="polite">Loading the public snapshot…</p></div>
       </div>
       <div class="monitor-layout">
         <div class="main-panel">
           <div id="results" aria-live="polite"></div>
+          <div id="pagination" class="pagination" hidden><button id="previous-page" type="button">Previous</button><span id="page-status" aria-live="polite"></span><button id="next-page" type="button">Next</button></div>
           <noscript><p class="empty">Use the <a href="data/updates.json">public feed</a> or enable JavaScript to browse the archive.</p></noscript>
         </div>
         <aside class="sidebar" aria-label="Reports and publication status">

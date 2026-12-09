@@ -1,6 +1,6 @@
 const get = (id) => document.getElementById(id);
-const PAGE_SIZE = 12;
 const standalone = document.body.dataset.page;
+const PAGE_SIZE = standalone ? 12 : 15;
 const pagePaths = {sources: "sources/", radar: "radar/"};
 const dateRanges = new Map([
   ["today", "Today"],
@@ -104,10 +104,14 @@ function row(title, url, summary, dateLabel, topic, metadata) {
   return article;
 }
 
-async function start() {
-  const response = await fetch(new URL("data/updates.json", import.meta.url), {cache: "no-cache"});
+async function readJson(path, options) {
+  const response = await fetch(new URL("data/" + path, import.meta.url), options);
   if (!response.ok) throw new Error("Unable to load the public snapshot.");
-  const data = await response.json();
+  return response.json();
+}
+
+async function start() {
+  const data = await readJson(standalone ? "updates.json" : "update-index.json", {cache: "no-cache"});
   if (data.schema_version !== 1) throw new Error("Unsupported public snapshot.");
   const sources = new Map(data.sources.map((source) => [source.id, source]));
   const regions = distinct(data.sources.map((source) => source.region)).sort();
@@ -117,15 +121,17 @@ async function start() {
   const sourceLocation = (source) => source.country ? countryLabel(source.country) : source.region;
   const run = data.last_run;
   const today = new Intl.DateTimeFormat("sv-SE", {timeZone: data.timezone}).format(new Date());
-  const quarters = Object.keys(data.quarters).sort().reverse();
-  const eventsByUrl = new Map(data.events.map((event) => [event.url, event]));
-  const updates = data.events.toSorted((a, b) => b.observed_on.localeCompare(a.observed_on));
+  const quarters = Object.keys(data.quarters || {}).sort().reverse();
+  const eventsByUrl = standalone === "radar" ? new Map(data.events.map((event) => [event.url, event])) : null;
   const inputs = {period: get("period"), topic: get("topic"), search: get("search"), country: get("country"), region: get("region")};
   const earth = get("globe");
   const ranking = get("top-countries");
   const status = get("snapshot-status");
   let state;
   let globe;
+  let coverageSources = [];
+  let pageRequest;
+  let searchIndex;
 
   function readLocation() {
     const params = new URLSearchParams(location.search);
@@ -163,10 +169,12 @@ async function start() {
     return (!state.country || source.country === state.country) && (!state.region || source.region === state.region);
   }
 
-  function matchesContent(item, source) {
-    const query = state.search.trim().toLowerCase();
-    const content = [item.title || source.name, item.summary, source.name, item.topic, sourceLocation(source)].join(" ").toLowerCase();
-    return (!state.topic || item.topic === state.topic) && (!query || content.includes(query));
+  function matchesContent(item, source, query, searchText) {
+    if (state.topic && item.topic !== state.topic) return false;
+    if (!query) return true;
+    const description = searchText ? searchText[item.id] || "" : [item.title || source.name, item.summary].join(" ");
+    const content = [description, source.name, item.topic, sourceLocation(source)].join(" ").toLowerCase();
+    return content.includes(query);
   }
 
   function countryOptions() {
@@ -185,9 +193,8 @@ async function start() {
     inputs.country.value = state.country;
   }
 
-  function renderCoverage(matchingEvents) {
-    const matchingSources = [...new Set(matchingEvents.map((event) => event.source))].map((id) => sources.get(id));
-    const displayed = countryCounts(matchingSources);
+  function renderCoverage() {
+    const displayed = countryCounts(coverageSources);
     globe?.setCoverage(displayed, state.country);
 
     const top = [...displayed].sort(([a, countA], [b, countB]) =>
@@ -212,7 +219,7 @@ async function start() {
     }
 
     const area = state.country ? countryLabel(state.country) : state.region || "All locations";
-    const group = matchingSources.filter(matchesLocation);
+    const group = coverageSources.filter(matchesLocation);
     get("location-name").textContent = area;
     get("location-count").textContent = group.length;
     get("location-count-label").textContent = group.length === 1 ? "matching source" : "matching sources";
@@ -229,7 +236,7 @@ async function start() {
     get("browse-location").href = directory.href;
   }
 
-  function render() {
+  async function render() {
     const legacyDate = earth && isDate(state.period);
     const available = earth ? [...dateRanges.keys()] : standalone === "radar" ? quarters : [];
     if (legacyDate) available.push(state.period);
@@ -251,49 +258,81 @@ async function start() {
     if (inputs.country.value !== state.country) countryOptions();
     if (inputs.search.value !== state.search) inputs.search.value = state.search;
     get("reset-filters").disabled = !(state.country || state.region || state.topic || state.search || state.period !== defaultPeriod);
-    let items = data.sources;
-    if (earth) items = bounds ? updates.filter((event) => event.observed_on >= bounds[0] && event.observed_on <= bounds[1]) : updates;
-    if (standalone === "radar") items = (data.quarters[state.period] || []).map((url) => eventsByUrl.get(url)).filter(Boolean);
-    const matching = items.filter((item) => {
-      const source = sources.get(item.source) || item;
-      return (!state.region || source.region === state.region) && matchesContent(item, source);
-    });
-    if (earth) renderCoverage(matching);
-    items = matching.filter((item) => matchesLocation(sources.get(item.source) || item));
+    const results = get("results");
+    const query = state.search.trim().toLowerCase();
+    pageRequest?.abort();
+    const request = earth ? new AbortController() : null;
+    pageRequest = request;
+    if (earth) results.replaceChildren(element("p", "empty", "Loading updates…"));
 
-    let current = items;
-    if (standalone) {
+    try {
+      let searchText;
+      if (earth && query) {
+        if (!searchIndex) get("pagination").hidden = true;
+        const pending = searchIndex ??= readJson("update-items/" + data.search_file);
+        try {
+          searchText = await pending;
+        } catch (error) {
+          if (searchIndex === pending) searchIndex = undefined;
+          throw error;
+        }
+        if (request.signal.aborted) return;
+      } else {
+        searchIndex = undefined;
+      }
+
+      let items = data.sources;
+      if (earth) items = bounds ? data.events.filter((event) => event.observed_on >= bounds[0] && event.observed_on <= bounds[1]) : data.events;
+      if (standalone === "radar") items = (data.quarters[state.period] || []).map((url) => eventsByUrl.get(url)).filter(Boolean);
+      const matching = items.filter((item) => {
+        const source = sources.get(item.source) || item;
+        return (!state.region || source.region === state.region) && matchesContent(item, source, query, searchText);
+      });
+      if (earth) {
+        coverageSources = [...new Set(matching.map((event) => event.source))].map((id) => sources.get(id));
+        renderCoverage();
+      }
+      items = matching.filter((item) => matchesLocation(sources.get(item.source) || item));
+
       const pages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
       state.page = Math.min(state.page, pages - 1);
-      current = items.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE);
+      let current = items.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE);
       get("pagination").hidden = pages <= 1;
       get("page-status").textContent = "Page " + (state.page + 1) + " of " + pages;
       get("previous-page").disabled = state.page === 0;
       get("next-page").disabled = state.page + 1 >= pages;
-    }
-    const heading = earth
-      ? (bounds ? dateSpan(...bounds) : "All dates")
-      : standalone === "sources" ? "Public sources" : (state.period ? state.period.replace("-", " ") : "Archive");
-    const noun = standalone === "sources" ? "source" : standalone === "radar" ? "evidence item" : "update";
-    const area = state.country ? countryLabel(state.country) : state.region;
-    get("period-caption").textContent = heading + " · " + items.length + " " + noun + (items.length === 1 ? "" : "s") + (area ? " · " + area : "");
 
-    const results = get("results");
-    results.replaceChildren();
-    for (const item of current) {
-      if (standalone === "sources") {
-        results.append(row(item.name, item.url, item.summary, item.kind === "github" ? "GitHub" : "Website", item.topic, sourceLocation(item)));
-        continue;
+      const heading = earth
+        ? (bounds ? dateSpan(...bounds) : "All dates")
+        : standalone === "sources" ? "Public sources" : (state.period ? state.period.replace("-", " ") : "Archive");
+      const noun = standalone === "sources" ? "source" : standalone === "radar" ? "evidence item" : "update";
+      const area = state.country ? countryLabel(state.country) : state.region;
+      get("period-caption").textContent = heading + " · " + items.length + " " + noun + (items.length === 1 ? "" : "s") + (area ? " · " + area : "");
+
+      if (!current.length) {
+        const message = state.country || state.region || state.topic || state.search ? "No matches for these filters." : "No entries found for this period.";
+        results.replaceChildren(element("p", "empty", message));
+        return;
       }
-      const source = sources.get(item.source);
-      const published = item.published_on ? formatDate(item.published_on) : item.publication_label;
-      const meta = [source.name, item.kind, published ? "Source date: " + published : ""].filter(Boolean).join(" · ");
-      const shownOn = standalone === "radar" ? (item.published_on ? shortDate(item.published_on) : item.publication_label || "Observed " + shortDate(item.observed_on)) : formatDate(item.observed_on);
-      results.append(row(item.title, item.url, item.summary, shownOn, item.topic, meta));
-    }
-    if (!items.length) {
-      const message = state.country || state.region || state.topic || state.search ? "No matches for these filters." : "No entries found for this period.";
-      get("results").append(element("p", "empty", message));
+
+      if (earth) {
+        current = await Promise.all(current.map((item) => readJson("update-items/" + item.id + ".json", {signal: request.signal})));
+        if (request.signal.aborted) return;
+      }
+      results.replaceChildren(...current.map((item) => {
+        if (standalone === "sources") {
+          return row(item.name, item.url, item.summary, item.kind === "github" ? "GitHub" : "Website", item.topic, sourceLocation(item));
+        }
+        const source = sources.get(item.source);
+        const published = item.published_on ? formatDate(item.published_on) : item.publication_label;
+        const meta = [source.name, item.kind, published ? "Source date: " + published : ""].filter(Boolean).join(" · ");
+        const shownOn = standalone === "radar" ? (item.published_on ? shortDate(item.published_on) : item.publication_label || "Observed " + shortDate(item.observed_on)) : formatDate(item.observed_on);
+        return row(item.title, item.url, item.summary, shownOn, item.topic, meta);
+      }));
+    } catch (error) {
+      if (request?.signal.aborted) return;
+      console.error(error);
+      results.replaceChildren(element("p", "empty", "This page could not be loaded. Reload the site to try again."));
     }
   }
 
@@ -335,8 +374,13 @@ async function start() {
     update({country: "", region: "", topic: "", search: "", period: "", legacyWeek: false});
     globe?.focus("", "");
   });
-  get("previous-page")?.addEventListener("click", () => { state.page -= 1; render(); });
-  get("next-page")?.addEventListener("click", () => { state.page += 1; render(); });
+  function changePage(step) {
+    state.page += step;
+    render();
+    if (earth) get("stream-title").focus();
+  }
+  get("previous-page").addEventListener("click", () => changePage(-1));
+  get("next-page").addEventListener("click", () => changePage(1));
   addEventListener("popstate", () => { state = readLocation(); render(); globe?.focus(state.country, state.region); });
   render();
 
@@ -348,7 +392,7 @@ async function start() {
     countryOptions();
     globe = mountGlobe(earth, countries, countryLabel, (id) => selectCountry(id, false));
     globe.focus(state.country, state.region);
-    render();
+    renderCoverage();
   } catch (error) {
     console.error(error);
     earth.hidden = true;

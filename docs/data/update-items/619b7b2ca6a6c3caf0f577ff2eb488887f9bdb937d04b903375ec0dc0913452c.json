@@ -1,0 +1,9 @@
+{
+  "source": "nonlife-pricing-agent",
+  "title": "Non-life pricing prototype keeps actuary approvals in the modeling workflow",
+  "url": "https://github.com/fischerdm/nonlife-pricing-agent",
+  "observed_on": "2026-12-08",
+  "topic": "Case study",
+  "kind": "Catalog highlight",
+  "summary": "A prototype uses a boosted model to identify candidate interactions and fits an interpretable GLM, with human review of features, terms, and coefficients."
+}

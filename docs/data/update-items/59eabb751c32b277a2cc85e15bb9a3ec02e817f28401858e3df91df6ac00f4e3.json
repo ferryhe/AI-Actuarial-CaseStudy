@@ -1,0 +1,10 @@
+{
+  "source": "soa-bulletin",
+  "title": "November Actuarial Intelligence Bulletin",
+  "url": "https://www.soa.org/globalassets/assets/files/resources/research-report/2026/2026-11-ait170.pdf",
+  "observed_on": "2026-12-07",
+  "publication_label": "November 2026",
+  "topic": "Research",
+  "kind": "Publication",
+  "summary": "The November issue covers approaches to AI governance, hallucination testing and legacy code migration. It is a resource for teams deciding how to test and supervise AI-assisted work."
+}

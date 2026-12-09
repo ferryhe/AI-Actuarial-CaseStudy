@@ -1,0 +1,9 @@
+{
+  "source": "llm-claims-analysis",
+  "title": "CAS-supported health claims study publishes LLM extraction code",
+  "url": "https://github.com/mdsight/llm-claims-analysis",
+  "observed_on": "2026-12-08",
+  "topic": "Case study",
+  "kind": "Catalog highlight",
+  "summary": "The research code takes FHIR-based claim documents through extraction and synthesis of actuarial variables. Public examples use synthetic data."
+}

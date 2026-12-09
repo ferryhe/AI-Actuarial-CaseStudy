@@ -1,0 +1,9 @@
+{
+  "source": "actuarial-data-science-tutorials",
+  "title": "Open actuarial machine-learning tutorials",
+  "url": "https://github.com/actuarial-data-science/Tutorials",
+  "observed_on": "2026-12-07",
+  "topic": "Case study",
+  "kind": "Catalog highlight",
+  "summary": "The repository pairs code and data with work on motor claims, recurrent mortality models, claims text, and calibration. Several tutorials offer starting points for reproducing published actuarial methods."
+}

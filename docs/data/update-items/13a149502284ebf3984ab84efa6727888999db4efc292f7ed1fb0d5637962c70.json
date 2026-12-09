@@ -1,0 +1,10 @@
+{
+  "source": "iaa-case-studies",
+  "title": "Using LLM-extracted features to predict claim costs",
+  "url": "https://github.com/IAA-AITF/Actuarial-AI-Case-Studies/tree/main/case-studies/2025/claim_cost_prediction_with_LLM-extracted_features",
+  "observed_on": "2026-12-07",
+  "publication_label": "2025 case study",
+  "topic": "Case study",
+  "kind": "Catalog highlight",
+  "summary": "An IAA catalog example combines text-derived features with claims severity modeling. A replication should compare against a structured-data baseline and check for leakage."
+}
