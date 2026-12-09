@@ -12,4 +12,4 @@ A public index of actuarial AI updates, case studies, tools, and research. GitHu
 
 To preview the site from this repository, run `python -m http.server 8765 --bind 127.0.0.1 --directory docs`. Made with [Natural Earth](https://www.naturalearthdata.com/) land data.
 
-The globe uses [Natural Earth 1:110m country boundaries](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson) and the bundled D3 geographic projection library. Country counts use publisher locations recorded in the public feed. International and unclassified sources are included in the directory and overall totals.
+The globe uses [Natural Earth 1:110m boundaries](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_countries.geojson) and the bundled D3 geographic projection library. Counts by country or region use publisher locations recorded in the public feed. International and unclassified sources are included in the directory and overall totals.

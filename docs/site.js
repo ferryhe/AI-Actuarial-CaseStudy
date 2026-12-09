@@ -16,6 +16,15 @@ const formatDate = (value, options = {month: "short", day: "numeric", year: "num
   new Intl.DateTimeFormat("en-US", {...options, timeZone: "UTC"}).format(calendar(value));
 const shortDate = (value) => formatDate(value, {month: "short", day: "numeric"});
 const regionNames = new Intl.DisplayNames("en", {type: "region", fallback: "none"});
+const locationNames = new Map([
+  ["HK", "Hong Kong SAR"],
+  ["MO", "Macao SAR"],
+  ["TW", "Taiwan"],
+  ["FK", "Falkland Islands (Islas Malvinas)"],
+  ["NE-1159320531", "Northern Cyprus"],
+]);
+const additionalLocations = ["HK", "MO", "TW"];
+const locationCode = (id) => id === "NE-1159321335" ? "TW" : id;
 
 function offset(value, days) {
   const date = calendar(value);
@@ -104,7 +113,7 @@ async function start() {
   const regions = distinct(data.sources.map((source) => source.region)).sort();
   const counts = countryCounts(data.sources);
   const names = new Map();
-  const countryLabel = (id) => names.get(id) || (/^[A-Z]{2}$/.test(id) && regionNames.of(id)) || id;
+  const countryLabel = (id) => locationNames.get(id) || (/^[A-Z]{2}$/.test(id) && regionNames.of(id)) || names.get(id) || id;
   const sourceLocation = (source) => source.country ? countryLabel(source.country) : source.region;
   const run = data.last_run;
   const today = new Intl.DateTimeFormat("sv-SE", {timeZone: data.timezone}).format(new Date());
@@ -121,8 +130,9 @@ async function start() {
   function readLocation() {
     const params = new URLSearchParams(location.search);
     const period = (!standalone && params.get("range")) || params.get("period") || "";
-    const country = params.get("country") || "";
-    const validCountry = /^(?:[A-Z]{2}|NE-\d+)$/.test(country) && (!names.size || names.has(country) || counts.has(country));
+    const country = locationCode(params.get("country") || "");
+    const validCountry = /^(?:[A-Z]{2}|NE-\d+)$/.test(country)
+      && (!names.size || names.has(country) || counts.has(country) || additionalLocations.includes(country));
     return {
       period,
       legacyWeek: !standalone && params.get("view") === "weekly" && isDate(period),
@@ -160,9 +170,9 @@ async function start() {
   }
 
   function countryOptions() {
-    const options = [option("", "All countries")];
-    const ids = distinct([...names.keys(), ...counts.keys(), ...(state.country ? [state.country] : [])]);
-    for (const group of [{label: "With tracked sources", mapped: true}, {label: "Other countries and territories", mapped: false}]) {
+    const options = [option("", "All countries and regions")];
+    const ids = distinct([...names.keys(), ...counts.keys(), ...additionalLocations, ...(state.country ? [state.country] : [])]);
+    for (const group of [{label: "With tracked sources", mapped: true}, {label: "Other countries or regions", mapped: false}]) {
       const members = ids.filter((id) => counts.has(id) === group.mapped)
         .sort((a, b) => countryLabel(a).localeCompare(countryLabel(b)));
       if (!members.length) continue;
@@ -332,9 +342,9 @@ async function start() {
 
   if (!earth) return;
   try {
-    const {loadCountries, mountGlobe} = await import("./globe.js?v=ranges");
-    const countries = await loadCountries();
-    for (const feature of countries) names.set(feature.id, countryLabel(feature.id) === feature.id ? feature.properties.name : countryLabel(feature.id));
+    const {loadCountries, mountGlobe} = await import("./globe.js?v=locations");
+    const countries = (await loadCountries()).map((feature) => ({...feature, id: locationCode(feature.id)}));
+    for (const feature of countries) names.set(feature.id, feature.properties.name);
     countryOptions();
     globe = mountGlobe(earth, countries, countryLabel, (id) => selectCountry(id, false));
     globe.focus(state.country, state.region);

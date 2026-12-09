@@ -10,6 +10,7 @@ const MAX_ZOOM = 2.2;
 const POINTS = new Map([
   ["US", [-100, 39]], ["CA", [-104, 56]], ["GB", [-2.8, 54.1]], ["FR", [2.2, 46.6]],
   ["BE", [4.6, 50.8]], ["DE", [10.4, 51.2]], ["CH", [8.2, 46.8]], ["ZA", [25, -29]], ["AU", [134, -25]],
+  ["HK", [114.17, 22.32]], ["MO", [113.55, 22.19]],
 ]);
 const REGIONS = {
   "North America": [-102, 35], "Europe": [9, 46], "Asia-Pacific": [132, 4],
@@ -52,7 +53,7 @@ export function mountGlobe(earth, countries, countryName, selectCountry) {
   const zoomIn = document.getElementById("zoom-in");
   const zoomOut = document.getElementById("zoom-out");
   const reset = document.getElementById("reset-globe");
-  const points = new Map(countries.map((feature) => [feature.id, POINTS.get(feature.id) || geoCentroid(feature)]));
+  const points = new Map([...countries.map((feature) => [feature.id, geoCentroid(feature)]), ...POINTS]);
   const shapes = countries.map((feature) => [feature, svg("path", {
     class: "land land-0",
     "data-country": feature.id,

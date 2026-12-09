@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore actuarial AI case studies, public repositories, and research by country and date.">
+  <meta name="description" content="Explore actuarial AI case studies, public repositories, and research by location and date.">
   <meta name="theme-color" content="#f2f5f6">
   <title>Actuarial AI Monitor</title>
   <link rel="stylesheet" href="site.css?v=feed">
-  <script type="module" src="site.js?v=feed"></script>
+  <script type="module" src="site.js?v=locations"></script>
 </head>
 <body>
   <a class="skip" href="#updates">Skip to results</a>
@@ -30,7 +30,7 @@
       </div>
       <dl class="metrics">
         <div><dt>Tracked sources</dt><dd id="total-sources">—</dd></div>
-        <div><dt>Countries</dt><dd id="total-countries">—</dd></div>
+        <div><dt>Countries or regions</dt><dd id="total-countries">—</dd></div>
         <div><dt>Indexed updates</dt><dd id="total-events">—</dd></div>
       </dl>
     </section>
@@ -39,16 +39,16 @@
         <div class="panel-header"><h2 id="filters-title">Filters</h2><button id="reset-filters" class="text-button" type="button" disabled>Reset</button></div>
         <div class="fields">
           <label class="field"><span>Search</span><input id="search" type="search" maxlength="200" placeholder="Keyword or source"></label>
-          <label class="field"><span>Country</span><select id="country"><option value="">All countries</option></select></label>
-          <label class="field"><span>Region</span><select id="region"><option value="">All regions</option></select></label>
+          <label class="field"><span>Country or region</span><select id="country"><option value="">All countries and regions</option></select></label>
+          <label class="field"><span>World region</span><select id="region"><option value="">All world regions</option></select></label>
           <label class="field"><span>Topic</span><select id="topic"><option value="">All topics</option></select></label>
           <label class="field period-field"><span id="period-label">Date range</span><select id="period"></select></label>
         </div>
-        <div class="ranked"><h3>Top countries</h3><ul id="top-countries"></ul></div>
+        <div class="ranked"><h3>Top matches</h3><ul id="top-countries"></ul></div>
       </section>
       <section class="panel coverage" aria-labelledby="coverage-title">
         <div class="panel-header coverage-header">
-          <div><h2 id="coverage-title">Global coverage</h2><p>Sources with matching updates, by country</p></div>
+          <div><h2 id="coverage-title">Global coverage</h2><p>Sources with matching updates, by country or region</p></div>
         </div>
         <div class="map-stage">
           <svg id="globe" role="img" aria-label="Interactive globe" aria-describedby="map-help" tabindex="0"></svg>
@@ -58,17 +58,17 @@
             <button type="button" id="reset-globe" aria-label="Reset globe view" title="Reset globe view">↻</button>
           </div>
           <div id="map-tooltip" class="map-tooltip" aria-hidden="true" hidden></div>
-          <p id="map-error" class="map-error" hidden>The globe could not be loaded. Use the country selector to browse sources.</p>
+          <p id="map-error" class="map-error" hidden>The globe could not be loaded. Use the filters to browse sources.</p>
         </div>
         <div class="map-footer">
-          <div class="map-legend" aria-label="Country fill by number of sources with matching updates">
+          <div class="map-legend" aria-label="Map shading by number of sources with matching updates">
             <span>Sources</span><span><i class="swatch swatch-0"></i>0</span><span><i class="swatch swatch-1"></i>1</span><span><i class="swatch swatch-2"></i>2–4</span><span><i class="swatch swatch-3"></i>5+</span>
           </div>
-          <p id="map-help">Drag or use arrow keys to rotate. Select a country on the globe or in Filters.</p>
+          <p id="map-help">Drag or use arrow keys to rotate. Select a country or region on the globe or in Filters.</p>
         </div>
       </section>
       <aside class="panel country-panel" aria-labelledby="country-title">
-        <div class="panel-header"><h2 id="country-title">Country details</h2></div>
+        <div class="panel-header"><h2 id="country-title">Selection details</h2></div>
         <div class="country-body">
           <div class="country-summary" aria-live="polite">
             <h3 id="location-name">All locations</h3>
@@ -105,6 +105,6 @@
       </div>
     </section>
   </main>
-  <footer class="shell footer"><span>Actuarial AI Monitor</span><a href="https://www.naturalearthdata.com/">Map data by Natural Earth <span aria-hidden="true">↗</span></a></footer>
+  <footer class="shell footer"><span>Names and boundaries are shown for geographic reference.</span><a href="https://www.naturalearthdata.com/">Map data by Natural Earth <span aria-hidden="true">↗</span></a></footer>
 </body>
 </html>
