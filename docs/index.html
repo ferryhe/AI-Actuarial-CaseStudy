@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Track actuarial AI case studies, public repositories, and research through daily and weekly updates.">
-  <meta name="theme-color" content="#f4f6f1">
+  <meta name="description" content="Explore actuarial AI case studies, public repositories, and research by country and date.">
+  <meta name="theme-color" content="#f2f5f6">
   <title>Actuarial AI Monitor</title>
-  <link rel="stylesheet" href="site.css">
-  <script type="module" src="site.js"></script>
+  <link rel="stylesheet" href="site.css?v=atlas">
+  <script type="module" src="site.js?v=atlas"></script>
 </head>
 <body>
-  <a class="skip" href="#updates">Skip to updates</a>
+  <a class="skip" href="#updates">Skip to results</a>
   <header class="topbar">
     <div class="shell topbar-content">
-      <a href="./" class="brand" aria-label="Actuarial AI Monitor home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Actuarial AI Monitor</a>
-      <nav aria-label="Site navigation">
+      <a href="./" class="brand"><span class="brand-mark" aria-hidden="true">◉</span>Actuarial AI Monitor</a>
+      <nav class="top-links" aria-label="Site navigation">
         <a href="?view=daily#updates" data-view="daily">Updates</a>
         <a href="?view=sources#updates" data-view="sources">Sources</a>
         <a href="?view=radar#updates" data-view="radar">Quarterly Radar</a>
@@ -23,31 +23,66 @@
     </div>
   </header>
   <main class="shell">
-    <section class="hero" aria-labelledby="title">
-      <div class="intro">
-        <h1 id="title">Actuarial AI<br><em>across the globe</em></h1>
-        <p>Follow new case studies, code, and research on how actuaries use AI.</p>
-        <dl class="metrics">
-          <div><dt>Tracked sources</dt><dd id="total-sources">—</dd></div>
-          <div><dt>Source regions</dt><dd id="total-regions">—</dd></div>
-          <div><dt>Indexed updates</dt><dd id="total-events">—</dd></div>
-        </dl>
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">Actuarial AI around the world</h1>
+        <p>Explore case studies, code, and research by publisher location.</p>
       </div>
-      <div class="coverage">
-        <div class="coverage-top">
-          <h2>Global coverage</h2>
-          <button type="button" id="reset-globe" class="globe-reset" title="Reset globe view" aria-label="Reset globe view">↻</button>
-        </div>
-        <canvas id="globe" aria-label="Coverage globe. Drag or use the arrow keys to rotate. Region buttons provide the same filter." tabindex="0"></canvas>
-        <div id="region-controls" class="regions" aria-label="Filter by source region"></div>
-      </div>
+      <dl class="metrics">
+        <div><dt>Tracked sources</dt><dd id="total-sources">—</dd></div>
+        <div><dt>Countries</dt><dd id="total-countries">—</dd></div>
+        <div><dt>Indexed updates</dt><dd id="total-events">—</dd></div>
+      </dl>
     </section>
+    <div class="explorer">
+      <section class="panel filters" aria-labelledby="filters-title">
+        <div class="panel-header"><h2 id="filters-title">Filters</h2><button id="reset-filters" class="text-button" type="button" disabled>Reset</button></div>
+        <div class="fields">
+          <label class="field"><span>Search</span><input id="search" type="search" maxlength="200" placeholder="Keyword or source"></label>
+          <label class="field"><span>Country</span><select id="country"><option value="">All countries</option></select></label>
+          <label class="field"><span>Region</span><select id="region"><option value="">All regions</option></select></label>
+          <label class="field"><span>Topic</span><select id="topic"><option value="">All topics</option></select></label>
+          <label class="field period-field"><span id="period-label">Day</span><select id="period"></select></label>
+        </div>
+        <div class="ranked"><h3>Top countries</h3><ul id="top-countries"></ul></div>
+      </section>
+      <section class="panel coverage" aria-labelledby="coverage-title">
+        <div class="panel-header coverage-header">
+          <div><h2 id="coverage-title">Global coverage</h2><p>Tracked sources by country</p></div>
+        </div>
+        <div class="map-stage">
+          <svg id="globe" role="img" aria-label="Interactive globe" aria-describedby="map-help" tabindex="0"></svg>
+          <div class="map-controls" role="group" aria-label="Globe controls">
+            <button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+            <button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+            <button type="button" id="reset-globe" aria-label="Reset globe view" title="Reset globe view">↻</button>
+          </div>
+          <div id="map-tooltip" class="map-tooltip" aria-hidden="true" hidden></div>
+          <p id="map-error" class="map-error" hidden>The globe could not be loaded. Use the country selector to browse sources.</p>
+        </div>
+        <div class="map-footer">
+          <div class="map-legend" aria-label="Country fill by number of tracked sources">
+            <span>Sources</span><span><i class="swatch swatch-0"></i>0</span><span><i class="swatch swatch-1"></i>1</span><span><i class="swatch swatch-2"></i>2–4</span><span><i class="swatch swatch-3"></i>5+</span>
+          </div>
+          <p id="map-help">Drag or use arrow keys to rotate. Select a country on the globe or in Filters.</p>
+        </div>
+      </section>
+      <aside class="panel country-panel" aria-labelledby="country-title">
+        <div class="panel-header"><h2 id="country-title">Country details</h2></div>
+        <div class="country-body">
+          <div class="country-summary" aria-live="polite">
+            <h3 id="location-name">All locations</h3>
+            <p><strong id="location-count">—</strong> <span id="location-count-label">tracked sources</span></p>
+          </div>
+          <ul id="location-sources" class="location-sources"></ul>
+          <p id="location-empty" class="location-empty" hidden>No sources tracked in this location yet.</p>
+          <a class="browse" href="?view=sources#updates" data-view="sources">Browse source directory <span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+    </div>
     <section class="stream" id="updates" aria-labelledby="stream-title">
       <div class="stream-header">
-        <div>
-          <h2 id="stream-title">Daily updates</h2>
-          <p id="period-caption" aria-live="polite">Loading the public snapshot…</p>
-        </div>
+        <div><h2 id="stream-title">Daily updates</h2><p id="period-caption" aria-live="polite">Loading the public snapshot…</p></div>
         <nav class="period-nav" aria-label="Update views">
           <a href="?view=daily#updates" data-view="daily">Daily</a>
           <a href="?view=weekly#updates" data-view="weekly">Weekly</a>
@@ -57,11 +92,6 @@
       </div>
       <div class="monitor-layout">
         <div class="main-panel">
-          <div class="toolbar" id="toolbar" hidden>
-            <label class="field period-field"><span id="period-label">Day</span><select id="period"></select></label>
-            <label class="field"><span>Topic</span><select id="topic"><option value="">All topics</option></select></label>
-            <label class="field search-field"><span>Search</span><input id="search" type="search" placeholder="Title, summary, or source"></label>
-          </div>
           <div id="results" aria-live="polite"></div>
           <div id="pagination" class="pagination" hidden><button id="previous-page" type="button">Previous</button><span id="page-status"></span><button id="next-page" type="button">Next</button></div>
           <noscript><p class="empty">Use the <a href="data/updates.json">public feed</a> or enable JavaScript to browse the archive.</p></noscript>

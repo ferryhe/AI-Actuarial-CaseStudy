@@ -37,7 +37,8 @@
       "url": "https://github.com/actuarial-data-science/Tutorials",
       "region": "Europe",
       "topic": "Case study",
-      "summary": "Open code and data for tutorials on actuarial pricing, mortality, natural language processing, and model calibration."
+      "summary": "Open code and data for tutorials on actuarial pricing, mortality, natural language processing, and model calibration.",
+      "country": "CH"
     },
     {
       "id": "cas-github",
@@ -46,7 +47,8 @@
       "url": "https://github.com/casact",
       "region": "North America",
       "topic": "Tooling",
-      "summary": "The CAS open-source organization publishes P&C actuarial software, datasets, and research code."
+      "summary": "The CAS open-source organization publishes P&C actuarial software, datasets, and research code.",
+      "country": "US"
     },
     {
       "id": "cas-tryangle",
@@ -55,7 +57,8 @@
       "url": "https://github.com/casact/tryangle",
       "region": "North America",
       "topic": "Tooling",
-      "summary": "Uses scikit-learn search and triangle cross-validation to tune or blend chain ladder, Bornhuetter–Ferguson, and Cape Cod reserving models."
+      "summary": "Uses scikit-learn search and triangle cross-validation to tune or blend chain ladder, Bornhuetter–Ferguson, and Cape Cod reserving models.",
+      "country": "US"
     },
     {
       "id": "cas-bayesian-claims",
@@ -64,7 +67,8 @@
       "url": "https://github.com/casact/rp-bnn-claims",
       "region": "North America",
       "topic": "Research",
-      "summary": "Research code for forecasting individual claim cash flows with Bayesian mixture-density networks and simulated data."
+      "summary": "Research code for forecasting individual claim cash flows with Bayesian mixture-density networks and simulated data.",
+      "country": "US"
     },
     {
       "id": "cas-chainladder-python",
@@ -73,7 +77,8 @@
       "url": "https://github.com/casact/chainladder-python",
       "region": "North America",
       "topic": "Tooling",
-      "summary": "Python loss-triangle and IBNR software used as a classical comparison baseline for AI and machine-learning reserving models."
+      "summary": "Python loss-triangle and IBNR software used as a classical comparison baseline for AI and machine-learning reserving models.",
+      "country": "US"
     },
     {
       "id": "cas-actsim",
@@ -82,7 +87,8 @@
       "url": "https://github.com/casact/actsim",
       "region": "North America",
       "topic": "Tooling",
-      "summary": "Simulates policy-level and claim-level data from configurable statistical distributions for reserving and benchmark tests."
+      "summary": "Simulates policy-level and claim-level data from configurable statistical distributions for reserving and benchmark tests.",
+      "country": "US"
     },
     {
       "id": "soa-life-ai-challenge",
@@ -91,7 +97,8 @@
       "url": "https://github.com/Society-of-actuaries-research-institute/ML281-AI-and-Individual-Life-Insurance-Challenge",
       "region": "North America",
       "topic": "Case study",
-      "summary": "Published challenge submissions cover agent-led mortality experience studies, actual-to-expected analysis, and neural mortality modeling."
+      "summary": "Published challenge submissions cover agent-led mortality experience studies, actual-to-expected analysis, and neural mortality modeling.",
+      "country": "US"
     },
     {
       "id": "soa-synthetic-medical-claims",
@@ -100,7 +107,8 @@
       "url": "https://github.com/Society-of-actuaries-research-institute/AIT168-AI-Based-Synthetic-Medical-Claims-Data-Generation",
       "region": "North America",
       "topic": "Research",
-      "summary": "Research and examples for generating synthetic medical claims and prescription histories, with a worked Transformer example."
+      "summary": "Research and examples for generating synthetic medical claims and prescription histories, with a worked Transformer example.",
+      "country": "US"
     },
     {
       "id": "ifoa-actuarial-tabpfn",
@@ -109,7 +117,8 @@
       "url": "https://github.com/IFoA-ADSWP/tabular-foundation-model",
       "region": "Europe",
       "topic": "Research",
-      "summary": "The IFoA working party compares TabPFN with GLM and boosted-tree baselines for actuarial tasks including lapse, frequency, and severity."
+      "summary": "The IFoA working party compares TabPFN with GLM and boosted-tree baselines for actuarial tasks including lapse, frequency, and severity.",
+      "country": "GB"
     },
     {
       "id": "dav-fairness-notebooks",
@@ -118,7 +127,8 @@
       "url": "https://github.com/DeutscheAktuarvereinigung/WorkingGroup_Bias_Discrimination_Notebooks",
       "region": "Europe",
       "topic": "Governance",
-      "summary": "German Actuarial Association working-group notebooks for assessing and mitigating bias and discrimination in actuarial models."
+      "summary": "German Actuarial Association working-group notebooks for assessing and mitigating bias and discrimination in actuarial models.",
+      "country": "DE"
     },
     {
       "id": "dav-ai-claims-notebooks",
@@ -127,7 +137,8 @@
       "url": "https://github.com/DeutscheAktuarvereinigung/2026_CADS_Completion_Best_Notebooks",
       "region": "Europe",
       "topic": "Case study",
-      "summary": "German-language 2026 training notebooks on AI-assisted claims handling and customer benefits under Product Oversight and Governance."
+      "summary": "German-language 2026 training notebooks on AI-assisted claims handling and customer benefits under Product Oversight and Governance.",
+      "country": "DE"
     },
     {
       "id": "richman-ratemaking-scaling",
@@ -136,7 +147,8 @@
       "url": "https://github.com/RonRichman/frmtpl-scaling-laws",
       "region": "Africa",
       "topic": "Research",
-      "summary": "Ronald Richman's research code for comparing how GLMs, feed-forward networks, Transformers, and TabM scale on French motor frequency data."
+      "summary": "Ronald Richman's research code for comparing how GLMs, feed-forward networks, Transformers, and TabM scale on French motor frequency data.",
+      "country": "ZA"
     },
     {
       "id": "deprez-tabpfn-insurance",
@@ -145,7 +157,8 @@
       "url": "https://github.com/B-Deprez/tabpfn-insurance",
       "region": "Europe",
       "topic": "Research",
-      "summary": "Reproduces comparisons of TabPFN, GLM, and XGBoost for claims frequency, severity, and telematics, with shared cross-validation and SHAP."
+      "summary": "Reproduces comparisons of TabPFN, GLM, and XGBoost for claims frequency, severity, and telematics, with shared cross-validation and SHAP.",
+      "country": "BE"
     },
     {
       "id": "deeptriangle-v2",
@@ -181,7 +194,8 @@
       "url": "https://github.com/ActuariesInstitute/cookbook",
       "region": "Asia-Pacific",
       "topic": "Education",
-      "summary": "The Australian Actuaries Institute working group's reproducible cookbook of actuarial analytics and data-science notebooks."
+      "summary": "The Australian Actuaries Institute working group's reproducible cookbook of actuarial analytics and data-science notebooks.",
+      "country": "AU"
     },
     {
       "id": "soa-bulletin",
@@ -190,7 +204,8 @@
       "url": "https://www.soa.org/resources/research-reports/2025/research-ai-bulletin/",
       "region": "North America",
       "topic": "Research",
-      "summary": "The Society of Actuaries periodical on AI applications, tools, and professional practice."
+      "summary": "The Society of Actuaries periodical on AI applications, tools, and professional practice.",
+      "country": "US"
     },
     {
       "id": "soa-research",
@@ -199,7 +214,8 @@
       "url": "https://www.soa.org/programs/act-innov-tech/research/",
       "region": "North America",
       "topic": "Research",
-      "summary": "Research from the SOA strategic program, filtered for actuarial AI or machine-learning work."
+      "summary": "Research from the SOA strategic program, filtered for actuarial AI or machine-learning work.",
+      "country": "US"
     },
     {
       "id": "cas-ai",
@@ -208,7 +224,8 @@
       "url": "https://www.casact.org/publications-research/research/ai-tools-and-resources",
       "region": "North America",
       "topic": "Education",
-      "summary": "The Casualty Actuarial Society’s AI primer, research news, and resources for property and casualty actuaries."
+      "summary": "The Casualty Actuarial Society’s AI primer, research news, and resources for property and casualty actuaries.",
+      "country": "US"
     },
     {
       "id": "aae-european-actuary",
@@ -217,7 +234,8 @@
       "url": "https://actuary.eu/category/tea/",
       "region": "Europe",
       "topic": "Research",
-      "summary": "Actuarial Association of Europe magazine and a source of European actuarial AI perspectives. New issues enter the local review queue."
+      "summary": "Actuarial Association of Europe magazine and a source of European actuarial AI perspectives. New issues enter the local review queue.",
+      "country": "BE"
     },
     {
       "id": "actuaries-institute-au",
@@ -226,7 +244,8 @@
       "url": "https://www.actuaries.asn.au/practice-areas/data-science-ai",
       "region": "Asia-Pacific",
       "topic": "Education",
-      "summary": "Australian Actuaries Institute articles and practice resources on AI and data science."
+      "summary": "Australian Actuaries Institute articles and practice resources on AI and data science.",
+      "country": "AU"
     }
   ],
   "topics": [

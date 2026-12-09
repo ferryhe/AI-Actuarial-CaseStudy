@@ -1,154 +1,238 @@
-const RAD = Math.PI / 180;
-const locations = {
-  "North America": [-96, 42],
-  "South America": [-58, -15],
-  "Europe": [13, 48],
-  "Africa": [19, 5],
-  "Asia": [99, 40],
-  "Asia-Pacific": [134, -22],
-  "Oceania": [145, -27],
-};
-const initialView = {longitude: -34, latitude: 21};
+import "./vendor/d3-array.v3.min.js";
+import "./vendor/d3-geo.v3.min.js";
 
-function clamp(value, minimum, maximum) {
-  return Math.max(minimum, Math.min(maximum, value));
+const {geoArea, geoCentroid, geoDistance, geoGraticule10, geoOrthographic, geoPath} = globalThis.d3;
+const GRID = geoGraticule10();
+const SVG = "http://www.w3.org/2000/svg";
+const DEFAULT_VIEW = {lon: -32, lat: 22, zoom: 1};
+const MIN_ZOOM = 0.8;
+const MAX_ZOOM = 2.2;
+const POINTS = new Map([
+  ["US", [-100, 39]], ["CA", [-104, 56]], ["GB", [-2.8, 54.1]], ["FR", [2.2, 46.6]],
+  ["BE", [4.6, 50.8]], ["DE", [10.4, 51.2]], ["CH", [8.2, 46.8]], ["ZA", [25, -29]], ["AU", [134, -25]],
+]);
+const REGIONS = {
+  "North America": [-102, 35], "Europe": [9, 46], "Asia-Pacific": [132, 4],
+  "Africa": [19, 7], "South America": [-60, -14], "Asia": [92, 38], "Oceania": [145, -21],
+};
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+export function countryBin(count) {
+  if (count >= 5) return 3;
+  if (count >= 2) return 2;
+  return count;
 }
 
-export async function setupGlobe(canvas, reset, counts, selectRegion) {
-  const response = await fetch("data/land-points.json");
-  if (!response.ok) throw new Error("Globe geometry is unavailable.");
-  const land = await response.json();
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-  const view = {...initialView};
-  let visible = [];
+function svg(tag, attributes = {}, label = "") {
+  const node = document.createElementNS(SVG, tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  if (label) node.textContent = label;
+  return node;
+}
+
+function clockwise(feature) {
+  if (geoArea(feature) < 2 * Math.PI) return feature;
+  const {geometry} = feature;
+  const reverse = (polygon) => polygon.map((ring) => ring.toReversed());
+  const coordinates = geometry.type === "Polygon" ? reverse(geometry.coordinates) : geometry.coordinates.map(reverse);
+  return {...feature, geometry: {...geometry, coordinates}};
+}
+
+export async function loadCountries() {
+  const response = await fetch("data/country-boundaries.json");
+  if (!response.ok) throw new Error("Country boundaries could not be loaded.");
+  const data = await response.json();
+  if (data.type !== "FeatureCollection" || !data.features?.length) throw new Error("Invalid country boundaries.");
+  return data.features.map(clockwise);
+}
+
+export function mountGlobe(earth, countries, counts, countryName, selectCountry) {
+  const stage = earth.parentElement;
+  const tooltip = document.getElementById("map-tooltip");
+  const zoomIn = document.getElementById("zoom-in");
+  const zoomOut = document.getElementById("zoom-out");
+  const reset = document.getElementById("reset-globe");
+  const points = new Map(countries.map((feature) => [feature.id, POINTS.get(feature.id) || geoCentroid(feature)]));
+  const shapes = countries.map((feature) => [feature, svg("path", {
+    class: "land land-" + countryBin(counts.get(feature.id) || 0),
+    "data-country": feature.id,
+  })]);
+  const ranked = [...counts].sort(([a, aCount], [b, bCount]) => bCount - aCount || countryName(a).localeCompare(countryName(b)));
+  const definition = svg("defs");
+  const ocean = svg("radialGradient", {id: "ocean", cx: "36%", cy: "30%", r: "73%"});
+  ocean.append(svg("stop", {offset: "0%", "stop-color": "#305566"}), svg("stop", {offset: "100%", "stop-color": "#182f40"}));
+  definition.append(ocean);
+
+  const outer = svg("circle", {class: "globe-orbit outer-orbit", "pointer-events": "none"});
+  const inner = svg("circle", {class: "globe-orbit", "pointer-events": "none"});
+  const sphere = svg("circle", {class: "globe-ocean", fill: "url(#ocean)"});
+  const grid = svg("path", {class: "globe-grid", "pointer-events": "none"});
+  const land = svg("g");
+  const tags = svg("g");
+  land.append(...shapes.map(([, path]) => path));
+  earth.append(definition, outer, inner, sphere, grid, land, tags);
+
+  let view = {...DEFAULT_VIEW};
+  let selected = "";
   let drag;
+  let hovered;
   let frame;
 
   function draw() {
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
+    frame = undefined;
+    const {width, height} = stage.getBoundingClientRect();
     if (!width || !height) return;
-    const scale = devicePixelRatio || 1;
-    canvas.width = Math.round(width * scale);
-    canvas.height = Math.round(height * scale);
-    ctx.scale(scale, scale);
-    const radius = Math.min(height * .464, width * .42);
-    const cx = width / 2;
-    const cy = height / 2;
-    const latitude = view.latitude * RAD;
-    const sin = Math.sin(latitude);
-    const cos = Math.cos(latitude);
-    const project = ([lon, lat]) => {
-      const phi = lat * RAD;
-      const delta = (lon - view.longitude) * RAD;
-      const front = sin * Math.sin(phi) + cos * Math.cos(phi) * Math.cos(delta);
-      return [cx + radius * Math.cos(phi) * Math.sin(delta),
-        cy - radius * (cos * Math.sin(phi) - sin * Math.cos(phi) * Math.cos(delta)), front];
-    };
-
-    const fill = ctx.createRadialGradient(cx - 28, cy - 37, 5, cx, cy, radius);
-    fill.addColorStop(0, "#246053");
-    fill.addColorStop(1, "#153e37");
-    ctx.beginPath();
-    ctx.arc(cx, cy, radius, 0, 2 * Math.PI);
-    ctx.fillStyle = fill;
-    ctx.fill();
-    ctx.strokeStyle = "#7aad9b";
-    ctx.lineWidth = .65;
-    ctx.stroke();
-
-    ctx.strokeStyle = "#75ae993c";
-    ctx.lineWidth = .6;
-    function gridLine(points) {
-      ctx.beginPath();
-      let previous = false;
-      for (const point of points) {
-        const [x, y, front] = project(point);
-        if (front >= 0) {
-          if (previous) ctx.lineTo(x, y);
-          else ctx.moveTo(x, y);
-        }
-        previous = front >= 0;
+    const radius = Math.max(30, Math.min(width - 32, height - 42) / 2) * view.zoom;
+    const center = [width / 2, height / 2];
+    const projection = geoOrthographic()
+      .translate(center).scale(radius).rotate([-view.lon, -view.lat]).clipAngle(90).precision(0.65);
+    const path = geoPath(projection).digits(1);
+    earth.setAttribute("viewBox", "0 0 " + width + " " + height);
+    for (const [circle, offset] of [[outer, 17], [inner, 8], [sphere, 0]]) {
+      circle.setAttribute("cx", center[0]);
+      circle.setAttribute("cy", center[1]);
+      circle.setAttribute("r", radius + offset);
+    }
+    grid.setAttribute("d", path(GRID) || "");
+    for (const [feature, node] of shapes) {
+      node.setAttribute("d", path(feature) || "");
+      node.classList.toggle("selected-land", feature.id === selected);
+    }
+    const labelBoxes = [];
+    const markers = [];
+    const labels = [];
+    const ordered = selected ? [selected, ...ranked.map(([id]) => id).filter((id) => id !== selected)] : ranked.map(([id]) => id);
+    for (const id of ordered) {
+      const location = points.get(id);
+      if (!location || geoDistance([view.lon, view.lat], location) >= Math.PI / 2 - .035) continue;
+      const [x, y] = projection(location);
+      if (x < 9 || x > width - 9 || y < 9 || y > height - 9) continue;
+      const active = id === selected;
+      const marker = svg("g", {class: active ? "country-marker selected-marker" : "country-marker",
+        "data-country": id, transform: "translate(" + x + " " + y + ")"});
+      marker.append(svg("circle", {class: "marker-hit", r: active ? 11 : 8}),
+        svg("circle", {class: "marker-dot", r: active ? 4.6 : 3.4}));
+      markers.push(marker);
+      const name = countryName(id);
+      const count = String(counts.get(id) || 0);
+      const labelWidth = Math.min(width - 22, 31 + name.length * 6.2 + count.length * 7);
+      const left = clamp(x - labelWidth / 2, 8, width - labelWidth - 8);
+      const top = y < 37 ? y + 12 : y - 32;
+      if (active || labelBoxes.every((box) => left > box.right + 5 || left + labelWidth < box.left - 5
+        || top > box.bottom + 5 || top + 23 < box.top - 5)) {
+        if (!active && left + labelWidth > width - 52 && top < 145) continue;
+        labelBoxes.push({left, right: left + labelWidth, top, bottom: top + 23});
+        const tag = svg("g", {class: active ? "country-tag selected-tag" : "country-tag",
+          "data-country": id, transform: "translate(" + left + " " + top + ")"});
+        tag.append(svg("rect", {width: labelWidth, height: 24, rx: 6}),
+          svg("text", {x: 8, y: 15.5}, name),
+          svg("text", {x: labelWidth - 8, y: 15.5, "text-anchor": "end", class: "tag-count"}, count));
+        labels.push(tag);
       }
-      ctx.stroke();
     }
-    for (let lat = -60; lat <= 60; lat += 30) {
-      gridLine(Array.from({length: 181}, (_, i) => [i * 2 - 180, lat]));
-    }
-    for (let lon = -180; lon < 180; lon += 30) {
-      gridLine(Array.from({length: 91}, (_, i) => [lon, i * 2 - 90]));
-    }
-
-    ctx.beginPath();
-    for (const point of land) {
-      const [x, y, front] = project(point);
-      if (front < 0) continue;
-      const dot = .64 + front * .23;
-      ctx.moveTo(x + dot, y);
-      ctx.arc(x, y, dot, 0, 2 * Math.PI);
-    }
-    ctx.fillStyle = "#abccae9c";
-    ctx.fill();
-
-    visible = [];
-    for (const [region, coordinates] of Object.entries(locations)) {
-      if (!counts.has(region)) continue;
-      const [x, y, front] = project(coordinates);
-      if (front < .04) continue;
-      visible.push({region, x, y});
-      ctx.beginPath();
-      ctx.arc(x, y, 9, 0, 2 * Math.PI);
-      ctx.fillStyle = "#d7efa53e";
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(x, y, 4.2, 0, 2 * Math.PI);
-      ctx.fillStyle = "#ebf2ac";
-      ctx.fill();
-    }
+    tags.replaceChildren(...markers, ...labels);
   }
 
-  function refresh() {
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(draw);
+  function redraw() {
+    if (frame === undefined) frame = requestAnimationFrame(draw);
   }
 
-  new ResizeObserver(refresh).observe(canvas);
-  canvas.addEventListener("pointerdown", (event) => {
-    if (event.button !== 0) return;
-    drag = {x: event.clientX, y: event.clientY, ...view};
-    canvas.setPointerCapture(event.pointerId);
+  function clearHover() {
+    hovered?.classList.remove("hovered-land");
+    hovered = undefined;
+    tooltip.hidden = true;
+  }
+
+  function setView(next) {
+    view = next;
+    clearHover();
+    zoomIn.disabled = view.zoom >= MAX_ZOOM;
+    zoomOut.disabled = view.zoom <= MIN_ZOOM;
+    redraw();
+  }
+
+  function rotate(lon, lat) {
+    setView({...view, lon, lat: clamp(lat, -84, 84)});
+  }
+
+  function zoom(step) {
+    setView({...view, zoom: clamp(Math.round((view.zoom + step) * 100) / 100, MIN_ZOOM, MAX_ZOOM)});
+  }
+
+  earth.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    drag = {id: event.pointerId, x: event.clientX, y: event.clientY, view,
+      country: event.target.closest("[data-country]")?.dataset.country, moved: false};
+    earth.setPointerCapture(event.pointerId);
+    clearHover();
   });
-  canvas.addEventListener("pointermove", (event) => {
-    if (!drag) return;
-    view.longitude = drag.longitude - (event.clientX - drag.x) * .55;
-    view.latitude = clamp(drag.latitude + (event.clientY - drag.y) * .45, -75, 75);
-    refresh();
-  });
-  canvas.addEventListener("pointerup", (event) => {
-    if (!drag) return;
-    const distance = Math.hypot(event.clientX - drag.x, event.clientY - drag.y);
-    if (distance < 5) {
-      const box = canvas.getBoundingClientRect();
-      const marker = visible.find(({x, y}) => Math.hypot(x - event.clientX + box.left, y - event.clientY + box.top) < 13);
-      if (marker) selectRegion(marker.region);
+
+  earth.addEventListener("pointermove", (event) => {
+    if (drag?.id === event.pointerId) {
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+      drag.moved = true;
+      earth.classList.add("is-dragging");
+      const step = .45 / drag.view.zoom;
+      rotate(drag.view.lon - dx * step, drag.view.lat + dy * step);
+      return;
     }
-    drag = null;
+    if (event.pointerType === "touch") return;
+    const hit = event.target.closest("[data-country]");
+    const id = hit?.dataset.country;
+    if (!id) { clearHover(); return; }
+    if (hovered !== hit) {
+      clearHover();
+      hovered = hit;
+      if (hit.classList.contains("land")) hit.classList.add("hovered-land");
+    }
+    const count = counts.get(id) || 0;
+    tooltip.textContent = countryName(id) + " · " + count + (count === 1 ? " source" : " sources");
+    tooltip.hidden = false;
+    const box = stage.getBoundingClientRect();
+    const x = event.clientX - box.left;
+    const y = event.clientY - box.top;
+    tooltip.style.left = clamp(x + 12, 8, Math.max(8, box.width - tooltip.offsetWidth - 8)) + "px";
+    tooltip.style.top = clamp(y + 13, 8, box.height - tooltip.offsetHeight - 8) + "px";
   });
-  canvas.addEventListener("pointercancel", () => { drag = null; });
-  canvas.addEventListener("keydown", (event) => {
-    const direction = {ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, 9], ArrowDown: [0, -9]}[event.key];
-    if (!direction) return;
+
+  function finish(event) {
+    if (drag?.id !== event.pointerId) return;
+    const action = drag;
+    drag = undefined;
+    earth.classList.remove("is-dragging");
+    if (event.type === "pointerup" && !action.moved && action.country) selectCountry(action.country);
+  }
+
+  earth.addEventListener("pointerup", finish);
+  earth.addEventListener("pointercancel", finish);
+  earth.addEventListener("lostpointercapture", finish);
+  earth.addEventListener("pointerleave", clearHover);
+  earth.addEventListener("keydown", (event) => {
+    const turns = {ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, 12], ArrowDown: [0, -12]};
+    if (Object.hasOwn(turns, event.key)) {
+      const [lon, lat] = turns[event.key];
+      rotate(view.lon + lon, view.lat + lat);
+    } else if (event.key === "+" || event.key === "=") zoom(.2);
+    else if (event.key === "-") zoom(-.2);
+    else if (event.key === "Home") setView({...DEFAULT_VIEW});
+    else return;
     event.preventDefault();
-    view.longitude += direction[0];
-    view.latitude = clamp(view.latitude + direction[1], -75, 75);
-    refresh();
   });
-  reset.addEventListener("click", () => { Object.assign(view, initialView); refresh(); });
-  refresh();
-  return (region) => {
-    if (locations[region]) [view.longitude, view.latitude] = locations[region];
-    else Object.assign(view, initialView);
-    refresh();
+
+  zoomIn.addEventListener("click", () => zoom(.2));
+  zoomOut.addEventListener("click", () => zoom(-.2));
+  reset.addEventListener("click", () => setView({...DEFAULT_VIEW}));
+  new ResizeObserver(redraw).observe(stage);
+  setView(view);
+
+  return {
+    highlight(id) { selected = id; redraw(); },
+    focus(id, region) {
+      const point = points.get(id) || REGIONS[region];
+      if (point) rotate(...point);
+      else setView({...DEFAULT_VIEW});
+    },
   };
 }

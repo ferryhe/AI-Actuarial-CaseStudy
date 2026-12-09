@@ -1,4 +1,4 @@
-import { setupGlobe } from "./globe.js";
+import { loadCountries, mountGlobe } from "./globe.js?v=atlas";
 
 const get = (id) => document.getElementById(id);
 const PAGE_SIZE = 12;
@@ -7,6 +7,7 @@ const calendar = (value) => new Date(value + "T12:00:00Z");
 const formatDate = (value, options = {month: "short", day: "numeric", year: "numeric"}) =>
   new Intl.DateTimeFormat("en-US", {...options, timeZone: "UTC"}).format(calendar(value));
 const shortDate = (value) => formatDate(value, {month: "short", day: "numeric"});
+const regionNames = new Intl.DisplayNames("en", {type: "region", fallback: "none"});
 
 function offset(value, days) {
   const date = calendar(value);
@@ -46,32 +47,41 @@ function row(title, url, summary, dateLabel, topic, metadata) {
 }
 
 async function start() {
-  const response = await fetch("data/updates.json");
+  const response = await fetch("data/updates.json", {cache: "no-cache"});
   if (!response.ok) throw new Error("Unable to load the public snapshot.");
   const data = await response.json();
   if (data.schema_version !== 1) throw new Error("Unsupported public snapshot.");
   const sources = new Map(data.sources.map((source) => [source.id, source]));
+  const regions = distinct(data.sources.map((source) => source.region)).sort();
   const counts = new Map();
-  for (const source of data.sources) counts.set(source.region, (counts.get(source.region) || 0) + 1);
+  const names = new Map();
+  for (const source of data.sources) {
+    if (source.country) counts.set(source.country, (counts.get(source.country) || 0) + 1);
+  }
+  const countryLabel = (id) => names.get(id) || (/^[A-Z]{2}$/.test(id) && regionNames.of(id)) || id;
+  const sourceLocation = (source) => source.country ? countryLabel(source.country) : source.region;
   const dates = distinct(data.events.map((event) => event.observed_on));
   const run = data.last_run;
   if (run) dates.push(new Intl.DateTimeFormat("sv-SE", {timeZone: data.timezone}).format(new Date(run.started_at)));
   const days = distinct(dates).sort().reverse();
-  const weeks = distinct(days.map(monday));
-  const quarters = Object.keys(data.quarters).sort().reverse();
+  const periods = {daily: days, weekly: distinct(days.map(monday)), radar: Object.keys(data.quarters).sort().reverse(), sources: []};
+  const labels = {daily: formatDate, weekly: rangeLabel, radar: (value) => value.replace("-", " "), sources: () => ""};
   const eventsByUrl = new Map(data.events.map((event) => [event.url, event]));
-  const inputs = {period: get("period"), topic: get("topic"), search: get("search")};
+  const inputs = {period: get("period"), topic: get("topic"), search: get("search"), country: get("country"), region: get("region")};
   let state;
-  let focusGlobe;
+  let globe;
 
   function readLocation() {
     const params = new URLSearchParams(location.search);
     const view = params.get("view");
+    const country = params.get("country") || "";
+    const validCountry = /^(?:[A-Z]{2}|NE-\d+)$/.test(country) && (!names.size || names.has(country) || counts.has(country));
     return {
       view: Object.hasOwn(titles, view) ? view : "daily",
       period: params.get("period") || "",
       topic: data.topics.includes(params.get("topic")) ? params.get("topic") : "",
-      region: counts.has(params.get("region")) ? params.get("region") : "",
+      country: validCountry ? country : "",
+      region: !validCountry && regions.includes(params.get("region")) ? params.get("region") : "",
       search: (params.get("q") || "").slice(0, 200), page: 0,
     };
   }
@@ -79,46 +89,89 @@ async function start() {
   function saveLocation(push) {
     const url = new URL(location.href);
     url.search = "";
-    for (const [key, value] of Object.entries({view: state.view, period: state.period, topic: state.topic, region: state.region, q: state.search})) {
+    const fields = {view: state.view, period: state.period, topic: state.topic,
+      country: state.country, region: state.region, q: state.search};
+    for (const [key, value] of Object.entries(fields)) {
       if (value) url.searchParams.set(key, value);
     }
     history[push ? "pushState" : "replaceState"](null, "", url);
   }
 
+  function matchesLocation(source) {
+    return (!state.country || source.country === state.country) && (!state.region || source.region === state.region);
+  }
+
   function visible(item, source) {
     const query = state.search.trim().toLowerCase();
-    const content = [item.title || source.name, item.summary, source.name, item.topic].join(" ").toLowerCase();
-    return (!state.region || state.region === source.region) && (!state.topic || item.topic === state.topic)
-      && (!query || content.includes(query));
+    const content = [item.title || source.name, item.summary, source.name, item.topic, sourceLocation(source)].join(" ").toLowerCase();
+    return matchesLocation(source) && (!state.topic || item.topic === state.topic) && (!query || content.includes(query));
+  }
+
+  function countryOptions() {
+    const options = [option("", "All countries")];
+    const ids = distinct([...names.keys(), ...counts.keys(), ...(state.country ? [state.country] : [])]);
+    for (const group of [{label: "With tracked sources", mapped: true}, {label: "Other countries and territories", mapped: false}]) {
+      const members = ids.filter((id) => counts.has(id) === group.mapped)
+        .sort((a, b) => countryLabel(a).localeCompare(countryLabel(b)));
+      if (!members.length) continue;
+      const list = document.createElement("optgroup");
+      list.label = group.label;
+      list.append(...members.map((id) => option(id, countryLabel(id))));
+      options.push(list);
+    }
+    inputs.country.replaceChildren(...options);
+    inputs.country.value = state.country;
+  }
+
+  function renderDetails() {
+    const area = state.country ? countryLabel(state.country) : state.region || "All locations";
+    const group = data.sources.filter(matchesLocation);
+    get("location-name").textContent = area;
+    get("location-count").textContent = group.length;
+    get("location-count-label").textContent = group.length === 1 ? "tracked source" : "tracked sources";
+    get("location-empty").hidden = group.length > 0;
+    get("location-sources").replaceChildren(...group.slice(0, 5).map((source) => {
+      const item = element("li");
+      const link = element("a", "", source.name + " ↗");
+      link.href = source.url;
+      item.append(link, element("span", "", (source.kind === "github" ? "GitHub" : "Website") + " · " + source.topic));
+      return item;
+    }));
   }
 
   function render() {
     const view = state.view;
-    const available = {daily: days, weekly: weeks, radar: quarters, sources: []}[view];
+    const available = periods[view];
     if (!available.includes(state.period)) state.period = available[0] || "";
-    const label = {daily: formatDate, weekly: rangeLabel, radar: (value) => value.replace("-", " "), sources: () => ""}[view];
+    const label = labels[view];
     get("stream-title").textContent = titles[view];
     get("period-label").textContent = {daily: "Day", weekly: "Week", radar: "Quarter", sources: ""}[view];
     inputs.period.parentElement.hidden = view === "sources";
-    inputs.period.replaceChildren(...available.map((period) => option(period, label(period))));
+    if (inputs.period.dataset.view !== view) {
+      inputs.period.replaceChildren(...available.map((period) => option(period, label(period))));
+      inputs.period.dataset.view = view;
+    }
     inputs.period.disabled = !available.length;
     inputs.period.value = state.period;
     inputs.topic.value = state.topic;
+    inputs.region.value = state.region;
+    if (inputs.country.value !== state.country) countryOptions();
     if (inputs.search.value !== state.search) inputs.search.value = state.search;
-    for (const link of document.querySelectorAll("[data-view]")) {
+    get("reset-filters").disabled = !(state.country || state.region || state.topic || state.search || (state.period && state.period !== available[0]));
+    for (const link of document.querySelectorAll("nav [data-view]")) {
       const active = link.dataset.view === view || (link.closest(".topbar") && link.dataset.view === "daily" && view === "weekly");
       if (active) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     }
-    for (const button of get("region-controls").children) {
-      button.setAttribute("aria-pressed", String(button.dataset.region === state.region));
+    for (const button of get("top-countries").querySelectorAll("button")) {
+      button.setAttribute("aria-pressed", String(button.dataset.country === state.country));
     }
+    globe?.highlight(state.country);
 
-    let items = [];
-    if (view === "sources") items = data.sources;
+    let items = data.sources;
     if (view === "daily") items = data.events.filter((event) => event.observed_on === state.period);
     if (view === "weekly") items = data.events.filter((event) => monday(event.observed_on) === state.period);
-    if (view === "radar") items = (data.quarters[state.period] || []).map((url) => eventsByUrl.get(url));
+    if (view === "radar") items = (data.quarters[state.period] || []).map((url) => eventsByUrl.get(url)).filter(Boolean);
     items = items.filter((item) => visible(item, sources.get(item.source) || item));
 
     const pages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
@@ -126,12 +179,12 @@ async function start() {
     const current = items.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE);
     const heading = view === "sources" ? "Public sources" : state.period ? label(state.period) : "Archive";
     const noun = view === "sources" ? "source" : view === "radar" ? "evidence item" : "update";
-    const suffix = state.region ? " · " + state.region : "";
-    get("period-caption").textContent = heading + " · " + items.length + " " + noun + (items.length === 1 ? "" : "s") + suffix;
+    const area = state.country ? countryLabel(state.country) : state.region;
+    get("period-caption").textContent = heading + " · " + items.length + " " + noun + (items.length === 1 ? "" : "s") + (area ? " · " + area : "");
 
     get("results").replaceChildren(...current.map((item) => {
       if (view === "sources") {
-        return row(item.name, item.url, item.summary, item.kind === "github" ? "GitHub" : "Website", item.topic, item.region);
+        return row(item.name, item.url, item.summary, item.kind === "github" ? "GitHub" : "Website", item.topic, sourceLocation(item));
       }
       const source = sources.get(item.source);
       const published = item.published_on ? formatDate(item.published_on) : item.publication_label;
@@ -140,13 +193,14 @@ async function start() {
       return row(item.title, item.url, item.summary, shownOn, item.topic, meta);
     }));
     if (!items.length) {
-      const message = state.region || state.topic || state.search ? "No matches for these filters." : "No entries found for this period.";
+      const message = state.country || state.region || state.topic || state.search ? "No matches for these filters." : "No entries found for this period.";
       get("results").append(element("p", "empty", message));
     }
     get("pagination").hidden = pages <= 1;
     get("page-status").textContent = "Page " + (state.page + 1) + " of " + pages;
     get("previous-page").disabled = state.page === 0;
     get("next-page").disabled = state.page + 1 >= pages;
+    renderDetails();
   }
 
   function update(changes, push = false) {
@@ -155,52 +209,73 @@ async function start() {
     saveLocation(push);
   }
 
+  function selectCountry(country, focus) {
+    update({country, region: ""});
+    if (focus) globe?.focus(country, "");
+  }
+
   state = readLocation();
+  countryOptions();
   get("total-sources").textContent = data.sources.length;
-  get("total-regions").textContent = [...counts.keys()].filter((name) => name !== "Global").length;
+  get("total-countries").textContent = counts.size;
   get("total-events").textContent = data.events.length;
   get("snapshot-status").textContent = run
     ? new Intl.DateTimeFormat("en-US", {dateStyle: "medium", timeZone: data.timezone}).format(new Date(run.started_at))
       + " · " + run.succeeded + " of " + run.checked + " checks succeeded."
     : "Initial editorial snapshot · automated collection pending.";
 
-  for (const [name, count] of [["", null], ...[...counts.entries()].sort()]) {
-    const button = element("button", "", name ? name + " " + count : "All regions");
+  for (const [id, count] of [...counts].sort(([a, countA], [b, countB]) =>
+    countB - countA || countryLabel(a).localeCompare(countryLabel(b))).slice(0, 4)) {
+    const item = element("li");
+    const button = element("button");
     button.type = "button";
-    button.dataset.region = name;
-    button.addEventListener("click", () => {
-      update({region: state.region === name ? "" : name});
-      focusGlobe?.(state.region);
-    });
-    get("region-controls").append(button);
+    button.dataset.country = id;
+    button.append(element("span", "", countryLabel(id)), element("span", "rank-count", String(count)));
+    button.addEventListener("click", () => selectCountry(state.country === id ? "" : id, true));
+    item.append(button);
+    get("top-countries").append(item);
   }
 
+  for (const region of regions) inputs.region.append(option(region, region));
   for (const topic of data.topics) inputs.topic.append(option(topic, topic));
-  get("toolbar").hidden = false;
   for (const link of document.querySelectorAll("[data-view]")) {
     link.addEventListener("click", (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       update({view: link.dataset.view, period: ""}, true);
-      if (link.closest(".topbar")) get("updates").scrollIntoView();
+      if (link.closest(".topbar, .country-panel")) get("updates").scrollIntoView();
     });
   }
+  inputs.country.addEventListener("change", () => selectCountry(inputs.country.value, true));
+  inputs.region.addEventListener("change", () => {
+    update({region: inputs.region.value, country: ""});
+    globe?.focus("", state.region);
+  });
   inputs.period.addEventListener("change", () => update({period: inputs.period.value}));
   inputs.topic.addEventListener("change", () => update({topic: inputs.topic.value}));
   inputs.search.addEventListener("input", () => update({search: inputs.search.value}));
+  get("reset-filters").addEventListener("click", () => {
+    update({country: "", region: "", topic: "", search: "", period: ""});
+    globe?.focus("", "");
+  });
   get("previous-page").addEventListener("click", () => { state.page -= 1; render(); });
   get("next-page").addEventListener("click", () => { state.page += 1; render(); });
-  addEventListener("popstate", () => { state = readLocation(); render(); });
+  addEventListener("popstate", () => { state = readLocation(); render(); globe?.focus(state.country, state.region); });
   render();
 
-  setupGlobe(get("globe"), get("reset-globe"), counts, (region) => update({region})).then((focus) => {
-    focusGlobe = focus;
-    focusGlobe?.(state.region);
-  }).catch((error) => {
+  try {
+    const countries = await loadCountries();
+    for (const feature of countries) names.set(feature.id, countryLabel(feature.id) === feature.id ? feature.properties.name : countryLabel(feature.id));
+    countryOptions();
+    globe = mountGlobe(get("globe"), countries, counts, countryLabel, (id) => selectCountry(id, false));
+    globe.focus(state.country, state.region);
+    render();
+  } catch (error) {
     console.error(error);
     get("globe").hidden = true;
-    get("reset-globe").hidden = true;
-  });
+    get("reset-globe").parentElement.hidden = true;
+    get("map-error").hidden = false;
+  }
 }
 
 start().catch((error) => {
