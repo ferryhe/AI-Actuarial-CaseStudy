@@ -1,8 +1,8 @@
-import { loadCountries, mountGlobe } from "./globe.js?v=atlas";
-
 const get = (id) => document.getElementById(id);
 const PAGE_SIZE = 12;
 const titles = {daily: "Daily updates", weekly: "Weekly updates", sources: "Source directory", radar: "Quarterly Actuarial AI Radar"};
+const standalone = document.body.dataset.page;
+const pagePaths = {sources: "sources/", radar: "radar/"};
 const calendar = (value) => new Date(value + "T12:00:00Z");
 const formatDate = (value, options = {month: "short", day: "numeric", year: "numeric"}) =>
   new Intl.DateTimeFormat("en-US", {...options, timeZone: "UTC"}).format(calendar(value));
@@ -47,7 +47,7 @@ function row(title, url, summary, dateLabel, topic, metadata) {
 }
 
 async function start() {
-  const response = await fetch("data/updates.json", {cache: "no-cache"});
+  const response = await fetch(new URL("data/updates.json", import.meta.url), {cache: "no-cache"});
   if (!response.ok) throw new Error("Unable to load the public snapshot.");
   const data = await response.json();
   if (data.schema_version !== 1) throw new Error("Unsupported public snapshot.");
@@ -68,6 +68,9 @@ async function start() {
   const labels = {daily: formatDate, weekly: rangeLabel, radar: (value) => value.replace("-", " "), sources: () => ""};
   const eventsByUrl = new Map(data.events.map((event) => [event.url, event]));
   const inputs = {period: get("period"), topic: get("topic"), search: get("search"), country: get("country"), region: get("region")};
+  const earth = get("globe");
+  const ranking = get("top-countries");
+  const status = get("snapshot-status");
   let state;
   let globe;
 
@@ -77,7 +80,7 @@ async function start() {
     const country = params.get("country") || "";
     const validCountry = /^(?:[A-Z]{2}|NE-\d+)$/.test(country) && (!names.size || names.has(country) || counts.has(country));
     return {
-      view: Object.hasOwn(titles, view) ? view : "daily",
+      view: standalone || (view === "weekly" ? "weekly" : "daily"),
       period: params.get("period") || "",
       topic: data.topics.includes(params.get("topic")) ? params.get("topic") : "",
       country: validCountry ? country : "",
@@ -86,14 +89,19 @@ async function start() {
     };
   }
 
-  function saveLocation(push) {
-    const url = new URL(location.href);
-    url.search = "";
-    const fields = {view: state.view, period: state.period, topic: state.topic,
-      country: state.country, region: state.region, q: state.search};
+  function writeFilters(url) {
+    const fields = {topic: state.topic, country: state.country, region: state.region, q: state.search};
     for (const [key, value] of Object.entries(fields)) {
       if (value) url.searchParams.set(key, value);
     }
+  }
+
+  function saveLocation(push) {
+    const url = new URL(location.href);
+    url.search = "";
+    if (!standalone) url.searchParams.set("view", state.view);
+    if (state.period) url.searchParams.set("period", state.period);
+    writeFilters(url);
     history[push ? "pushState" : "replaceState"](null, "", url);
   }
 
@@ -137,6 +145,9 @@ async function start() {
       item.append(link, element("span", "", (source.kind === "github" ? "GitHub" : "Website") + " · " + source.topic));
       return item;
     }));
+    const directory = new URL(pagePaths.sources, import.meta.url);
+    writeFilters(directory);
+    get("browse-location").href = directory.href;
   }
 
   function render() {
@@ -144,26 +155,26 @@ async function start() {
     const available = periods[view];
     if (!available.includes(state.period)) state.period = available[0] || "";
     const label = labels[view];
-    get("stream-title").textContent = titles[view];
-    get("period-label").textContent = {daily: "Day", weekly: "Week", radar: "Quarter", sources: ""}[view];
-    inputs.period.parentElement.hidden = view === "sources";
-    if (inputs.period.dataset.view !== view) {
-      inputs.period.replaceChildren(...available.map((period) => option(period, label(period))));
-      inputs.period.dataset.view = view;
+    if (earth) get("stream-title").textContent = titles[view];
+    if (inputs.period) {
+      get("period-label").textContent = {daily: "Day", weekly: "Week", radar: "Quarter"}[view];
+      if (inputs.period.dataset.view !== view) {
+        inputs.period.replaceChildren(...available.map((period) => option(period, label(period))));
+        inputs.period.dataset.view = view;
+      }
+      inputs.period.disabled = !available.length;
+      inputs.period.value = state.period;
     }
-    inputs.period.disabled = !available.length;
-    inputs.period.value = state.period;
     inputs.topic.value = state.topic;
     inputs.region.value = state.region;
     if (inputs.country.value !== state.country) countryOptions();
     if (inputs.search.value !== state.search) inputs.search.value = state.search;
     get("reset-filters").disabled = !(state.country || state.region || state.topic || state.search || (state.period && state.period !== available[0]));
-    for (const link of document.querySelectorAll("nav [data-view]")) {
-      const active = link.dataset.view === view || (link.closest(".topbar") && link.dataset.view === "daily" && view === "weekly");
-      if (active) link.setAttribute("aria-current", "page");
+    for (const link of document.querySelectorAll("[data-view]")) {
+      if (link.dataset.view === view) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     }
-    for (const button of get("top-countries").querySelectorAll("button")) {
+    for (const button of ranking?.querySelectorAll("button") || []) {
       button.setAttribute("aria-pressed", String(button.dataset.country === state.country));
     }
     globe?.highlight(state.country);
@@ -200,7 +211,7 @@ async function start() {
     get("page-status").textContent = "Page " + (state.page + 1) + " of " + pages;
     get("previous-page").disabled = state.page === 0;
     get("next-page").disabled = state.page + 1 >= pages;
-    renderDetails();
+    if (earth) renderDetails();
   }
 
   function update(changes, push = false) {
@@ -216,24 +227,27 @@ async function start() {
 
   state = readLocation();
   countryOptions();
-  get("total-sources").textContent = data.sources.length;
-  get("total-countries").textContent = counts.size;
-  get("total-events").textContent = data.events.length;
-  get("snapshot-status").textContent = run
-    ? new Intl.DateTimeFormat("en-US", {dateStyle: "medium", timeZone: data.timezone}).format(new Date(run.started_at))
-      + " · " + run.succeeded + " of " + run.checked + " checks succeeded."
-    : "Initial editorial snapshot · automated collection pending.";
+  if (earth) {
+    get("total-sources").textContent = data.sources.length;
+    get("total-countries").textContent = counts.size;
+    get("total-events").textContent = data.events.length;
+    status.textContent = run
+      ? new Intl.DateTimeFormat("en-US", {dateStyle: "medium", timeZone: data.timezone}).format(new Date(run.started_at))
+        + " · " + run.succeeded + " of " + run.checked + " checks succeeded."
+      : "Initial editorial snapshot · automated collection pending.";
 
-  for (const [id, count] of [...counts].sort(([a, countA], [b, countB]) =>
-    countB - countA || countryLabel(a).localeCompare(countryLabel(b))).slice(0, 4)) {
-    const item = element("li");
-    const button = element("button");
-    button.type = "button";
-    button.dataset.country = id;
-    button.append(element("span", "", countryLabel(id)), element("span", "rank-count", String(count)));
-    button.addEventListener("click", () => selectCountry(state.country === id ? "" : id, true));
-    item.append(button);
-    get("top-countries").append(item);
+    const top = [...counts].sort(([a, countA], [b, countB]) =>
+      countB - countA || countryLabel(a).localeCompare(countryLabel(b))).slice(0, 4);
+    for (const [id, count] of top) {
+      const item = element("li");
+      const button = element("button");
+      button.type = "button";
+      button.dataset.country = id;
+      button.append(element("span", "", countryLabel(id)), element("span", "rank-count", String(count)));
+      button.addEventListener("click", () => selectCountry(state.country === id ? "" : id, true));
+      item.append(button);
+      ranking.append(item);
+    }
   }
 
   for (const region of regions) inputs.region.append(option(region, region));
@@ -243,7 +257,6 @@ async function start() {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       update({view: link.dataset.view, period: ""}, true);
-      if (link.closest(".topbar, .country-panel")) get("updates").scrollIntoView();
     });
   }
   inputs.country.addEventListener("change", () => selectCountry(inputs.country.value, true));
@@ -251,7 +264,7 @@ async function start() {
     update({region: inputs.region.value, country: ""});
     globe?.focus("", state.region);
   });
-  inputs.period.addEventListener("change", () => update({period: inputs.period.value}));
+  inputs.period?.addEventListener("change", () => update({period: inputs.period.value}));
   inputs.topic.addEventListener("change", () => update({topic: inputs.topic.value}));
   inputs.search.addEventListener("input", () => update({search: inputs.search.value}));
   get("reset-filters").addEventListener("click", () => {
@@ -263,24 +276,41 @@ async function start() {
   addEventListener("popstate", () => { state = readLocation(); render(); globe?.focus(state.country, state.region); });
   render();
 
+  if (!earth) return;
   try {
+    const {loadCountries, mountGlobe} = await import("./globe.js?v=atlas");
     const countries = await loadCountries();
     for (const feature of countries) names.set(feature.id, countryLabel(feature.id) === feature.id ? feature.properties.name : countryLabel(feature.id));
     countryOptions();
-    globe = mountGlobe(get("globe"), countries, counts, countryLabel, (id) => selectCountry(id, false));
+    globe = mountGlobe(earth, countries, counts, countryLabel, (id) => selectCountry(id, false));
     globe.focus(state.country, state.region);
     render();
   } catch (error) {
     console.error(error);
-    get("globe").hidden = true;
+    earth.hidden = true;
     get("reset-globe").parentElement.hidden = true;
     get("map-error").hidden = false;
   }
 }
 
-start().catch((error) => {
-  console.error(error);
-  get("period-caption").textContent = "The public snapshot could not be loaded.";
-  get("snapshot-status").textContent = "Snapshot unavailable.";
-  get("results").append(element("p", "empty", "Reload the page or open the public JSON feed."));
-});
+function redirectLegacyView() {
+  const current = new URL(location.href);
+  const view = current.searchParams.get("view");
+  if (standalone || !Object.hasOwn(pagePaths, view)) return false;
+  const next = new URL(pagePaths[view], import.meta.url);
+  current.searchParams.delete("view");
+  next.search = current.searchParams.toString();
+  next.hash = current.hash;
+  location.replace(next);
+  return true;
+}
+
+if (!redirectLegacyView()) {
+  start().catch((error) => {
+    console.error(error);
+    get("period-caption").textContent = "The public snapshot could not be loaded.";
+    const status = get("snapshot-status");
+    if (status) status.textContent = "Snapshot unavailable.";
+    get("results").append(element("p", "empty", "Reload the page or open the public JSON feed."));
+  });
+}

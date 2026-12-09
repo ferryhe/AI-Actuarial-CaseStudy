@@ -2,6 +2,10 @@
 
 A public index of actuarial AI updates, case studies, tools, and research. GitHub Pages serves `docs/`. Public snapshots originate in a local collection and editorial workflow.
 
+- [Updates and globe](docs/index.html)
+- [Source directory](docs/sources/index.html)
+- [Quarterly Radar](docs/radar/index.html)
+
 - [JSON feed](docs/data/updates.json)
 - [IAA-AITF contribution review](docs/data/iaa-brief.md)
 - [Quarterly Actuarial AI Radar](docs/data/quarterly-radar.md)

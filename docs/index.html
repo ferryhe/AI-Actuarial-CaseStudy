@@ -6,8 +6,8 @@
   <meta name="description" content="Explore actuarial AI case studies, public repositories, and research by country and date.">
   <meta name="theme-color" content="#f2f5f6">
   <title>Actuarial AI Monitor</title>
-  <link rel="stylesheet" href="site.css?v=atlas">
-  <script type="module" src="site.js?v=atlas"></script>
+  <link rel="stylesheet" href="site.css?v=pages">
+  <script type="module" src="site.js?v=pages"></script>
 </head>
 <body>
   <a class="skip" href="#updates">Skip to results</a>
@@ -15,9 +15,9 @@
     <div class="shell topbar-content">
       <a href="./" class="brand"><span class="brand-mark" aria-hidden="true">◉</span>Actuarial AI Monitor</a>
       <nav class="top-links" aria-label="Site navigation">
-        <a href="?view=daily#updates" data-view="daily">Updates</a>
-        <a href="?view=sources#updates" data-view="sources">Sources</a>
-        <a href="?view=radar#updates" data-view="radar">Quarterly Radar</a>
+        <a href="./" aria-current="page">Updates</a>
+        <a href="sources/">Sources</a>
+        <a href="radar/">Quarterly Radar</a>
       </nav>
       <a class="utility" href="https://github.com/ferryhe/AI-Actuarial-CaseStudy">GitHub <span aria-hidden="true">↗</span></a>
     </div>
@@ -76,7 +76,7 @@
           </div>
           <ul id="location-sources" class="location-sources"></ul>
           <p id="location-empty" class="location-empty" hidden>No sources tracked in this location yet.</p>
-          <a class="browse" href="?view=sources#updates" data-view="sources">Browse source directory <span aria-hidden="true">→</span></a>
+          <a class="browse" id="browse-location" href="sources/">Browse source directory <span aria-hidden="true">→</span></a>
         </div>
       </aside>
     </div>
@@ -86,8 +86,6 @@
         <nav class="period-nav" aria-label="Update views">
           <a href="?view=daily#updates" data-view="daily">Daily</a>
           <a href="?view=weekly#updates" data-view="weekly">Weekly</a>
-          <a href="?view=sources#updates" data-view="sources">Sources</a>
-          <a href="?view=radar#updates" data-view="radar">Radar</a>
         </nav>
       </div>
       <div class="monitor-layout">

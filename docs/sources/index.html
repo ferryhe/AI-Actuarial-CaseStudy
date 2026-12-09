@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse tracked actuarial AI repositories, research, and organizations.">
+  <meta name="theme-color" content="#f2f5f6">
+  <title>Source directory · Actuarial AI Monitor</title>
+  <link rel="stylesheet" href="../site.css?v=pages">
+  <script type="module" src="../site.js?v=pages"></script>
+</head>
+<body data-page="sources">
+  <a class="skip" href="#updates">Skip to results</a>
+  <header class="topbar">
+    <div class="shell topbar-content">
+      <a href="../" class="brand"><span class="brand-mark" aria-hidden="true">◉</span>Actuarial AI Monitor</a>
+      <nav class="top-links" aria-label="Site navigation">
+        <a href="../">Updates</a>
+        <a href="../sources/" aria-current="page">Sources</a>
+        <a href="../radar/">Quarterly Radar</a>
+      </nav>
+      <a class="utility" href="https://github.com/ferryhe/AI-Actuarial-CaseStudy">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell directory">
+    <section class="intro" aria-labelledby="title">
+      <div><h1 id="title">Source directory</h1><p>Browse tracked actuarial AI repositories, research, and organizations.</p></div>
+      <a class="utility" href="../data/updates.json">Public JSON feed <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="panel filters" aria-labelledby="filters-title">
+      <div class="panel-header"><h2 id="filters-title">Filters</h2><button id="reset-filters" class="text-button" type="button" disabled>Reset</button></div>
+      <div class="fields">
+        <label class="field"><span>Search</span><input id="search" type="search" maxlength="200" placeholder="Keyword or source"></label>
+        <label class="field"><span>Country</span><select id="country"><option value="">All countries</option></select></label>
+        <label class="field"><span>Region</span><select id="region"><option value="">All regions</option></select></label>
+        <label class="field"><span>Topic</span><select id="topic"><option value="">All topics</option></select></label>
+      </div>
+    </section>
+    <section class="stream" id="updates" aria-labelledby="title">
+      <div class="stream-header"><p id="period-caption" aria-live="polite">Loading the public snapshot…</p></div>
+      <div class="main-panel">
+        <div id="results" aria-live="polite"></div>
+        <div id="pagination" class="pagination" hidden><button id="previous-page" type="button">Previous</button><span id="page-status"></span><button id="next-page" type="button">Next</button></div>
+        <noscript><p class="empty">Use the <a href="../data/updates.json">public feed</a> or enable JavaScript to browse.</p></noscript>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>Actuarial AI Monitor</span><a href="../">Updates and globe <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>
