@@ -6,8 +6,8 @@
   <meta name="description" content="Explore actuarial AI case studies, public repositories, and research by location and date.">
   <meta name="theme-color" content="#f2f5f6">
   <title>Actuarial AI Monitor</title>
-  <link rel="stylesheet" href="site.css?v=feed">
-  <script type="module" src="site.js?v=update-counts"></script>
+  <link rel="stylesheet" href="site.css?v=unclassified-updates">
+  <script type="module" src="site.js?v=unclassified-updates"></script>
 </head>
 <body>
   <a class="skip" href="#updates">Skip to results</a>
@@ -45,11 +45,15 @@
           <label class="field"><span>Topic</span><select id="topic"><option value="">All topics</option></select></label>
           <label class="field period-field"><span id="period-label">Date range</span><select id="period"></select></label>
         </div>
-        <div class="ranked"><h3>Top matches by update count</h3><ul id="top-countries"></ul></div>
+        <div class="ranked">
+          <h3>Top matches by update count</h3>
+          <ul id="top-countries"></ul>
+          <p id="unclassified-updates" class="rank-summary" hidden><span>Global / Unclassified</span><strong id="unclassified-count" class="rank-count"></strong></p>
+        </div>
       </section>
       <section class="panel coverage" aria-labelledby="coverage-title">
         <div class="panel-header coverage-header">
-          <div><h2 id="coverage-title">Global coverage</h2><p>Matching updates by country or region</p></div>
+          <div><h2 id="coverage-title">Global coverage</h2><p id="coverage-caption">Matching updates by country or region</p></div>
         </div>
         <div class="map-stage">
           <svg id="globe" role="img" aria-label="Interactive globe" aria-describedby="map-help" tabindex="0"></svg>

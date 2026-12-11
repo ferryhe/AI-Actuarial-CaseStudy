@@ -56,6 +56,7 @@ button:disabled { cursor: default; opacity: .42; }
 .ranked button { background: none; border: 1px solid transparent; border-radius: 6px; min-height: 28px; padding: .18rem .45rem; display: flex; align-items: center; justify-content: space-between; text-align: left; gap: .4rem; width: 100%; font-size: .75rem; font-weight: 620; }
 .ranked button:hover, .ranked button[aria-pressed=true] { border-color: #c6e0d6; background: var(--soft); }
 .rank-count { color: var(--accent); font-variant-numeric: tabular-nums; }
+.rank-summary { display: flex; justify-content: space-between; gap: .4rem; margin: .35rem 0 0; padding: .45rem .45rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
 .coverage { background: #1b3442; border-color: #294653; color: #f1f8f8; overflow: hidden; }
 .coverage-header { background: #203a48; border-color: #365360; }
 .coverage-header p { margin: .08rem 0 0; font-size: .76rem; color: #b1c8d0; }
