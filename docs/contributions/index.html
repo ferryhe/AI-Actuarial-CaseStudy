@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read proposed IAA catalog entries and editorial recommendations from Actuarial AI Monitor.">
+  <meta name="theme-color" content="#f2f5f6">
+  <title>Proposed IAA catalog entries · Actuarial AI Monitor</title>
+  <link rel="stylesheet" href="../site.css?v=contributions">
+</head>
+<body>
+  <a class="skip" href="#two-stage-tabpfn">Skip to the draft</a>
+  <header class="topbar">
+    <div class="shell topbar-content">
+      <a href="../" class="brand"><span class="brand-mark" aria-hidden="true">◉</span>Actuarial AI Monitor</a>
+      <nav class="top-links" aria-label="Site navigation">
+        <a href="../">Updates</a>
+        <a href="../sources/">Sources</a>
+        <a href="../radar/">Quarterly Radar</a>
+      </nav>
+      <a class="utility" href="https://github.com/ferryhe/AI-Actuarial-CaseStudy">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell contributions" aria-labelledby="title">
+    <header class="intro">
+      <div>
+        <h1 id="title">Proposed IAA catalog entries</h1>
+        <p>English drafts and editorial recommendations from Actuarial AI Monitor.</p>
+      </div>
+    </header>
+    <div class="monitor-layout">
+      <article class="panel contribution-draft" id="two-stage-tabpfn" aria-labelledby="tabpfn-title">
+        <header>
+          <p class="contribution-date">Reviewed <time datetime="2026-12-11">December 11, 2026</time></p>
+          <h2 id="tabpfn-title">Two-Stage TabPFN for Zero-Inflated Counts</h2>
+        </header>
+        <dl class="contribution-fields">
+          <div><dt>Author</dt><dd>IFoA Actuarial Data Science Working Party (project attribution)</dd></div>
+          <div><dt>Date</dt><dd><time datetime="2026-11-23">2026-11-23</time></dd></div>
+          <div>
+            <dt>Resources</dt>
+            <dd><a href="https://github.com/IFoA-ADSWP/tabular-foundation-model/blob/2b2bf573e65faea7bf6b930e84192762b4d6b29f/docs/experiments/zero-inflation/ZERO_INFLATION_HURDLE_RESULT.md">Experiment report</a>, <a href="https://github.com/IFoA-ADSWP/tabular-foundation-model/tree/2b2bf573e65faea7bf6b930e84192762b4d6b29f/scripts/eval/zero_inflation">Code and result tables</a></dd>
+          </div>
+          <div><dt>Type</dt><dd>Case Study</dd></div>
+          <div><dt>Level</dt><dd><span aria-hidden="true">🟨🟨⬜</span> Advanced</dd></div>
+          <div><dt>Field</dt><dd>P&amp;C</dd></div>
+          <div><dt>Primary Topics</dt><dd>Claim Frequency, Tabular Foundation Models</dd></div>
+          <div><dt>Secondary Topics</dt><dd>Zero Inflation, Hurdle Models, Probabilistic Forecasting</dd></div>
+          <div><dt>Language(s)</dt><dd>English</dd></div>
+          <div><dt>Programming Language(s)</dt><dd>Python</dd></div>
+          <div>
+            <dt>Methods and/or Models</dt>
+            <dd>Hosted TabPFN <code>v3.5_default</code>. A classifier estimates the probability of a positive count, and a second model estimates the distribution of counts conditional on positivity. The comparisons include single-stage TabPFN and a correctly specified zero-inflated negative binomial GLM.</dd>
+          </div>
+          <div>
+            <dt>Notes</dt>
+            <dd>Synthetic data. The repository code is MIT-licensed. Full reruns require access to the hosted model. The review checked the aggregate differences against the committed CSVs. The study did not evaluate real-world tariff performance.</dd>
+          </div>
+        </dl>
+        <h3>Abstract/Summary</h3>
+        <p class="contribution-abstract">On held-out synthetic data with at least 50% structural zeros, the two-stage model improved predictive negative log-likelihood by about 0.03 nats per observation relative to single-stage TabPFN. The improvement was consistent across ten simulation seeds at each of three dispersion settings. The two-stage model approached the negative binomial reference, with most of the improvement coming from the estimated probability of zero claims.</p>
+      </article>
+      <aside class="sidebar" aria-label="Editorial recommendation and archive">
+        <section class="side-block contribution-recommendation" aria-labelledby="recommendation-title">
+          <h2 id="recommendation-title">Editorial recommendation</h2>
+          <p><strong>Update the existing IFoA listing.</strong> Add the experiment as a follow-up to the working party’s research and cross-reference the catalog’s separate TabPFN motor pricing study.</p>
+          <p><strong>Describe the finding as synthetic evidence.</strong> The committed tables gave a reduction of 0.030 to 0.034 nats in negative log-likelihood, with improvements across all ten seeds at each dispersion setting.</p>
+          <p><strong>Before applying it to a portfolio,</strong> check exposure handling and calibration on real data, and confirm the hosted model’s terms before a full rerun.</p>
+        </section>
+        <nav class="side-block" aria-labelledby="related-title">
+          <h3 id="related-title">Related material</h3>
+          <a href="../?range=all&amp;q=zero-inflated+counts#updates">Study update on the Monitor</a>
+          <a href="iaa-candidate-entries-2026-12-10.md">Earlier English drafts · December 10, 2026</a>
+          <a href="../data/iaa-brief.md">IAA contribution review</a>
+        </nav>
+      </aside>
+    </div>
+  </main>
+  <footer class="shell footer"><span>Actuarial AI Monitor</span><a href="../#updates">Back to Updates</a></footer>
+</body>
+</html>
