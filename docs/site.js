@@ -70,14 +70,6 @@ function dateBounds(period, today, legacyWeek) {
   return [first, today];
 }
 
-function countryCounts(sourceList) {
-  const counts = new Map();
-  for (const source of sourceList) {
-    if (source.country) counts.set(source.country, (counts.get(source.country) || 0) + 1);
-  }
-  return counts;
-}
-
 function element(tag, className, content) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -116,7 +108,7 @@ async function start() {
   if (data.schema_version !== 1) throw new Error("Unsupported public snapshot.");
   const sources = new Map(data.sources.map((source) => [source.id, source]));
   const regions = distinct(data.sources.map((source) => source.region)).sort();
-  const counts = countryCounts(data.sources);
+  const trackedCountries = new Set(data.sources.map((source) => source.country).filter(Boolean));
   const names = new Map();
   const countryLabel = (id) => locationNames.get(id) || (/^[A-Z]{2}$/.test(id) && regionNames.of(id)) || names.get(id) || id;
   const sourceLocation = (source) => source.country ? countryLabel(source.country) : source.region;
@@ -131,7 +123,7 @@ async function start() {
   const status = get("snapshot-status");
   let state;
   let globe;
-  let coverageSources = [];
+  let coverageUpdates = [];
   let pageRequest;
   let searchIndex;
   let radarQuarter;
@@ -141,7 +133,7 @@ async function start() {
     const period = (!standalone && params.get("range")) || params.get("period") || "";
     const country = locationCode(params.get("country") || "");
     const validCountry = /^(?:[A-Z]{2}|NE-\d+)$/.test(country)
-      && (!names.size || names.has(country) || counts.has(country) || additionalLocations.includes(country));
+      && (!names.size || names.has(country) || trackedCountries.has(country) || additionalLocations.includes(country));
     return {
       period,
       legacyWeek: !standalone && params.get("view") === "weekly" && isDate(period),
@@ -182,9 +174,9 @@ async function start() {
 
   function countryOptions() {
     const options = [option("", "All countries and regions")];
-    const ids = distinct([...names.keys(), ...counts.keys(), ...additionalLocations, ...(state.country ? [state.country] : [])]);
+    const ids = distinct([...names.keys(), ...trackedCountries, ...additionalLocations, ...(state.country ? [state.country] : [])]);
     for (const group of [{label: "With tracked sources", mapped: true}, {label: "Other countries or regions", mapped: false}]) {
-      const members = ids.filter((id) => counts.has(id) === group.mapped)
+      const members = ids.filter((id) => trackedCountries.has(id) === group.mapped)
         .sort((a, b) => countryLabel(a).localeCompare(countryLabel(b)));
       if (!members.length) continue;
       const list = document.createElement("optgroup");
@@ -197,7 +189,13 @@ async function start() {
   }
 
   function renderCoverage() {
-    const displayed = countryCounts(coverageSources);
+    const displayed = new Map();
+    const sourceLinks = new Set();
+    for (const {source: id} of coverageUpdates) {
+      const source = sources.get(id);
+      if (source.country) displayed.set(source.country, (displayed.get(source.country) || 0) + 1);
+      if (sourceLinks.size < 5) sourceLinks.add(source);
+    }
     globe?.setCoverage(displayed, state.country);
 
     const top = [...displayed].sort(([a, countA], [b, countB]) =>
@@ -222,12 +220,12 @@ async function start() {
     }
 
     const area = state.country ? countryLabel(state.country) : state.region || "All locations";
-    const count = coverageSources.length;
+    const count = coverageUpdates.length;
     get("location-name").textContent = area;
     get("location-count").textContent = count;
-    get("location-count-label").textContent = count === 1 ? "matching source" : "matching sources";
+    get("location-count-label").textContent = count === 1 ? "matching update" : "matching updates";
     get("location-empty").hidden = count > 0;
-    get("location-sources").replaceChildren(...coverageSources.slice(0, 5).map((source) => {
+    get("location-sources").replaceChildren(...Array.from(sourceLinks, (source) => {
       const item = element("li");
       const link = element("a", "", source.name + " ↗");
       link.href = source.url;
@@ -311,7 +309,7 @@ async function start() {
         return matchesLocation(source) && matchesContent(item, source, query, searchText);
       });
       if (earth) {
-        coverageSources = distinct(items.map((event) => event.source)).map((id) => sources.get(id));
+        coverageUpdates = items;
         renderCoverage();
       }
 
@@ -372,7 +370,7 @@ async function start() {
   countryOptions();
   if (earth) {
     get("total-sources").textContent = data.sources.length;
-    get("total-countries").textContent = counts.size;
+    get("total-countries").textContent = trackedCountries.size;
     get("total-events").textContent = data.events.length;
     status.textContent = run
       ? new Intl.DateTimeFormat("en-US", {dateStyle: "medium", timeZone: data.timezone}).format(new Date(run.started_at))
@@ -407,7 +405,7 @@ async function start() {
 
   if (!earth) return;
   try {
-    const {loadCountries, mountGlobe} = await import("./globe.js?v=locations");
+    const {loadCountries, mountGlobe} = await import("./globe.js?v=update-counts");
     const countries = (await loadCountries()).map((feature) => ({...feature, id: locationCode(feature.id)}));
     for (const feature of countries) names.set(feature.id, feature.properties.name);
     countryOptions();

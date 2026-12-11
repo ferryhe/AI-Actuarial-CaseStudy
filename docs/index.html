@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f2f5f6">
   <title>Actuarial AI Monitor</title>
   <link rel="stylesheet" href="site.css?v=feed">
-  <script type="module" src="site.js?v=coverage-filters"></script>
+  <script type="module" src="site.js?v=update-counts"></script>
 </head>
 <body>
   <a class="skip" href="#updates">Skip to results</a>
@@ -45,11 +45,11 @@
           <label class="field"><span>Topic</span><select id="topic"><option value="">All topics</option></select></label>
           <label class="field period-field"><span id="period-label">Date range</span><select id="period"></select></label>
         </div>
-        <div class="ranked"><h3>Top matches by source</h3><ul id="top-countries"></ul></div>
+        <div class="ranked"><h3>Top matches by update count</h3><ul id="top-countries"></ul></div>
       </section>
       <section class="panel coverage" aria-labelledby="coverage-title">
         <div class="panel-header coverage-header">
-          <div><h2 id="coverage-title">Global coverage</h2><p>Sources with matching updates, by country or region</p></div>
+          <div><h2 id="coverage-title">Global coverage</h2><p>Matching updates by country or region</p></div>
         </div>
         <div class="map-stage">
           <svg id="globe" role="img" aria-label="Interactive globe" aria-describedby="map-help" tabindex="0"></svg>
@@ -62,8 +62,8 @@
           <p id="map-error" class="map-error" hidden>The globe could not be loaded. Use the filters to browse sources.</p>
         </div>
         <div class="map-footer">
-          <div class="map-legend" aria-label="Map shading by number of sources with matching updates">
-            <span>Sources</span><span><i class="swatch swatch-0"></i>0</span><span><i class="swatch swatch-1"></i>1</span><span><i class="swatch swatch-2"></i>2–4</span><span><i class="swatch swatch-3"></i>5+</span>
+          <div class="map-legend" aria-label="Map shading by number of matching updates">
+            <span>Updates</span><span><i class="swatch swatch-0"></i>0</span><span><i class="swatch swatch-1"></i>1</span><span><i class="swatch swatch-2"></i>2–4</span><span><i class="swatch swatch-3"></i>5+</span>
           </div>
           <p id="map-help">Drag or use arrow keys to rotate. Select a country or region on the globe or in Filters.</p>
         </div>
@@ -73,10 +73,10 @@
         <div class="country-body">
           <div class="country-summary" aria-live="polite">
             <h3 id="location-name">All locations</h3>
-            <p><strong id="location-count">—</strong> <span id="location-count-label">matching sources</span></p>
+            <p><strong id="location-count">—</strong> <span id="location-count-label">matching updates</span></p>
           </div>
-          <ul id="location-sources" class="location-sources"></ul>
-          <p id="location-empty" class="location-empty" hidden>No sources match the current filters.</p>
+          <ul id="location-sources" class="location-sources" aria-label="Sources for matching updates"></ul>
+          <p id="location-empty" class="location-empty" hidden>No updates match the current filters.</p>
           <a class="browse" id="browse-location" href="sources/">Browse source directory <span aria-hidden="true">→</span></a>
         </div>
       </aside>
