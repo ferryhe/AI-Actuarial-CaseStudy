@@ -189,7 +189,7 @@ export function mountGlobe(earth, countries, countryName, selectCountry) {
       if (hit.classList.contains("land")) hit.classList.add("hovered-land");
     }
     const count = counts.get(id) || 0;
-    tooltip.textContent = countryName(id) + " · " + count + (count === 1 ? " matching source" : " matching sources");
+    tooltip.textContent = countryName(id) + " · " + count + (count === 1 ? " matching update" : " matching updates");
     tooltip.hidden = false;
     const box = stage.getBoundingClientRect();
     const x = event.clientX - box.left;
