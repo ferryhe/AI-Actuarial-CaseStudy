@@ -317,6 +317,16 @@
       "summary": "Phase-one exploratory interviews with 13 senior actuarial leaders address AI adoption, oversight, reliability, skills and governance. The SOA report is a qualitative white paper, not a representative industry survey or a reproducible predictive-model benchmark. Interview transcripts and reusable analysis code were not verified. Proposed for IAA as an external white-paper reference."
     },
     {
+      "source": "ifoa-actuarial-tabpfn",
+      "title": "Two-Stage TabPFN for Zero-Inflated Counts",
+      "url": "https://github.com/IFoA-ADSWP/tabular-foundation-model/blob/2b2bf573e65faea7bf6b930e84192762b4d6b29f/docs/experiments/zero-inflation/ZERO_INFLATION_HURDLE_RESULT.md",
+      "observed_on": "2026-12-11",
+      "published_on": "2026-11-23",
+      "topic": "Research",
+      "kind": "Editorial research review",
+      "summary": "The IFoA working party tested a two-stage hurdle model using hosted TabPFN v3.5_default on synthetic counts. With at least 50% structural zeros, held-out negative log-likelihood was 0.030 to 0.034 nats lower than for single-stage TabPFN across three dispersion settings. The largest improvement came from estimating the probability of zero. The comparison was reproduced from committed result tables. Real insurance portfolio performance remains untested in this experiment."
+    },
+    {
       "source": "nonlife-pricing-agent",
       "title": "Non-life pricing prototype keeps actuary approvals in the modeling workflow",
       "url": "https://github.com/fischerdm/nonlife-pricing-agent",
@@ -474,6 +484,7 @@
   ],
   "quarters": {
     "2026-Q4": [
+      "https://github.com/IFoA-ADSWP/tabular-foundation-model/blob/2b2bf573e65faea7bf6b930e84192762b4d6b29f/docs/experiments/zero-inflation/ZERO_INFLATION_HURDLE_RESULT.md",
       "https://github.com/IFoA-ADSWP/tabular-foundation-model",
       "https://github.com/Society-of-actuaries-research-institute/ML281-AI-and-Individual-Life-Insurance-Challenge",
       "https://actuary.eu/new-edition-of-the-european-actuary-issue-48-december-2026",
