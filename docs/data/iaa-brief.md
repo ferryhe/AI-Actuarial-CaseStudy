@@ -5,7 +5,7 @@ Use these public sources to evaluate potential contributions. Verify overlap, re
 <!-- BEGIN EDITORIAL REVIEWS -->
 ## Editorial contribution reviews
 
-- December 11, 2026 · [Two-Stage TabPFN for Zero-Inflated Counts](https://github.com/IFoA-ADSWP/tabular-foundation-model/blob/2b2bf573e65faea7bf6b930e84192762b4d6b29f/docs/experiments/zero-inflation/ZERO_INFLATION_HURDLE_RESULT.md). Update to the existing IFoA research listing based on a synthetic-count experiment.
+- December 11, 2026 · [Two-Stage TabPFN for Zero-Inflated Counts](https://github.com/IFoA-ADSWP/tabular-foundation-model/blob/2b2bf573e65faea7bf6b930e84192762b4d6b29f/docs/experiments/zero-inflation/ZERO_INFLATION_HURDLE_RESULT.md). Update to the existing IFoA research listing based on a synthetic-count experiment. [Full English draft and editorial recommendation](../contributions/#two-stage-tabpfn).
 - [2026-12-10 — reviewed findings](../contributions/review-2026-12-10.md) · Five proposed additions; five existing duplicates; five held or monitor-only. IFoA data provenance remains unverified. [English candidate entries](../contributions/iaa-candidate-entries-2026-12-10.md).
 <!-- END EDITORIAL REVIEWS -->
 
