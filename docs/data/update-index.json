@@ -268,6 +268,12 @@
       "id": "7b2383ad8c6bb2878db275cd23fcdf89fba4d88d849f12401f8c337f3ffaca19"
     },
     {
+      "source": "ifoa-actuarial-tabpfn",
+      "topic": "Research",
+      "observed_on": "2026-12-11",
+      "id": "f44b578d1523f2c437e05c1734562c0a93e4fddcc24efc47162dae799b9ea1d7"
+    },
+    {
       "source": "nonlife-pricing-agent",
       "topic": "Case study",
       "observed_on": "2026-12-08",
@@ -364,5 +370,5 @@
       "id": "5378f5f0f8c4758af3456387257a7d2a955150f080701b41cf0e9208b54c3a7e"
     }
   ],
-  "search_file": "search-6563ea1760d47ee053414525de18d9376d4a238a4ad8d33d79b9a5946e6853a0.json"
+  "search_file": "search-713b159285748f0716a2e00b2a16dd77b012b4ef6c737f9b2863c795c741f010.json"
 }

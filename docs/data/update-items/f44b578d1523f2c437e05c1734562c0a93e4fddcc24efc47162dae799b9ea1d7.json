@@ -1,0 +1,10 @@
+{
+  "source": "ifoa-actuarial-tabpfn",
+  "title": "Two-Stage TabPFN for Zero-Inflated Counts",
+  "url": "https://github.com/IFoA-ADSWP/tabular-foundation-model/blob/2b2bf573e65faea7bf6b930e84192762b4d6b29f/docs/experiments/zero-inflation/ZERO_INFLATION_HURDLE_RESULT.md",
+  "observed_on": "2026-12-11",
+  "published_on": "2026-11-23",
+  "topic": "Research",
+  "kind": "Editorial research review",
+  "summary": "The IFoA working party tested a two-stage hurdle model using hosted TabPFN v3.5_default on synthetic counts. With at least 50% structural zeros, held-out negative log-likelihood was 0.030 to 0.034 nats lower than for single-stage TabPFN across three dispersion settings. The largest improvement came from estimating the probability of zero. The comparison was reproduced from committed result tables. Real insurance portfolio performance remains untested in this experiment."
+}
