@@ -17,7 +17,9 @@ const formatDate = (value, options = {month: "short", day: "numeric", year: "num
   new Intl.DateTimeFormat("en-US", {...options, timeZone: "UTC"}).format(calendar(value));
 const shortDate = (value) => formatDate(value, {month: "short", day: "numeric"});
 const regionNames = new Intl.DisplayNames("en", {type: "region", fallback: "none"});
+const unclassifiedCountry = "unclassified";
 const locationNames = new Map([
+  [unclassifiedCountry, "Global / Unclassified"],
   ["HK", "Hong Kong SAR"],
   ["MO", "Macao SAR"],
   ["TW", "Taiwan"],
@@ -120,6 +122,7 @@ async function start() {
   const inputs = {period: get("period"), topic: get("topic"), search: get("search"), country: get("country"), region: get("region")};
   const earth = get("globe");
   const ranking = get("top-countries");
+  const unclassifiedButton = get("unclassified-filter");
   const status = get("snapshot-status");
   let state;
   let globe;
@@ -132,14 +135,14 @@ async function start() {
     const params = new URLSearchParams(location.search);
     const period = (!standalone && params.get("range")) || params.get("period") || "";
     const country = locationCode(params.get("country") || "");
-    const validCountry = /^(?:[A-Z]{2}|NE-\d+)$/.test(country)
-      && (!names.size || names.has(country) || trackedCountries.has(country) || additionalLocations.includes(country));
+    const validCountry = country === unclassifiedCountry || (/^(?:[A-Z]{2}|NE-\d+)$/.test(country)
+      && (!names.size || names.has(country) || trackedCountries.has(country) || additionalLocations.includes(country)));
     return {
       period,
       legacyWeek: !standalone && params.get("view") === "weekly" && isDate(period),
       topic: data.topics.includes(params.get("topic")) ? params.get("topic") : "",
       country: validCountry ? country : "",
-      region: !validCountry && regions.includes(params.get("region")) ? params.get("region") : "",
+      region: (!validCountry || country === unclassifiedCountry) && regions.includes(params.get("region")) ? params.get("region") : "",
       search: (params.get("q") || "").slice(0, 200), page: 0,
     };
   }
@@ -161,7 +164,8 @@ async function start() {
   }
 
   function matchesLocation(source) {
-    return (!state.country || source.country === state.country) && (!state.region || source.region === state.region);
+    const matchesCountry = state.country === unclassifiedCountry ? !source.country : !state.country || source.country === state.country;
+    return matchesCountry && (!state.region || source.region === state.region);
   }
 
   function matchesContent(item, source, query, searchText) {
@@ -173,8 +177,9 @@ async function start() {
   }
 
   function countryOptions() {
-    const options = [option("", "All countries and regions")];
-    const ids = distinct([...names.keys(), ...trackedCountries, ...additionalLocations, ...(state.country ? [state.country] : [])]);
+    const options = [option("", "All countries and regions"), option(unclassifiedCountry, countryLabel(unclassifiedCountry))];
+    const selectedCountry = state.country !== unclassifiedCountry && state.country;
+    const ids = distinct([...names.keys(), ...trackedCountries, ...additionalLocations, ...(selectedCountry ? [selectedCountry] : [])]);
     for (const group of [{label: "With tracked sources", mapped: true}, {label: "Other countries or regions", mapped: false}]) {
       const members = ids.filter((id) => trackedCountries.has(id) === group.mapped)
         .sort((a, b) => countryLabel(a).localeCompare(countryLabel(b)));
@@ -198,7 +203,8 @@ async function start() {
       else unclassified += 1;
       if (sourceLinks.size < 5) sourceLinks.add(source);
     }
-    globe?.setCoverage(displayed, state.country);
+    const unclassifiedSelected = state.country === unclassifiedCountry;
+    globe?.setCoverage(displayed, unclassifiedSelected ? "" : state.country);
     const count = coverageUpdates.length;
     get("coverage-caption").textContent = unclassified
       ? `${count - unclassified} of ${count} updates assigned to a country or region`
@@ -220,9 +226,11 @@ async function start() {
       }));
       ranking.dataset.top = key;
     }
-    get("unclassified-updates").hidden = unclassified === 0;
+    const unclassifiedRow = get("unclassified-updates");
+    unclassifiedRow.hidden = unclassified === 0 && !unclassifiedSelected;
     get("unclassified-count").textContent = unclassified;
-    ranking.parentElement.hidden = top.length === 0 && unclassified === 0;
+    unclassifiedButton.setAttribute("aria-pressed", String(unclassifiedSelected));
+    ranking.parentElement.hidden = top.length === 0 && unclassifiedRow.hidden;
     for (const button of ranking.querySelectorAll("button")) {
       button.setAttribute("aria-pressed", String(button.dataset.country === state.country));
     }
@@ -369,8 +377,8 @@ async function start() {
   }
 
   function selectCountry(country, focus) {
-    update({country, region: ""});
-    if (focus) globe?.focus(country, "");
+    update({country, region: country === unclassifiedCountry ? state.region : ""});
+    if (focus) globe?.focus(country, state.region);
   }
 
   state = readLocation();
@@ -389,8 +397,11 @@ async function start() {
   for (const region of regions) inputs.region.append(option(region, region));
   for (const topic of data.topics) inputs.topic.append(option(topic, topic));
   inputs.country.addEventListener("change", () => selectCountry(inputs.country.value, true));
+  unclassifiedButton?.addEventListener("click", () => {
+    update({country: state.country === unclassifiedCountry ? "" : unclassifiedCountry});
+  });
   inputs.region.addEventListener("change", () => {
-    update({region: inputs.region.value, country: ""});
+    update({region: inputs.region.value, country: state.country === unclassifiedCountry ? unclassifiedCountry : ""});
     globe?.focus("", state.region);
   });
   inputs.period?.addEventListener("change", () => update({period: inputs.period.value, legacyWeek: false}));
