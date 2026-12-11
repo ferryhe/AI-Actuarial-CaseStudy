@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read the proposed IAA catalog entry and editorial recommendation for Non-Life Pricing Agent.">
+  <meta name="theme-color" content="#f2f5f6">
+  <title>Non-Life Pricing Agent · Actuarial AI Monitor</title>
+  <link rel="stylesheet" href="../site.css?v=proposal-list">
+</head>
+<body>
+  <a class="skip" href="#non-life-pricing-agent">Skip to the draft</a>
+  <header class="topbar">
+    <div class="shell topbar-content">
+      <a href="../" class="brand"><span class="brand-mark" aria-hidden="true">◉</span>Actuarial AI Monitor</a>
+      <nav class="top-links" aria-label="Site navigation">
+        <a href="../">Updates</a>
+        <a href="../sources/">Sources</a>
+        <a href="../radar/">Quarterly Radar</a>
+      </nav>
+      <a class="utility" href="https://github.com/ferryhe/AI-Actuarial-CaseStudy">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell contributions" aria-labelledby="title">
+    <header class="intro">
+      <div>
+        <a class="contribution-back" href="./">← Proposed IAA catalog entries</a>
+        <h1 id="title">Non-Life Pricing Agent — Actuary-Governed GBM-to-GLM Model Development</h1>
+        <p>Reviewed <time datetime="2026-12-10">December 10, 2026</time></p>
+      </div>
+    </header>
+    <div class="monitor-layout">
+      <article class="panel contribution-draft" id="non-life-pricing-agent" aria-labelledby="draft-title">
+        <h2 id="draft-title">IAA-format English draft</h2>
+        <dl class="contribution-fields">
+          <div><dt>Author</dt><dd>David Fischer</dd></div>
+          <div><dt>Date</dt><dd><time datetime="2026-09-12">2026-09-12</time></dd></div>
+          <div>
+            <dt>Resources</dt>
+            <dd><a href="https://github.com/fischerdm/nonlife-pricing-agent">Code</a>, <a href="https://github.com/fischerdm/nonlife-pricing-agent/blob/49fa470c9109fa203f8dd987887131931011065d/README.md">Reviewed README</a>, <a href="https://nonlife-pricing-agent.streamlit.app/">Demonstration</a>, <a href="https://doi.org/10.17632/sw4jmdb2sm.1">Referenced dataset</a></dd>
+          </div>
+          <div><dt>Type</dt><dd>Case Study</dd></div>
+          <div><dt>Level</dt><dd><span aria-hidden="true">🟨🟨⬜</span> Advanced</dd></div>
+          <div><dt>Field</dt><dd>P&amp;C</dd></div>
+          <div><dt>Primary Topics</dt><dd>Agentic AI, Insurance Pricing, Human-in-the-Loop, Interpretable Modelling</dd></div>
+          <div><dt>Secondary Topics</dt><dd>LightGBM, GLM, Interaction Detection, Audit Trail, Model Governance</dd></div>
+          <div><dt>Language(s)</dt><dd>English</dd></div>
+          <div><dt>Programming Language(s)</dt><dd>Python</dd></div>
+          <div>
+            <dt>Methods and/or Models</dt>
+            <dd>LLM-assisted feature proposals and categorical grouping, LightGBM and Friedman H-statistics for interactions, and statsmodels GLM fitting with actuary-controlled coefficient approval and refitting. YAML checkpoints and JSONL session logs preserve decisions and model lineage.</dd>
+          </div>
+          <div>
+            <dt>Notes</dt>
+            <dd>Reviewed README date. MIT prototype, tests and configurations; raw data not bundled and live LLM runs need an Anthropic API key. The example's premium target is not necessarily observed loss cost or technical premium. No independent validation or production deployment claim.</dd>
+          </div>
+        </dl>
+        <h3>Abstract/Summary</h3>
+        <p class="contribution-abstract">This project illustrates how AI can support interpretable non-life pricing development without taking final modelling decisions. Actuaries review the proposed features, interaction terms and fitted coefficients. Checkpoints and audit logs make the workflow inspectable; the case is useful for process governance rather than proof of predictive superiority.</p>
+      </article>
+      <aside class="sidebar" aria-label="Editorial recommendation and archive">
+        <section class="side-block contribution-recommendation" aria-labelledby="recommendation-title">
+          <h2 id="recommendation-title">Editorial recommendation</h2>
+          <p><strong>Propose a new case study on pricing workflow governance.</strong> The prototype gives actuaries approval over features, groups, GLM terms, and coefficients. Its checkpoints and logs show how those decisions carry through to the fitted model.</p>
+          <p><strong>Keep the evidence tied to the prototype.</strong> A full rerun needs separately obtained data and hosted API access. Check the dataset terms and confirm whether the recorded premium measures the intended pricing target.</p>
+        </section>
+        <nav class="side-block" aria-labelledby="related-title">
+          <h3 id="related-title">Related material</h3>
+          <a href="../?range=all&amp;q=auditable+GBM-to-GLM#updates">Study update on the Monitor</a>
+          <a href="review-2026-12-10.md">December 10 evidence review</a>
+          <a href="iaa-candidate-entries-2026-12-10.md">December 10 English draft archive</a>
+        </nav>
+      </aside>
+    </div>
+  </main>
+  <footer class="shell footer"><span>Actuarial AI Monitor</span><a href="./">Back to proposed entries</a></footer>
+</body>
+</html>
