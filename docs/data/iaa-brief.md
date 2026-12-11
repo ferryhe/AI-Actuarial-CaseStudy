@@ -2,7 +2,13 @@
 
 Use these public sources to evaluate potential contributions. Verify overlap, reproducibility and licensing before proposing an addition.
 
-## Current review list
+<!-- BEGIN EDITORIAL REVIEWS -->
+## Editorial contribution reviews
+
+- [2026-12-10 — reviewed findings](../contributions/review-2026-12-10.md) · Five proposed additions; five existing duplicates; five held or monitor-only. IFoA data provenance remains unverified. [English candidate entries](../contributions/iaa-candidate-entries-2026-12-10.md).
+<!-- END EDITORIAL REVIEWS -->
+
+## Current review list (unreviewed discovery list)
 
 - [Non-life pricing prototype keeps actuary approvals in the modeling workflow](<https://github.com/fischerdm/nonlife-pricing-agent>) · Non-Life Pricing Agent. A prototype uses a boosted model to identify candidate interactions and fits an interpretable GLM, with human review of features, terms, and coefficients.
 - [DAV notebooks connect claims automation with product governance](<https://github.com/DeutscheAktuarvereinigung/2026_CADS_Completion_Best_Notebooks>) · DAV AI Claims Handling Notebooks. The winning CADS training notebooks provide German-language examples on using AI in claims handling and evaluating benefits to policyholders.

@@ -1,0 +1,10 @@
+{
+  "source": "actuarial-data-science-tutorials",
+  "title": "Privacy-preserving machine learning for life and health actuarial modelling",
+  "url": "https://github.com/actuarial-data-science/Tutorials/tree/master/15%20-%20Privacy-preserving%20machine%20learning",
+  "observed_on": "2026-12-11",
+  "publication_label": "Historical tutorial: November 2023",
+  "topic": "Education",
+  "kind": "Editorial research review",
+  "summary": "Tutorial 15 uses synthetic health data, survival models and homomorphic encryption; a static advanced example illustrates federated mortality modelling. The companion notebook and Docker route are documented, but the included hefloat library has academic/non-commercial restrictions and the advanced example is not fully executable. External reference only; no third-party material redistributed."
+}

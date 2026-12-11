@@ -1,0 +1,10 @@
+{
+  "source": "cas-tryangle",
+  "title": "Tryangle: machine-learning model selection for conventional loss reserving",
+  "url": "https://github.com/casact/tryangle",
+  "observed_on": "2026-12-11",
+  "publication_label": "Historical reference: 2020 paper; repository last updated 2023",
+  "topic": "Tooling",
+  "kind": "Editorial research review",
+  "summary": "Caesar Balona and Ronald Richman's companion framework uses triangle-aware validation and scikit-learn search to tune or blend Chain Ladder, Bornhuetter-Ferguson and Cape Cod methods. MPL-2.0 code, tests and sample-triangle examples are available; sample-data rights and current dependency compatibility require checking. This is an archival discovery, not a new 2026 paper."
+}
