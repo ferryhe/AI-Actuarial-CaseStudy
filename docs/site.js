@@ -191,12 +191,18 @@ async function start() {
   function renderCoverage() {
     const displayed = new Map();
     const sourceLinks = new Set();
+    let unclassified = 0;
     for (const {source: id} of coverageUpdates) {
       const source = sources.get(id);
       if (source.country) displayed.set(source.country, (displayed.get(source.country) || 0) + 1);
+      else unclassified += 1;
       if (sourceLinks.size < 5) sourceLinks.add(source);
     }
     globe?.setCoverage(displayed, state.country);
+    const count = coverageUpdates.length;
+    get("coverage-caption").textContent = unclassified
+      ? `${count - unclassified} of ${count} updates assigned to a country or region`
+      : "Matching updates by country or region";
 
     const top = [...displayed].sort(([a, countA], [b, countB]) =>
       countB - countA || countryLabel(a).localeCompare(countryLabel(b))).slice(0, 4);
@@ -214,13 +220,14 @@ async function start() {
       }));
       ranking.dataset.top = key;
     }
-    ranking.parentElement.hidden = top.length === 0;
+    get("unclassified-updates").hidden = unclassified === 0;
+    get("unclassified-count").textContent = unclassified;
+    ranking.parentElement.hidden = top.length === 0 && unclassified === 0;
     for (const button of ranking.querySelectorAll("button")) {
       button.setAttribute("aria-pressed", String(button.dataset.country === state.country));
     }
 
     const area = state.country ? countryLabel(state.country) : state.region || "All locations";
-    const count = coverageUpdates.length;
     get("location-name").textContent = area;
     get("location-count").textContent = count;
     get("location-count-label").textContent = count === 1 ? "matching update" : "matching updates";
