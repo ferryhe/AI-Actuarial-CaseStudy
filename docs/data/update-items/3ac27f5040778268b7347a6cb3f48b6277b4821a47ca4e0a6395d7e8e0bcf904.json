@@ -1,0 +1,10 @@
+{
+  "source": "nonlife-pricing-agent",
+  "title": "Non-Life Pricing Agent: approval gates and auditable GBM-to-GLM modelling",
+  "url": "https://github.com/fischerdm/nonlife-pricing-agent/blob/49fa470c9109fa203f8dd987887131931011065d/README.md",
+  "observed_on": "2026-12-11",
+  "publication_label": "Repository documentation update: September 12, 2026",
+  "topic": "Case study",
+  "kind": "Editorial research review",
+  "summary": "David Fischer's MIT-licensed prototype uses LLM proposals, LightGBM interaction diagnostics and statsmodels GLMs, with actuary review of features, grouping, terms and coefficients. YAML checkpoints and JSONL logs record decisions and lineage. Live runs require separately obtained data and an Anthropic API key; the example's premium target is not necessarily a loss-cost target. No independent performance or production validation was performed."
+}

@@ -1,0 +1,69 @@
+{
+  "review_date": "2026-12-10",
+  "published_on_monitor": "2026-12-11",
+  "summary": "Five proposed additions; five existing duplicates; five held or monitor-only. IFoA data provenance remains unverified.",
+  "review_file": "review-2026-12-10.md",
+  "candidate_file": "iaa-candidate-entries-2026-12-10.md",
+  "events": [
+    {
+      "source": "ifoa-actuarial-tabpfn",
+      "title": "IFoA November benchmark separates fine-tuning gains from actuarial baseline performance",
+      "url": "https://github.com/IFoA-ADSWP/tabular-foundation-model/blob/main/docs/shared/FINETUNING_RESULTS_MATRIX.md",
+      "observed_on": "2026-12-11",
+      "publication_label": "Research update: November 29, 2026",
+      "topic": "Research",
+      "kind": "Editorial research review",
+      "summary": "TabPFN v3 fine-tuning improved US lapse AUC by 0.0035 and French frequency Poisson deviance by 9.69% at 10k rows (11.84% at 40k), versus raw TabPFN. Two lapse targets met the AUC equivalence criterion; French severity deteriorated and Spanish frequency/severity were inconclusive. In the separate full-data baseline test, default CatBoost beat the fine-tuned contender on all four frequency/severity targets. Code is MIT; model weights and datasets have separate terms. See the IAA contribution review for scope and replication caveats."
+    },
+    {
+      "source": "ifoa-actuarial-tabpfn",
+      "title": "Candidate source for IFoA Spanish motor data — provenance not yet confirmed",
+      "url": "https://github.com/IFoA-ADSWP/tabular-foundation-model/issues/737",
+      "observed_on": "2026-12-11",
+      "publication_label": "Open provenance issue; reviewed December 10, 2026",
+      "topic": "Governance",
+      "kind": "Editorial research review",
+      "summary": "Issue #737 records an unresolved source and license for the Spanish portfolio. A plausible upstream source is Mendeley Data DOI 10.17632/5cxyb5fp4f.2 (CC BY 4.0), with matching reported filenames and similar dimensions. File-level identity, transformations and permissions still need confirmation; this is not a license clearance. No data were copied."
+    },
+    {
+      "source": "nonlife-pricing-agent",
+      "title": "Non-Life Pricing Agent: approval gates and auditable GBM-to-GLM modelling",
+      "url": "https://github.com/fischerdm/nonlife-pricing-agent/blob/49fa470c9109fa203f8dd987887131931011065d/README.md",
+      "observed_on": "2026-12-11",
+      "publication_label": "Repository documentation update: September 12, 2026",
+      "topic": "Case study",
+      "kind": "Editorial research review",
+      "summary": "David Fischer's MIT-licensed prototype uses LLM proposals, LightGBM interaction diagnostics and statsmodels GLMs, with actuary review of features, grouping, terms and coefficients. YAML checkpoints and JSONL logs record decisions and lineage. Live runs require separately obtained data and an Anthropic API key; the example's premium target is not necessarily a loss-cost target. No independent performance or production validation was performed."
+    },
+    {
+      "source": "cas-tryangle",
+      "title": "Tryangle: machine-learning model selection for conventional loss reserving",
+      "url": "https://github.com/casact/tryangle",
+      "observed_on": "2026-12-11",
+      "publication_label": "Historical reference: 2020 paper; repository last updated 2023",
+      "topic": "Tooling",
+      "kind": "Editorial research review",
+      "summary": "Caesar Balona and Ronald Richman's companion framework uses triangle-aware validation and scikit-learn search to tune or blend Chain Ladder, Bornhuetter-Ferguson and Cape Cod methods. MPL-2.0 code, tests and sample-triangle examples are available; sample-data rights and current dependency compatibility require checking. This is an archival discovery, not a new 2026 paper."
+    },
+    {
+      "source": "actuarial-data-science-tutorials",
+      "title": "Privacy-preserving machine learning for life and health actuarial modelling",
+      "url": "https://github.com/actuarial-data-science/Tutorials/tree/master/15%20-%20Privacy-preserving%20machine%20learning",
+      "observed_on": "2026-12-11",
+      "publication_label": "Historical tutorial: November 2023",
+      "topic": "Education",
+      "kind": "Editorial research review",
+      "summary": "Tutorial 15 uses synthetic health data, survival models and homomorphic encryption; a static advanced example illustrates federated mortality modelling. The companion notebook and Docker route are documented, but the included hefloat library has academic/non-commercial restrictions and the advanced example is not fully executable. External reference only; no third-party material redistributed."
+    },
+    {
+      "source": "soa-research",
+      "title": "SOA–MIT Foresight research: evidence and limitations of actuarial AI governance interviews",
+      "url": "https://airisk.mit.edu/blog/ai-risks-in-the-actuarial-profession-insights-from-senior-leaders",
+      "observed_on": "2026-12-11",
+      "publication_label": "MIT overview: October 21, 2026",
+      "topic": "Governance",
+      "kind": "Editorial research review",
+      "summary": "Phase-one exploratory interviews with 13 senior actuarial leaders address AI adoption, oversight, reliability, skills and governance. The SOA report is a qualitative white paper, not a representative industry survey or a reproducible predictive-model benchmark. Interview transcripts and reusable analysis code were not verified. Proposed for IAA as an external white-paper reference."
+    }
+  ]
+}

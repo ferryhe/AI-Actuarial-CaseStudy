@@ -1,0 +1,10 @@
+{
+  "source": "ifoa-actuarial-tabpfn",
+  "title": "IFoA November benchmark separates fine-tuning gains from actuarial baseline performance",
+  "url": "https://github.com/IFoA-ADSWP/tabular-foundation-model/blob/main/docs/shared/FINETUNING_RESULTS_MATRIX.md",
+  "observed_on": "2026-12-11",
+  "publication_label": "Research update: November 29, 2026",
+  "topic": "Research",
+  "kind": "Editorial research review",
+  "summary": "TabPFN v3 fine-tuning improved US lapse AUC by 0.0035 and French frequency Poisson deviance by 9.69% at 10k rows (11.84% at 40k), versus raw TabPFN. Two lapse targets met the AUC equivalence criterion; French severity deteriorated and Spanish frequency/severity were inconclusive. In the separate full-data baseline test, default CatBoost beat the fine-tuned contender on all four frequency/severity targets. Code is MIT; model weights and datasets have separate terms. See the IAA contribution review for scope and replication caveats."
+}

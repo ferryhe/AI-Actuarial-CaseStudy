@@ -232,6 +232,42 @@
   ],
   "events": [
     {
+      "source": "ifoa-actuarial-tabpfn",
+      "topic": "Research",
+      "observed_on": "2026-12-11",
+      "id": "7eac1d0362a7ac40c4e219cf24fc71e86528fd55eac7b3bc4eae8de9e524d200"
+    },
+    {
+      "source": "ifoa-actuarial-tabpfn",
+      "topic": "Governance",
+      "observed_on": "2026-12-11",
+      "id": "ef376713cfa524a76ce81aa350cac2f1eff0d805dc9522fef1c1450d11a8f5bb"
+    },
+    {
+      "source": "nonlife-pricing-agent",
+      "topic": "Case study",
+      "observed_on": "2026-12-11",
+      "id": "3ac27f5040778268b7347a6cb3f48b6277b4821a47ca4e0a6395d7e8e0bcf904"
+    },
+    {
+      "source": "cas-tryangle",
+      "topic": "Tooling",
+      "observed_on": "2026-12-11",
+      "id": "09afd9548ffa7a47d8e0a4eec328e712f3a78dfb76ec32fce14318766d0bf519"
+    },
+    {
+      "source": "actuarial-data-science-tutorials",
+      "topic": "Education",
+      "observed_on": "2026-12-11",
+      "id": "370ca71eb50792d57734266431d7ca557caaf87c6df5d3eedb547bc7e4d3f661"
+    },
+    {
+      "source": "soa-research",
+      "topic": "Governance",
+      "observed_on": "2026-12-11",
+      "id": "7b2383ad8c6bb2878db275cd23fcdf89fba4d88d849f12401f8c337f3ffaca19"
+    },
+    {
       "source": "nonlife-pricing-agent",
       "topic": "Case study",
       "observed_on": "2026-12-08",
@@ -328,5 +364,5 @@
       "id": "5378f5f0f8c4758af3456387257a7d2a955150f080701b41cf0e9208b54c3a7e"
     }
   ],
-  "search_file": "search-e24737e754a83a8c891363274586e56a5052719f99e0355bc289c17d007082e8.json"
+  "search_file": "search-6563ea1760d47ee053414525de18d9376d4a238a4ad8d33d79b9a5946e6853a0.json"
 }
