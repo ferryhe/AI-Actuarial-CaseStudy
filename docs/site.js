@@ -222,12 +222,12 @@ async function start() {
     }
 
     const area = state.country ? countryLabel(state.country) : state.region || "All locations";
-    const group = coverageSources.filter(matchesLocation);
+    const count = coverageSources.length;
     get("location-name").textContent = area;
-    get("location-count").textContent = group.length;
-    get("location-count-label").textContent = group.length === 1 ? "matching source" : "matching sources";
-    get("location-empty").hidden = group.length > 0;
-    get("location-sources").replaceChildren(...group.slice(0, 5).map((source) => {
+    get("location-count").textContent = count;
+    get("location-count-label").textContent = count === 1 ? "matching source" : "matching sources";
+    get("location-empty").hidden = count > 0;
+    get("location-sources").replaceChildren(...coverageSources.slice(0, 5).map((source) => {
       const item = element("li");
       const link = element("a", "", source.name + " ↗");
       link.href = source.url;
@@ -306,15 +306,14 @@ async function start() {
         }
         items = radarQuarter?.events || [];
       }
-      const matching = items.filter((item) => {
+      items = items.filter((item) => {
         const source = sources.get(item.source) || item;
-        return (!state.region || source.region === state.region) && matchesContent(item, source, query, searchText);
+        return matchesLocation(source) && matchesContent(item, source, query, searchText);
       });
       if (earth) {
-        coverageSources = [...new Set(matching.map((event) => event.source))].map((id) => sources.get(id));
+        coverageSources = distinct(items.map((event) => event.source)).map((id) => sources.get(id));
         renderCoverage();
       }
-      items = matching.filter((item) => matchesLocation(sources.get(item.source) || item));
 
       const pages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
       state.page = Math.min(state.page, pages - 1);
