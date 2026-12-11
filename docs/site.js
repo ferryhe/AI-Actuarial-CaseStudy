@@ -377,7 +377,8 @@ async function start() {
   }
 
   function selectCountry(country, focus) {
-    update({country, region: country === unclassifiedCountry ? state.region : ""});
+    const preserveRegion = country === unclassifiedCountry || (!country && state.country === unclassifiedCountry);
+    update({country, region: preserveRegion ? state.region : ""});
     if (focus) globe?.focus(country, state.region);
   }
 
@@ -398,7 +399,7 @@ async function start() {
   for (const topic of data.topics) inputs.topic.append(option(topic, topic));
   inputs.country.addEventListener("change", () => selectCountry(inputs.country.value, true));
   unclassifiedButton?.addEventListener("click", () => {
-    update({country: state.country === unclassifiedCountry ? "" : unclassifiedCountry});
+    selectCountry(state.country === unclassifiedCountry ? "" : unclassifiedCountry, false);
   });
   inputs.region.addEventListener("change", () => {
     update({region: inputs.region.value, country: state.country === unclassifiedCountry ? unclassifiedCountry : ""});
