@@ -63,7 +63,14 @@ Run `npm run test:browser -- --channel chrome` if Chrome is already installed. T
 | `baseline` | `node tests/baseline.test.mjs`. The output lists the IDs, replay observations, byte measurements and pinned revision. |
 | `browser` | `npm run test:browser`. Includes the real Chromium project-subpath smoke and pinned browser behavior. |
 | `contract` | `node tests/contract.test.mjs` and `npm run check:types`. Includes positive and negative v1 inputs and the R15.1 metadata shapes. |
+| `issue11` | Offline build verification summarized below. |
 | `publisher` | `npm run test:publisher`. Includes the disposable brief-repair replay, whole-tree comparisons, and the R10 evidence in the closing PR linked above. |
 | `pr24` | [Original merged measurement report and browser trace](https://github.com/ferryhe/AI-Actuarial-CaseStudy/pull/24). |
 
 `npm run check:inventory` validates the inventory structure and allows pending items. `npm run check:inventory -- --complete` requires a passing record for every required evidence part and is expected to fail at this stage. The recorded results distinguish observed failures and partial checks from unrun work.
+
+## Local build verification for Issue 11
+
+On disposable public fixtures, the baseline build produced 17 updates and the manual editorial apply restored 23. The verified build produced the same 23 event records in order, with one reviewed two-stage TabPFN record. Two full builds generated identical bytes. The tests independently exercised a missing bridge, apply failure and check failure, and verified the collection outcomes 0, 1 and 2.
+
+Static preview and mocked daily intake left the site tree byte-identical. The previous public snapshot and proposed output had the same 23 event URLs, two ordered proposal targets, four ordered brief targets, and exact Radar membership with 1, 2 and 7 entries for Q2, Q3 and Q4. No event URLs or targets were removed. [Issue #11 acceptance criteria](https://github.com/ferryhe/AI-Actuarial-CaseStudy/issues/11)
