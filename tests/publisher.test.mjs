@@ -76,6 +76,163 @@ function fails(result, diagnostic, status = 1) {
   assert.match(result.stderr, diagnostic);
 }
 
+function checkRadar(pinnedDocs) {
+  const sourcePath = join("data", "sources.json");
+  const archivePath = join("data", "quarterly-radar.md");
+  const radarPath = join("data", "radar", "index.json");
+  const q4Path = join("data", "radar", "2026-Q4.json");
+  const q3Path = join("data", "radar", "2026-Q3.json");
+  const q3Markdown = join("data", "radar", "2026-Q3.md");
+  const q3Download = "- [2026-Q3](radar/2026-Q3.md)";
+  const [q4Event] = readJson(pinnedDocs, q4Path);
+  const [q3Event, secondQ3Event] = readJson(pinnedDocs, q3Path);
+  const [profile] = readJson(pinnedDocs, sourcePath).sources;
+  const tutorials = "https://github.com/actuarial-data-science/Tutorials";
+  const tutorialLink = "[Open actuarial machine-learning tutorials](<" + tutorials + ">)";
+  const privacyTutorial = tutorials + "/tree/master/15%20-%20Privacy-preserving%20machine%20learning";
+  const firstQ3Bullet = readFileSync(join(pinnedDocs, q3Markdown), "utf8").split(/\r?\n/).find((line) => line.startsWith("- ["));
+  const changeJson = (docs, path, edit) => {
+    const value = readJson(docs, path);
+    edit(value);
+    writeJson(docs, path, value);
+  };
+  const changeMarkdown = (docs, path, from, to) => {
+    const file = join(docs, path);
+    const before = readFileSync(file, "utf8");
+    assert.ok(before.includes(from), from);
+    writeFileSync(file, before.replace(from, to));
+  };
+
+  for (const [label, path, identifier, change] of [
+    ["empty quarter", q4Path, q4Event.url, (docs) => writeJson(docs, q4Path, [])],
+    ["reviewed summary", q4Path, q4Event.url, (docs) => {
+      const summary = "New approved estimate.";
+      const untouched = ([path]) => path === sourcePath || path === archivePath || dirname(path) === dirname(q4Path);
+      const radarBefore = new Map([...files(docs, true)].filter(untouched));
+      changeJson(docs, reviewPath, ({ events }) => {
+        assert.equal(events[0].url, q4Event.url);
+        events[0].summary = summary;
+      });
+      succeeds(newRun(["--docs", docs]), "Editorial snapshot: 27 files checked; 4 updated");
+      const feed = readJson(docs, feedPath);
+      const index = readJson(docs, indexPath);
+      const row = feed.events.findIndex(({ url }) => url === q4Event.url);
+      assert.equal(feed.events[row].summary, summary);
+      assert.equal(readJson(docs, join(itemsPath, index.events[row].id + ".json")).summary, summary);
+      assert.ok(readJson(docs, join(itemsPath, index.search_file))[index.events[row].id].endsWith(summary));
+      assert.deepEqual(new Map([...files(docs, true)].filter(untouched)), radarBefore);
+    }],
+    ["source name", sourcePath, profile.id, (docs) => changeJson(docs, sourcePath, ({ sources }) => {
+      sources[0].name = "Stale source name";
+    })],
+    ["Markdown summary", q3Markdown, q3Event.url, (docs) =>
+      changeMarkdown(docs, q3Markdown, q3Event.summary, "Stale Markdown summary.")],
+    ["missing download", q3Markdown, "2026-Q3", (docs) => rmSync(join(docs, q3Markdown))],
+    ["duplicate member", q4Path, q4Event.url, (docs) => changeJson(docs, q4Path, (events) => events.push(events[0]))],
+    ["compact filter profile", indexPath, profile.id, (docs) => changeJson(docs, indexPath, ({ sources }) => {
+      sources.shift();
+    })],
+    ["compact Radar profile", radarPath, profile.id, (docs) => changeJson(docs, radarPath, ({ sources }) => {
+      sources[0].summary = profile.summary;
+    })],
+    ["Radar topics", radarPath, "topics", (docs) => changeJson(docs, radarPath, ({ topics }) => topics.reverse())],
+    ["Radar index order", radarPath, "2026-Q4", (docs) => changeJson(docs, radarPath, ({ quarters }) => quarters.reverse())],
+    ["quarter URL order", q3Path, q3Event.url, (docs) => changeJson(docs, q3Path, (events) => events.reverse())],
+    ["duplicate across quarters", q3Path, q4Event.url, (docs) => {
+      changeJson(docs, feedPath, ({ quarters }) => quarters["2026-Q3"].push(q4Event.url));
+      changeJson(docs, q3Path, (events) => events.push(q4Event));
+    }],
+    ["quarter event fields", q3Path, q3Event.url, (docs) => changeJson(docs, q3Path, (events) => {
+      events[0].title += " (stale)";
+    })],
+    ["malformed extra quarter event", q3Path, privacyTutorial, (docs) => changeJson(docs, q3Path, (events) => {
+      const { title, ...malformed } = readJson(docs, feedPath).events.find(({ url }) => url === privacyTutorial);
+      events.push(malformed);
+    })],
+    ["Markdown event link", q3Markdown, q3Event.url, (docs) =>
+      changeMarkdown(docs, q3Markdown, q3Event.url, "https://example.org/stale")],
+    ["extra Markdown event", q3Markdown, q3Event.url, (docs) => {
+      const file = join(docs, q3Markdown);
+      const original = readFileSync(file, "utf8");
+      writeFileSync(file, original.replace(/^- \[/m, "- [Unselected update](<https://example.org/unselected>)\n- ["));
+    }],
+    ["extra numbered Markdown event", q3Markdown, [q3Event.url, tutorials], (docs) =>
+      changeMarkdown(docs, q3Markdown, firstQ3Bullet,
+        "1. [Old tutorials](<" + tutorials + ">) · Actuarial Data Science. Historical tutorials copied from Updates.\n\n" + firstQ3Bullet)],
+    ["duplicate numbered Markdown event", q3Markdown, [secondQ3Event.url, q3Event.url], (docs) =>
+      changeMarkdown(docs, q3Markdown, firstQ3Bullet, "1. " + firstQ3Bullet.slice(2) + "\n\n" + firstQ3Bullet)],
+    ...[["bold", "**" + tutorialLink + "**"], ["italic", "_" + tutorialLink + "_"], ["prefixed", "Also see " + tutorialLink]]
+      .map(([style, body]) => [
+        "extra " + style + " Markdown event", q3Markdown, [q3Event.url, tutorials],
+        (docs) => changeMarkdown(docs, q3Markdown, firstQ3Bullet,
+          "- " + body + " · Actuarial Data Science Tutorials. Historical tutorials copied from Updates.\n\n" + firstQ3Bullet),
+      ]),
+    ...[["fenced Markdown events", "```markdown"], ["commented Markdown events", "<!--"]]
+      .map(([label, opener]) => [
+        label, q3Markdown, q3Event.url,
+        (docs) => changeMarkdown(docs, q3Markdown, "- [" + q3Event.title, opener + "\n- [" + q3Event.title),
+      ]),
+    ["archive link", archivePath, "2026-Q3", (docs) =>
+      changeMarkdown(docs, archivePath, "radar/2026-Q3.md", "radar/2026-Q2.md")],
+    ["commented archive download", archivePath, "2026-Q3", (docs) =>
+      changeMarkdown(docs, archivePath, q3Download, "<!--\n" + q3Download + "\n-->")],
+    ["fenced archive downloads", archivePath, "2026-Q4", (docs) => {
+      const file = join(docs, archivePath);
+      const fence = "~".repeat(3);
+      const original = canonical(readFileSync(file, "utf8"));
+      writeFileSync(file, original.replace("\n\n", "\n\n" + fence + "\n") + fence + "\n");
+    }],
+    ["extra ordered archive download", archivePath, "2026-Q1", (docs) => {
+      const file = join(docs, archivePath);
+      writeFileSync(file, readFileSync(file, "utf8") + "\n1. [2026-Q1](radar/2026-Q1.md)\n");
+    }],
+    ...[sourcePath, indexPath, radarPath].map((path) => [
+      "missing source field " + path.replaceAll(/[\\/]/g, "-"), path, profile.id,
+      (docs) => changeJson(docs, path, ({ sources }) => { delete sources[0].name; }),
+    ]),
+    ...[sourcePath, indexPath, radarPath].map((path) => [
+      "missing source ID " + path.replaceAll(/[\\/]/g, "-"), path, profile.id,
+      (docs) => changeJson(docs, path, ({ sources }) => { delete sources[0].id; }),
+    ]),
+    ["malformed Radar quarter", radarPath, "2026-Q5", (docs) => changeJson(docs, radarPath, ({ quarters }) => {
+      quarters[0] = "2026-Q5";
+    })],
+  ]) {
+    const docs = join(scratch, "radar", label, "docs");
+    cpSync(pinnedDocs, docs, { recursive: true });
+    change(docs);
+    const before = files(docs, true);
+    const result = newRun(["--docs", docs, "--check"]);
+    assert.equal(result.status, 1, `${label}: ${JSON.stringify(result)}`);
+    assert.equal(result.stdout, "");
+    const identifiers = Array.isArray(identifier) ? identifier : [identifier];
+    assert.ok(result.stderr.includes(path) && identifiers.every((id) => result.stderr.includes(id)), result.stderr);
+    assert.deepEqual(files(docs, true), before, label + ": check must be read-only");
+    console.log(`R13.1 ${label}: check exit ${result.status}, bytes and modification times unchanged.`);
+  }
+
+  const docs = join(scratch, "radar", "multiline", "docs");
+  cpSync(pinnedDocs, docs, { recursive: true });
+  const title = "Experiment [replication]\nfollow-up";
+  const summary = ["Core result.", "- Method notes", "  1. [Method](<https://example.org/method>)",
+    "```markdown", "- [Example](<https://example.org/example>)", "```", "Additional evidence."].join("\n");
+  changeJson(docs, feedPath, ({ events }) => {
+    Object.assign(events.find(({ url }) => url === q3Event.url), { title, summary });
+  });
+  changeJson(docs, q3Path, (events) => {
+    const fields = { ...events[0], title, summary };
+    events[0] = Object.fromEntries(Object.entries(fields).reverse());
+  });
+  changeMarkdown(docs, q3Markdown, q3Event.title, "Experiment \\[replication\\] follow-up");
+  changeMarkdown(docs, q3Markdown, q3Event.summary, summary);
+  const repaired = newRun(["--docs", docs]);
+  assert.equal(repaired.status, 0, repaired.stderr);
+  const before = files(docs, true);
+  succeeds(newRun(["--docs", docs, "--check"]), "Editorial snapshot: 27 files checked; 0 stale");
+  assert.deepEqual(files(docs, true), before);
+  console.log("R13.1 clean Markdown with an escaped label and a multiline summary containing a link passed without writes.");
+}
+
 function checkBrief(pinnedDocs) {
   const docs = join(scratch, "brief", "docs");
   cpSync(pinnedDocs, docs, { recursive: true });
@@ -251,6 +408,7 @@ try {
   fails(oldNode, nodeRequired);
   assert.deepEqual(files(candidateDocs, true), frozen);
 
+  checkRadar(pinnedDocs);
   checkBrief(pinnedDocs);
 
   succeeds(oldRun(["--check"]), cleanCheck);
