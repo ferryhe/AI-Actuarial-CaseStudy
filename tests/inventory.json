@@ -1,0 +1,597 @@
+{
+  "fixture": "8a366bacd61673a6503f5efdddc5d7e2c0ed7c0b",
+  "items": [
+    {
+      "id": "R10.1",
+      "mode": "A",
+      "expected": "Add a temporary-copy regression test. Missing or stale block makes `--check` exit nonzero without modifying files. Apply restores exactly one block. Applying again changes no bytes.",
+      "stage": "Publisher",
+      "automated": {
+        "status": "failed",
+        "evidence": {
+          "checks": [
+            "baseline"
+          ],
+          "result": "The pinned check and apply exits are both 0 after removing the marked block. Apply restores none of the four links."
+        }
+      }
+    },
+    {
+      "id": "R10.2",
+      "mode": "A",
+      "expected": "Test both heading variants. Both proposal links and both archive links resolve from the brief. Removing a linked proposal or dated archive must fail verification. Invalid markers fail without truncating other content. Preserve all surrounding list content, including any label that distinguishes unreviewed discoveries.",
+      "stage": "Publisher",
+      "automated": {
+        "status": "partial",
+        "evidence": {
+          "checks": [
+            "baseline"
+          ],
+          "result": "All four exact links resolve from the pinned brief. Heading variants, missing targets, malformed markers and surrounding-text preservation still need #10 coverage."
+        }
+      }
+    },
+    {
+      "id": "R10.3",
+      "mode": "B",
+      "expected": "Compare a clean snapshot before and after applying. Event URLs, hashes, Radar membership and proposal text stay unchanged. Follow list → detail → return for both proposals. No IAA submission or rewriting of historical drafts.",
+      "stage": "Publisher",
+      "automated": {
+        "status": "partial",
+        "evidence": {
+          "checks": [
+            "baseline"
+          ],
+          "result": "The pinned baseline records event URLs, hashes, selected quarters, proposal pages and both return links. Still need before/after comparison with the brief repair."
+        }
+      },
+      "manual": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R10.4",
+      "mode": "M",
+      "expected": "Include the failing and passing check results and the brief diff in the PR. This issue owns brief restoration only.",
+      "stage": "Publisher",
+      "manual": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R11.1",
+      "mode": "A",
+      "expected": "Matching fixture produces the same 23 event URLs and content as the original, with one two-stage TabPFN record. Two full builds from unchanged inputs produce identical files.",
+      "stage": "Publisher",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R11.2",
+      "mode": "A",
+      "expected": "Stub an apply failure and a check failure independently. Each fails the build before it can be reported ready. Test `run` with mocked collection outcomes 0, 1 and 2. Retain the existing build-on-0/1 and skip-on-2 behavior and collection exit codes when the build succeeds.",
+      "stage": "Publisher",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R11.3",
+      "mode": "A",
+      "expected": "Confirm a preview and daily intake do not alter public files. Preserve the selected Radar and static Pages layout. Once #10 lands, the same build must retain all four approved brief links.",
+      "stage": "Publisher",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R11.4",
+      "mode": "B",
+      "expected": "During release review, compare the previous and proposed event URL sets, proposal targets and quarter membership. List intentional removals with reasons. A matching total alone cannot establish preservation.",
+      "stage": "Publisher",
+      "automated": {
+        "status": "partial",
+        "evidence": {
+          "checks": [
+            "baseline"
+          ],
+          "result": "Pinned event URLs, proposal links and quarter membership are recorded. The corresponding candidate-release comparison is pending."
+        }
+      },
+      "manual": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R11.5",
+      "mode": "M",
+      "expected": "Report sanitized before/after counts and test results here. No private files, automatic commits, pushes or publication.",
+      "stage": "Publisher",
+      "manual": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R12.1",
+      "mode": "A",
+      "expected": "Test with 100 synthetic raw commits and one approved research event that uses exactly one of those URLs. Leave the baseline intact. The public delta is exactly the approved event. Every raw signal remains locally available. The single editorial override appears once.",
+      "stage": "Publisher",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R12.2",
+      "mode": "A",
+      "expected": "A control release still exports. Repeat the build and compare event URLs, inclusion dates, detail IDs and search keys. No skipped raw event reaches the default artifacts.",
+      "stage": "Publisher",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R12.3",
+      "mode": "A",
+      "expected": "On the original fixed sample, after applying reviews, confirm 23 updates, 18 assigned and 5 unclassified, US 7, UK 4, and 15 + 8 details across pages. Use All dates. These counts are fixture assertions, never production limits.",
+      "stage": "Publisher",
+      "automated": {
+        "status": "pass",
+        "evidence": {
+          "checks": [
+            "baseline",
+            "pr24"
+          ],
+          "result": "All dates shows 23 updates across 15 and 8 details, 18 geographically assigned, 5 unclassified, US 7 and GB 4. The baseline pins all aggregate counts and ordered detail IDs."
+        }
+      }
+    },
+    {
+      "id": "R12.4",
+      "mode": "M",
+      "expected": "Attach only aggregate before/after counts and the test result. No new activity tab, destructive migration or public journal upload.",
+      "stage": "Publisher",
+      "manual": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R13.1",
+      "mode": "A",
+      "expected": "Add tests with temporary fixtures for all three cases, a Markdown-only edit, a removed download and a duplicate member. Each check exits nonzero without writing. Clean data passes.",
+      "stage": "Publisher",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R13.2",
+      "mode": "A",
+      "expected": "Run against the original fixture. Q2/Q3/Q4 keep 1/2/7 entries. Old tutorials that appear only in Updates stay out of Radar. Never equate the entire feed to the selected archive or regroup by observation date.",
+      "stage": "Publisher",
+      "automated": {
+        "status": "pass",
+        "evidence": {
+          "checks": [
+            "baseline"
+          ],
+          "result": "The pinned Q2, Q3 and Q4 files hold 1, 2 and 7 selected feed events. The older tutorials remain feed-only."
+        }
+      }
+    },
+    {
+      "id": "R13.3",
+      "mode": "B",
+      "expected": "Run the same check on the proposed PR snapshot and include its output. Open Q3, download Markdown and compare it with the selected quarter. Verify the independent Sources view still reads its own catalog.",
+      "stage": "Publisher",
+      "automated": {
+        "status": "pending"
+      },
+      "manual": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R13.4",
+      "mode": "M",
+      "expected": "Limit the change to validation and tests. Do not silently rewrite quarterly selections, invent publication dates or add a second generator.",
+      "stage": "Publisher",
+      "manual": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R14.1",
+      "mode": "A",
+      "expected": "Add a local test for an empty string, a blank first line followed by a body, and whitespace. No empty event is inserted and processing continues to the next valid commit and release.",
+      "stage": "Local intake",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R14.2",
+      "mode": "A",
+      "expected": "The empty-only two-source fixture returns 0 with a 2/2 run, both checkpoints present and no signals. In a separate mixed fixture a valid single-parent commit is retained once across repeated checks. Merge commits stay excluded.",
+      "stage": "Local intake",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R14.3",
+      "mode": "A",
+      "expected": "As a negative control, pre-seed an older successful checkpoint for the second source and have it raise a handled `OSError`. Collection returns 1 with a 1/2 run, preserves the first success and leaves the failed source's previous success intact.",
+      "stage": "Local intake",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R14.4",
+      "mode": "M",
+      "expected": "Record the before/after exception, exit code and aggregate counts. Keep the test and collector in the maintainer workspace. No public data changes.",
+      "stage": "Local intake",
+      "manual": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R15.1",
+      "mode": "A",
+      "expected": "Test null/null, legacy 25/25 with no new field, one 0/25 attempt with no prior successes, 25/25 followed by 0/25, and a newer partial 20/25. The newest result is unambiguous and a partial run is never called complete.",
+      "stage": "Browser and local intake",
+      "automated": {
+        "status": "partial",
+        "evidence": {
+          "checks": [
+            "contract"
+          ],
+          "result": "Feed and index validators accept all five run metadata shapes, plus omitted metadata. The rendered status and chronological behavior are pending."
+        }
+      }
+    },
+    {
+      "id": "R15.2",
+      "mode": "A",
+      "expected": "For equal attempt and success timestamps, display one result. Confirm `2026-12-12T00:01:00+00:00` renders December 11 in Eastern time.",
+      "stage": "Browser and local intake",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R15.3",
+      "mode": "A",
+      "expected": "Compare both JSON metadata objects and the rendered status using local fixtures. Check that an all-failed `run` still skips building and that an offline build changes no event, date, filter behavior or quarter membership for fixed inputs.",
+      "stage": "Browser and local intake",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R15.4",
+      "mode": "B",
+      "expected": "Provide a sanitized local test result and a public UI fixture screenshot. The public PR should handle absent fields independently of the external generator rollout.",
+      "stage": "Browser and local intake",
+      "automated": {
+        "status": "partial",
+        "evidence": {
+          "checks": [
+            "contract",
+            "baseline"
+          ],
+          "result": "Pinned v1 data and a synthetic legacy run with no new field validate. Independent producer results and UI screenshot are pending."
+        }
+      },
+      "manual": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R16.1",
+      "mode": "A",
+      "expected": "In the three-row fixture, the actionable count equals 1 and the JSON array contains exactly the pending URL. Add a matching local editorial entry and rerun. Both show zero without deleting signals.",
+      "stage": "Local intake",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R16.2",
+      "mode": "A",
+      "expected": "Include baseline rows (`-1`), exportable rows (`1`), an empty queue and multiple pending entries. Verify newest-first ordering (`rowid DESC`) and the existing URL normalization rules.",
+      "stage": "Local intake",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R16.3",
+      "mode": "A",
+      "expected": "For every fixture, count equals the length of the parsed JSON array. Per-source status lines remain intact. Discovery files, the public checkout and existing journal contents stay unchanged.",
+      "stage": "Local intake",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R16.4",
+      "mode": "M",
+      "expected": "Post the sanitized count pairs and the local regression test result. No public collector code or database belongs in the PR.",
+      "stage": "Local intake",
+      "manual": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R17.1",
+      "mode": "A",
+      "expected": "Complete → partial keeps the four-candidate daily file. The one-candidate retry and all three query failures remain inspectable separately. Two rapid partial retries must not overwrite each other.",
+      "stage": "Local intake",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R17.2",
+      "mode": "A",
+      "expected": "Partial-first still produces reviewable data. A later complete run can populate the standard daily path. An all-failed run returns 2 and leaves the previous daily file untouched.",
+      "stage": "Local intake",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R17.3",
+      "mode": "A",
+      "expected": "A complete run with fewer valid results may replace an older complete run. Never infer completeness solely from candidate count. Preserve existing deduplication, ranking, date convention and exit codes.",
+      "stage": "Local intake",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R17.4",
+      "mode": "M",
+      "expected": "Attach the test matrix and file counts only. This change is local to discovery. Do not publish discovery files, edit the source registry or change the website.",
+      "stage": "Local intake",
+      "manual": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R18.1",
+      "mode": "A",
+      "expected": "On the fixed fixture the example opens the unfiltered 25-profile directory, with `ifoa-actuarial-tabpfn` on the first page. It does not promise exactly one profile. With GB selected it opens the GB directory with IFoA as its only profile.",
+      "stage": "Browser",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R18.2",
+      "mode": "A",
+      "expected": "When `country=unclassified&region=Global` is active, preserve both parameters. Toggling unclassified off still preserves the region as in #9.",
+      "stage": "Browser",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R18.3",
+      "mode": "A",
+      "expected": "Back returns to the original filtered update. A direct Sources link with custom `q` or `topic` still applies it. No additional event or search files are fetched by Sources.",
+      "stage": "Browser",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R18.4",
+      "mode": "B",
+      "expected": "Capture before/after URLs and counts. With All dates and no filters, verify the 23 updates, US 7, UK 4, five unclassified and 15 + 8 pagination remain unchanged, as in #7–#9. Avoid a cross-page search engine, new schema or changes to individual source links.",
+      "stage": "Browser",
+      "automated": {
+        "status": "partial",
+        "evidence": {
+          "checks": [
+            "baseline",
+            "pr24"
+          ],
+          "result": "Pinned All dates geography and pagination counts are recorded. Comparison of directory URLs and before/after behavior needs #18."
+        }
+      },
+      "manual": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R19.1",
+      "mode": "A",
+      "expected": "One 404 gives 14 readable cards and one retry slot in the right position. Malformed JSON and an empty object behave the same way. Guard both loading and per-card rendering. The visible total and Globe still count all matching indexed updates.",
+      "stage": "Browser",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R19.2",
+      "mode": "A",
+      "expected": "Restore the response and retry. Only the failed detail is requested. All 15 cards appear in index order with no duplicates. Keep the failure understandable if all details fail.",
+      "stage": "Browser",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R19.3",
+      "mode": "A",
+      "expected": "Delay a failing request or retry, change topic or page, then release it. Old content and errors must not replace current results. Page 2 still shows 8 items.",
+      "stage": "Browser",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R19.4",
+      "mode": "B",
+      "expected": "Attach network counts and DOM assertions for clean and failed runs. Preserve the 15-detail page size from [the original pagination change](https://github.com/ferryhe/AI-Actuarial-CaseStudy/commit/46d3d31c1fb3d28ed13b58d174055426db98113c). Do not fetch `updates.json`, prefetch page 2 or turn a partial failure into an unfiltered fallback.",
+      "stage": "Browser",
+      "automated": {
+        "status": "pending"
+      },
+      "manual": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R20.1",
+      "mode": "B",
+      "expected": "From the rendered README, follow all four links, test the search and open the proposal via its separate README link. Verify its return link. On the pinned local snapshot the query returns one result. Check that both proposal pages and dated archives remain discoverable.",
+      "stage": "Public documentation",
+      "automated": {
+        "status": "partial",
+        "evidence": {
+          "checks": [
+            "baseline"
+          ],
+          "result": "The pinned site serves four views and four editorial targets. The search text produces one match, both proposal pages have return links, and both dated archives resolve from the brief. The rendered README/live walkthrough needs #20."
+        }
+      },
+      "manual": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R20.2",
+      "mode": "A",
+      "expected": "In a clean public clone run `python -B scripts/apply_editorial_reviews.py --check` and `python -m http.server 8765 --bind 127.0.0.1 --directory docs`. Preview works without a token, local database or collector. The check exits 0.",
+      "stage": "Public documentation",
+      "automated": {
+        "status": "pass",
+        "evidence": {
+          "checks": [
+            "baseline"
+          ],
+          "result": "A public-only Git export returns HTTP 200 for four static views and the Python check exits 0 with 26 files and zero stale."
+        }
+      }
+    },
+    {
+      "id": "R20.3",
+      "mode": "M",
+      "expected": "Record link and command results. `git diff --name-only` against the base shows only the README. Preserve #1's independent editorial workflow and #4's distinction between publication on the Monitor and official submission. No local paths, private drafts or new automation claims.",
+      "stage": "Public documentation",
+      "manual": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R21.1",
+      "mode": "A",
+      "expected": "At 390 × 844 and 360 × 800 the shortcut is visible without scrolling. One tap brings the Updates heading and first result, or empty message, into view.",
+      "stage": "Browser",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R21.2",
+      "mode": "A",
+      "expected": "Test with `?range=all&q=zero-inflated+counts` and with no matches. The URL keeps its query, the results remain filtered and navigation does not fetch another page.",
+      "stage": "Browser",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R21.3",
+      "mode": "A",
+      "expected": "From page 2, both the keyboard link and the touch shortcut leave the same eight cards and page status in place, with zero new detail requests. Focus reaches the results heading.",
+      "stage": "Browser",
+      "automated": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R21.4",
+      "mode": "B",
+      "expected": "Keyboard users can still reach the original skip link. Check 1440 × 940 desktop and the other pages for unexpected changes. Preserve all four primary navigation entries from #5, map controls and the existing page size.",
+      "stage": "Browser",
+      "automated": {
+        "status": "pending"
+      },
+      "manual": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R21.5",
+      "mode": "B",
+      "expected": "Provide before/after mobile screenshots, a desktop comparison and a horizontal overflow check. No generated data diffs.",
+      "stage": "Browser",
+      "automated": {
+        "status": "pending"
+      },
+      "manual": {
+        "status": "pending"
+      }
+    },
+    {
+      "id": "R22.1",
+      "mode": "A",
+      "expected": "Running twice with the same input produces the same numbers and a clean checkout. For the pinned fixture, reproduce each estimate within 0.01 MB. New snapshots use their own source and event counts.",
+      "stage": "Browser and cutover",
+      "automated": {
+        "status": "pass",
+        "evidence": {
+          "checks": [
+            "baseline",
+            "pr24"
+          ],
+          "result": "Two runs produced identical baseline and synthetic byte counts. The measured fixture was unchanged and all six synthetic values meet the issue tolerance."
+        }
+      }
+    },
+    {
+      "id": "R22.2",
+      "mode": "A",
+      "expected": "With a fresh local browser session at `/?range=all`, record the filter request, up to 15 details, no search file before typing and 8 further details on the fixture's second page. A nonempty query requests the named search index. Normal browsing never requests the full JSON feed.",
+      "stage": "Browser and cutover",
+      "automated": {
+        "status": "pass",
+        "evidence": {
+          "checks": [
+            "pr24"
+          ],
+          "result": "The baseline browser trace recorded 15 initial and 8 next-page details, no search before input, one named index on first search and no full feed."
+        }
+      }
+    },
+    {
+      "id": "R22.3",
+      "mode": "B",
+      "expected": "Attach the measurement output and request counts. Preserve all-date filtering, Globe totals, publisher geography and the independent Sources and Radar loaders from [the original separation](https://github.com/ferryhe/AI-Actuarial-CaseStudy/commit/7c758ae46e3b344693b21e098e07b5ac6ad67066). No new runtime dependency or unmeasured timing target.",
+      "stage": "Browser and cutover",
+      "automated": {
+        "status": "pass",
+        "evidence": {
+          "checks": [
+            "pr24"
+          ],
+          "result": "Separate Sources and Radar views loaded their dedicated data. All dates, geography and Globe totals were preserved in the baseline trace."
+        }
+      },
+      "manual": {
+        "status": "pass",
+        "evidence": {
+          "checks": [
+            "pr24"
+          ],
+          "result": "The merged measurement PR records byte counts and the local browser request table, including independent view loads."
+        }
+      }
+    }
+  ]
+}

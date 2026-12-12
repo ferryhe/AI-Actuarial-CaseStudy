@@ -1,0 +1,33 @@
+# Public v1 contract and baseline
+
+From a regular clone with the fixture commits available, use Node.js 22.18 or newer, Python 3.9 or newer, and Git. Set `PYTHON` to the interpreter executable if it is named `python3` on your system.
+
+```sh
+npm ci
+npm run check:types
+npm test
+```
+
+`contracts/v1.ts` exports runtime type guards for unknown JSON and the TypeScript types inferred from those guards. The full feed, filter index, Sources catalog and Radar index require `schema_version: 1`. Individual update details, search maps and quarter arrays inherit v1 from their parent artifact. Their existing file bodies have no version field. Each detail uses its content-addressed filename and each search map uses the filename from the filter index.
+
+Source profiles used in the feed and catalog have a summary. Lightweight source records in filter and Radar indices do not require one. Missing country means unclassified. Exact source dates and publication labels are optional event fields that remain distinct from the observation date. On the feed and filter index, `last_run` and `last_attempt` can be omitted or explicitly null. A populated `last_run` represents a recorded run with successful checks. A populated `last_attempt` can report zero successful checks. Existing records with only `last_run` still validate. The guards leave unknown additive fields and the input itself intact. File joins, active filenames and consistency across public artifacts are checked by the baseline.
+
+## Replaying the baseline
+
+The fixture is the public revision `8a366bacd61673a6503f5efdddc5d7e2c0ed7c0b`. The tests export it into a temporary directory and compare Node serialization with the archived Python publisher output and raw public bytes. Equality covers the ordered feed and index, all 23 content-addressed details, and the named search file, including two-space indents, UTF-8 and the final LF. The replay also checks source and event identities, geography, ordered pagination, Radar membership, the contribution links and a clean HTTP preview under the project path. The expected fixture has 25 sources, 23 distinct updates, 18 assigned, 5 unclassified, US 7, GB 4, pages of 15 and 8, and Q2/Q3/Q4 with 1/2/7 members.
+
+The pinned brief points to two proposal pages and two dated archives. Removing the approved block in the temporary copy reproduces the #10 baseline gap. The existing editorial check reports 26 files and 0 stale, and apply reports 0 updated. The block stays missing. The published snapshot and browser entry points are unchanged.
+
+The measurement uses the script from `87949d7e2c0bf844ecac4434c351a5222fdab771` against the pinned public fixture twice. Both runs are read-only and produce identical results. The original browser trace records the 15 and 8 detail requests, the named search index on first input, and independent Sources and Radar loading. [Measurement and browser trace from PR #24](https://github.com/ferryhe/AI-Actuarial-CaseStudy/pull/24)
+
+## Acceptance inventory
+
+[`inventory.json`](inventory.json) maps the 52 original Epic #23 IDs to their linked issue checkboxes in order. Each item records its original expectation, stage and the observed automated part (A), manual part (M), or both (B). Results are for the pinned baseline and the new public contract tests. Later candidate releases and private-workspace fixtures require their own verification. [Epic #23 regression register](https://github.com/ferryhe/AI-Actuarial-CaseStudy/issues/23)
+
+| Evidence key | Command or record |
+| --- | --- |
+| `baseline` | `node tests/baseline.test.mjs`. The output lists the IDs, replay observations, byte measurements and pinned revision. |
+| `contract` | `node tests/contract.test.mjs` and `npm run check:types`. Includes positive and negative v1 inputs and the R15.1 metadata shapes. |
+| `pr24` | [Original merged measurement report and browser trace](https://github.com/ferryhe/AI-Actuarial-CaseStudy/pull/24). |
+
+`npm run check:inventory` validates the inventory structure and allows pending items. `npm run check:inventory -- --complete` requires a passing record for every required evidence part and is expected to fail at this stage. The recorded results distinguish observed failures and partial checks from unrun work.
