@@ -1,20 +1,28 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { EOL, tmpdir } from "node:os";
-import { dirname, join, relative } from "node:path";
+import { delimiter, dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const revision = "8a366bacd61673a6503f5efdddc5d7e2c0ed7c0b";
-const python = process.env.PYTHON || "python";
+const previousRevision = "2c2546c05f0ff4e9798a82ea991681a468bb7142";
+const editorialScript = "scripts/apply_editorial_reviews.py";
 const root = fileURLToPath(new URL("../", import.meta.url));
+const env = { ...process.env, PYTHONIOENCODING: "utf-8" };
+const pathKey = Object.keys(env).find((key) => key.toUpperCase() === "PATH") ?? "PATH";
+const nodePath = [dirname(process.execPath), env[pathKey]].join(delimiter);
+const python = execFileSync(process.env.PYTHON || "python", ["-B", "-c", "import sys; print(sys.executable)"], {
+  encoding: "utf8", env,
+}).trim();
 const scratch = mkdtempSync(join(tmpdir(), "monitor-publisher-"));
 const legacy = join(scratch, "legacy");
 const candidate = join(scratch, "candidate");
-const oracle = join(legacy, "scripts", "apply_editorial_reviews.py");
-const previous = join(root, "scripts", "apply_editorial_reviews.py");
-const command = join(candidate, "scripts", "apply_editorial_reviews.ts");
+const rollback = join(scratch, "rollback");
+const oracle = join(legacy, editorialScript);
+const command = join(candidate, editorialScript);
+const bridge = join(candidate, "scripts", "apply_editorial_reviews.ts");
 const feedPath = join("data", "updates.json");
 const indexPath = join("data", "update-index.json");
 const itemsPath = join("data", "update-items");
@@ -27,9 +35,9 @@ const newTitle = "寿险研究 — Δ";
 const extension = '{ "2026": [1.0, -0.0, 0.000001, 1e16, 9007199254740993], "2024": { "note": "审阅" } }';
 const extensionMarker = "__fixture_extension__";
 
-function run(executable, args, cwd) {
+function run(executable, args, cwd, path = nodePath) {
   const result = spawnSync(executable, args, {
-    cwd, encoding: "utf8", env: { ...process.env, PYTHONIOENCODING: "utf-8" },
+    cwd, encoding: "utf8", env: { ...env, [pathKey]: path },
   });
   if (result.error) throw result.error;
   assert.equal(result.signal, null);
@@ -37,7 +45,8 @@ function run(executable, args, cwd) {
 }
 
 const oldRun = (args, cwd = scratch) => run(python, ["-B", oracle, ...args], cwd);
-const newRun = (args, cwd = scratch) => run(process.execPath, [command, ...args], cwd);
+const newRun = (args, cwd = scratch, path = nodePath) => run(python, ["-B", command, ...args], cwd, path);
+const rollbackRun = (args) => run(python, ["-B", join(rollback, editorialScript), ...args], scratch, scratch);
 const readJson = (docs, path) => JSON.parse(readFileSync(join(docs, path), "utf8"));
 const canonical = (text) => text.replace(/\r\n/g, "\n");
 
@@ -66,7 +75,7 @@ function fails(result, diagnostic, status = 1) {
 }
 
 try {
-  const archive = execFileSync("git", ["archive", "--format=zip", revision, "docs", "scripts/apply_editorial_reviews.py"], {
+  const archive = execFileSync("git", ["archive", "--format=zip", revision, "docs", editorialScript], {
     cwd: root, maxBuffer: 16 * 1024 * 1024,
   });
   execFileSync(python, ["-B", "-c",
@@ -77,17 +86,84 @@ try {
   const candidateDocs = join(candidate, "docs");
   cpSync(pinnedDocs, candidateDocs, { recursive: true });
   mkdirSync(dirname(command), { recursive: true });
-  cpSync(join(root, "scripts", "apply_editorial_reviews.ts"), command);
+  cpSync(join(root, editorialScript), command);
+  cpSync(join(root, "scripts", "apply_editorial_reviews.ts"), bridge);
   cpSync(join(root, "scripts", "editorial_json.ts"), join(candidate, "scripts", "editorial_json.ts"));
   cpSync(join(root, "contracts"), join(candidate, "contracts"), { recursive: true });
   cpSync(join(root, "package.json"), join(candidate, "package.json"));
+
+  for (const args of [["--help"], ["-h"], ["--unknown"], ["--docs"], ["extra"]]) {
+    assert.deepEqual(newRun(args, scratch, scratch), oldRun(args));
+  }
+  const frozen = files(candidateDocs, true);
+  const nodeRequired = /Node\.js 22\.18 or newer/;
+  fails(newRun(["--check"], scratch, scratch), nodeRequired);
+  const oldNode = run(python, ["-B", "-c", [
+    "import runpy, subprocess, sys",
+    "from unittest.mock import patch",
+    "sys.argv = sys.argv[1:]",
+    "with patch('subprocess.run', side_effect=[subprocess.CompletedProcess(['node', '--version'], 0, 'v22.17.0\\n')]):",
+    "    runpy.run_path(sys.argv[0], run_name='__main__')",
+  ].join("\n"), command, "--check"], scratch);
+  fails(oldNode, nodeRequired);
+  assert.deepEqual(files(candidateDocs, true), frozen);
 
   succeeds(oldRun(["--check"]), cleanCheck);
   succeeds(newRun(["--check"]), cleanCheck);
   succeeds(oldRun([]), cleanApply);
   succeeds(newRun([]), cleanApply);
   assert.deepEqual(files(candidateDocs), files(pinnedDocs));
+  cpSync(pinnedDocs, join(candidate, "custom docs"), { recursive: true });
+  succeeds(newRun(["--docs=missing", "--d=custom docs", "--ch"], candidate), cleanCheck);
+  succeeds(newRun(["--docs", "custom docs"], candidate), cleanApply);
+  const measure = join(candidate, "scripts", "measure_indexes.py");
+  cpSync(join(root, "scripts", "measure_indexes.py"), measure);
+  const measured = run(python, ["-B", "-c", [
+    "import runpy, sys",
+    "from pathlib import Path",
+    "from unittest.mock import patch",
+    "sys.path.insert(0, str(Path(sys.argv[1]).parent))",
+    "with patch('subprocess.Popen', side_effect=AssertionError('measure should not start a process')):",
+    "    runpy.run_path(sys.argv[1], run_name='__main__')",
+  ].join("\n"), measure], scratch, scratch);
+  assert.equal(measured.status, 0, measured.stderr);
+  assert.equal(measured.stderr, "");
+  assert.match(measured.stdout, /100,000 rows: filter [\d,]+ bytes, search [\d,]+ bytes/);
+  assert.deepEqual(files(candidateDocs, true), frozen);
   console.log(`Pinned ${revision} on ${process.version}: 26 files, 0 stale and byte-identical default apply from a separate cwd.`);
+
+  if (process.platform !== "win32") {
+    const traversal = join(scratch, "traversal");
+    const rootDocs = join(traversal, "docs");
+    const nestedDocs = join(traversal, "nested", "docs");
+    mkdirSync(join(traversal, "nested", "sub"), { recursive: true });
+    cpSync(pinnedDocs, rootDocs, { recursive: true });
+    cpSync(pinnedDocs, nestedDocs, { recursive: true });
+    symlinkSync("nested/sub", join(traversal, "link"));
+    const detail = join(itemsPath, readJson(rootDocs, indexPath).events[0].id + ".json");
+    rmSync(join(nestedDocs, detail));
+    const nestedStale = files(nestedDocs, true);
+    const rootClean = files(rootDocs, true);
+    const relativeDocs = "--docs=link/../docs";
+    fails(oldRun([relativeDocs, "--check"], traversal), /^Stale editorial snapshot:/);
+    fails(newRun([relativeDocs, "--check"], traversal), /^Stale editorial snapshot:/);
+    assert.deepEqual(files(nestedDocs, true), nestedStale);
+    succeeds(newRun([relativeDocs], traversal), "Editorial snapshot: 26 files checked; 1 updated");
+    assert.deepEqual(files(nestedDocs), files(pinnedDocs));
+    assert.deepEqual(files(rootDocs, true), rootClean);
+
+    rmSync(join(rootDocs, detail));
+    writeFileSync(join(traversal, "regular-file"), "");
+    const rootStale = files(rootDocs, true);
+    for (const ancestor of ["missing", "regular-file"]) {
+      const args = [`--docs=${ancestor}/../docs`];
+      const diagnostic = new RegExp(ancestor);
+      fails(oldRun(args, traversal), diagnostic);
+      fails(newRun(args, traversal), diagnostic);
+      assert.deepEqual(files(rootDocs, true), rootStale);
+    }
+    console.log("POSIX --docs follows symlink/.. and rejects missing or non-directory ancestors without changing an unintended tree.");
+  }
 
   const workingPython = join(scratch, "working-python", "docs");
   cpSync(pinnedDocs, workingPython, { recursive: true });
@@ -179,11 +255,17 @@ try {
   succeeds(oldRun(["--docs", candidateDocs, "--check"]), "Editorial snapshot: 27 files checked; 0 stale");
   assert.deepEqual(files(candidateDocs, true), alternateFiles);
 
-  rmSync(join(candidateDocs, approvedPath));
-  succeeds(run(python, ["-B", previous, "--docs", candidateDocs], scratch), "Editorial snapshot: 27 files checked; 1 updated");
-  assert.deepEqual(files(candidateDocs), expectedFiles);
-  succeeds(newRun(["--check"]), "Editorial snapshot: 27 files checked; 0 stale");
-  console.log("Both newline variants pass both checks. The ordinary Python command restored the deleted detail with identical native bytes.");
+  cpSync(candidate, rollback, { recursive: true });
+  writeFileSync(join(rollback, editorialScript), execFileSync("git", ["show", `${previousRevision}:${editorialScript}`], { cwd: root }));
+  const rollbackDocs = join(rollback, "docs");
+  rmSync(join(rollbackDocs, approvedPath));
+  const rollbackStale = files(rollbackDocs, true);
+  fails(rollbackRun(["--check"]), /^Stale editorial snapshot:/);
+  assert.deepEqual(files(rollbackDocs, true), rollbackStale);
+  succeeds(rollbackRun([]), "Editorial snapshot: 27 files checked; 1 updated");
+  assert.deepEqual(files(rollbackDocs), expectedFiles);
+  succeeds(rollbackRun(["--check"]), "Editorial snapshot: 27 files checked; 0 stale");
+  console.log(`Both newline variants pass both checks. Rolling back to ${previousRevision} restored the deleted detail with identical native bytes without Node.`);
 
   const invalid = [
     ["missing-feed", (docs) => rmSync(join(docs, feedPath)), /updates\.json/],
@@ -237,10 +319,13 @@ try {
   const invalidBefore = files(invalidV1, true);
   fails(newRun(["--docs", invalidV1]), /Invalid v1 review event/);
   assert.deepEqual(files(invalidV1, true), invalidBefore);
-  fails(newRun(["--docs"]), /Usage:/, 2);
-  fails(newRun(["--unknown"]), /Usage:/, 2);
-  succeeds(newRun(["--help"]), "Usage: node scripts/apply_editorial_reviews.ts [--docs PATH] [--check]");
-  console.log("Missing or invalid inputs, duplicate URLs and cross-file mismatches fail before writing. CLI misuse exits 2.");
+  writeFileSync(bridge, 'console.log("child output"); console.error("child error"); process.exitCode = 7;\n');
+  assert.deepEqual(newRun(["--check"]), { status: 7, stdout: "child output", stderr: "child error" });
+  if (process.platform !== "win32") {
+    writeFileSync(bridge, 'process.kill(process.pid, "SIGTERM");\n');
+    assert.equal(newRun(["--check"]).status, 143);
+  }
+  console.log("Missing or invalid inputs, duplicate URLs and cross-file mismatches fail before writing. Python help and usage exits match the archived command without Node.");
 } finally {
   rmSync(scratch, { recursive: true, force: true });
 }

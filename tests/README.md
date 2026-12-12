@@ -20,18 +20,25 @@ The pinned brief points to two proposal pages and two dated archives. Removing t
 
 The measurement uses the script from `87949d7e2c0bf844ecac4434c351a5222fdab771` against the pinned public fixture twice. Both runs are read-only and produce identical results. The original browser trace records the 15 and 8 detail requests, the named search index on first input, and independent Sources and Radar loading. [Measurement and browser trace from PR #24](https://github.com/ferryhe/AI-Actuarial-CaseStudy/pull/24)
 
-## Comparing the parallel editorial publisher
+## Running the public editorial publisher
 
-`npm run test:publisher` archives the same public fixture and compares its Python publisher with the TypeScript candidate in temporary copies. It checks the pinned 26 files, then replays curated and new events with tied observation dates, Unicode, mixed input newlines, and optional and additive fields. It compares the entire repaired docs tree byte for byte and checks the canonical bytes against the detail and search filenames. It also checks the read-only failure paths, reruns and repair with the previous Python command.
-
-Use Node.js 22.18 or newer to run the candidate directly. Point `--docs` at a disposable copy for apply or check.
+The public command is `python scripts/apply_editorial_reviews.py`. Apply and check run the TypeScript publisher using Node.js 22.18.0 or newer on `PATH`. The command needs no npm install or build. With no `--docs`, it uses the repository's `docs/` beside `scripts/`, regardless of the working directory. Relative `--docs` paths start from the working directory. Point `--docs` at a disposable copy when replaying publication.
 
 ```sh
-node scripts/apply_editorial_reviews.ts --docs /path/to/docs-copy --check
-node scripts/apply_editorial_reviews.ts --docs /path/to/docs-copy
+python scripts/apply_editorial_reviews.py --docs "/path/to/docs copy" --check
+python scripts/apply_editorial_reviews.py --docs "/path/to/docs copy"
 ```
 
-Without `--docs`, the command uses the repository's `docs/` beside `scripts/`, regardless of the working directory. Both commands compare text after normalizing newlines. The canonical JSON uses UTF-8, two-space indentation and a final LF for hashing. Newly written files use CRLF on Windows and LF on other platforms, matching Python. Existing current files keep their original newlines. The ordinary publication command remains `python scripts/apply_editorial_reviews.py`.
+`npm run test:publisher` compares the public command against the archived Python publisher from the pinned fixture. It checks the pinned 26 files, then replays curated and new events with tied observation dates, Unicode, mixed input newlines, and optional and additive fields. It compares the repaired docs tree byte for byte and checks the canonical bytes against the detail and search filenames. Canonical JSON uses UTF-8, two-space indentation and a final LF for hashing. New files use platform newlines. Current files keep their original newlines.
+
+To rehearse rollback in a disposable checkout, restore the previous Python implementation and run the same command. The test suite does this with a deleted detail, first checking that `--check` reports it without writing, then applying the repair and checking again. This restored command runs with Python alone.
+
+```sh
+git restore --source=2c2546c05f0ff4e9798a82ea991681a468bb7142 -- scripts/apply_editorial_reviews.py
+python scripts/apply_editorial_reviews.py --check
+python scripts/apply_editorial_reviews.py
+python scripts/apply_editorial_reviews.py --check
+```
 
 ## Building and testing the browser
 
