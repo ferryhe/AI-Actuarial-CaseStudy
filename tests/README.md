@@ -134,4 +134,14 @@ On Windows and Ubuntu, strict TypeScript and six paired replay tests passed on N
 
 Editorial apply took the fixture from 17 to 23 events, with one reviewed two-stage proposal, four brief links and 1, 2 and 7 quarterly entries. The 100-commit replay added only one approved update. One eligible control release then brought the total to 25, and two withheld controls stayed in the journal. Publication and observation dates, ordering, detail IDs and the search hash matched. The latest attempt and latest successful run matched for empty, all-failed, successful and partial histories.
 
-Missing bridge, apply failure and check failure tests exited nonzero without reporting readiness. Apply and check could each acquire a SQLite write lock. The explicit candidate also returned nonzero during writer contention and invalid fixture input, then succeeded on retry. The Python maintenance command remains active. Collector, scheduler, deployment and cutover verification are later stages.
+Missing bridge, apply failure and check failure tests exited nonzero without reporting readiness. Apply and check could each acquire a SQLite write lock. The explicit candidate also returned nonzero during writer contention and invalid fixture input, then succeeded on retry. The Python maintenance command was the reference for this comparison.
+
+## Offline collection and run comparison
+
+Thirteen offline tests passed on both Windows and Ubuntu with Node.js 22.18.0 and strict TypeScript checking. The Python and TypeScript collection commands used separate temporary journals and copies of public revision `b2924e465ea9cce18f2b44f6dfcd2e592134e943`. Both received the same fixed clock and prearranged responses. The fixture rejected unplanned network requests.
+
+The two commands produced the same ordered rows in all four SQLite tables, source status output and collection exit codes. The replay checked organization discovery and same-run intake, the 21-day initial window and one-day overlap, pagination and HTTP 409, commit and release filtering, website link parsing, and duplicate keys. It also checked redirects, character decoding, the 8 MB response limit and the 15-second inactivity timeout using synthetic responses. The Python command resumed successfully on a copy of the journal written by TypeScript.
+
+A source failure preserved its prior success. A database failure rolled back the attempt. On exit 0 or 1, `run` invoked the existing builder once after the SQLite lock was released and returned the collection code when the build succeeded. On exit 2, it skipped the build. Collection alone and the all-failed run left the fixture site byte-identical.
+
+The existing local regression suites passed, and the public inventory confirmed complete evidence for all 52 historical acceptance IDs. This is an offline rehearsal for the local collector. Scheduling, production cutover and deployment verification are later stages.
