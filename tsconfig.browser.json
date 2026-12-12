@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2023",
+    "rootDir": ".",
+    "newLine": "lf",
+    "noEmit": false,
+    "allowImportingTsExtensions": false
+  },
+  "include": ["site.ts", "globe.ts", "contracts/v1.ts"]
+}
