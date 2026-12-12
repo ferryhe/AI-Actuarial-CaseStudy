@@ -379,10 +379,10 @@
       "expected": "On the fixed fixture the example opens the unfiltered 25-profile directory, with `ifoa-actuarial-tabpfn` on the first page. It does not promise exactly one profile. With GB selected it opens the GB directory with IFoA as its only profile.",
       "stage": "Browser",
       "automated": {
-        "status": "partial",
+        "status": "pass",
         "evidence": {
           "checks": ["browser"],
-          "result": "Standalone Sources renders 25 profiles and the GB URL yields one. The existing link from the sample search still opens an empty directory carrying q."
+          "result": "Chromium verifies the search example opens 25 profiles with IFoA on page one; adding GB opens the one IFoA profile."
         }
       }
     },
@@ -392,10 +392,10 @@
       "expected": "When `country=unclassified&region=Global` is active, preserve both parameters. Toggling unclassified off still preserves the region as in #9.",
       "stage": "Browser",
       "automated": {
-        "status": "partial",
+        "status": "pass",
         "evidence": {
           "checks": ["browser"],
-          "result": "The Updates toggle keeps Global in the control and URL through both states."
+          "result": "Chromium verifies country=unclassified and region=Global survive navigation; toggling country off preserves region in the destination."
         }
       }
     },
@@ -405,10 +405,10 @@
       "expected": "Back returns to the original filtered update. A direct Sources link with custom `q` or `topic` still applies it. No additional event or search files are fetched by Sources.",
       "stage": "Browser",
       "automated": {
-        "status": "partial",
+        "status": "pass",
         "evidence": {
           "checks": ["browser"],
-          "result": "Back returns to the sample filtered update. Direct filters survive reload and Sources loads only its catalog on the pinned snapshot."
+          "result": "Chromium verifies Back restores the filtered update, direct q and topic filters apply, edits and reload work, and Sources requests only sources.json."
         }
       }
     },
@@ -418,18 +418,22 @@
       "expected": "Capture before/after URLs and counts. With All dates and no filters, verify the 23 updates, US 7, UK 4, five unclassified and 15 + 8 pagination remain unchanged, as in #7–#9. Avoid a cross-page search engine, new schema or changes to individual source links.",
       "stage": "Browser",
       "automated": {
-        "status": "partial",
+        "status": "pass",
         "evidence": {
           "checks": [
             "baseline",
             "pr24",
             "browser"
           ],
-          "result": "The browser checks pinned All dates geography, pagination, and the current directory URLs. Comparison with the #18 corrections remains open."
+          "result": "Chromium verifies 23 updates, US 7, GB 4, five unclassified, ordered 15 + 8 pages, and corrected search and Governance directory destinations."
         }
       },
       "manual": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["browser"],
+          "result": "Manual comparison of captured Chromium runs: search sources/?q=zero-inflated+counts (0) became sources/ (25); GB search sources/?country=GB&q=zero-inflated+counts (0) became sources/?country=GB (1); Governance sources/?topic=Governance (1 unrelated profile) became sources/ (25) from 4 updates. Both runs retain 23 updates, US 7, GB 4, 5 unclassified and ordered 15 + 8 pages."
+        }
       }
     },
     {

@@ -262,7 +262,10 @@ async function start() {
             return item;
         }));
         const directory = new URL(pagePaths.sources, import.meta.url);
-        writeFilters(directory);
+        if (state.country)
+            directory.searchParams.set("country", state.country);
+        if (state.region)
+            directory.searchParams.set("region", state.region);
         document.querySelector("#browse-location").href = directory.href;
     }
     function eventCard(item) {
