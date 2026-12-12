@@ -7,12 +7,13 @@
       "expected": "Add a temporary-copy regression test. Missing or stale block makes `--check` exit nonzero without modifying files. Apply restores exactly one block. Applying again changes no bytes.",
       "stage": "Publisher",
       "automated": {
-        "status": "failed",
+        "status": "pass",
         "evidence": {
           "checks": [
-            "baseline"
+            "baseline",
+            "publisher"
           ],
-          "result": "The pinned check and apply exits are both 0 after removing the marked block. Apply restores none of the four links."
+          "result": "The pinned check exits 0 after block removal. The current CLI checks missing and stale blocks with exit 1 and no writes, restores one approved block, passes the clean check, and leaves all bytes and modification times intact on reapply."
         }
       }
     },
@@ -22,12 +23,12 @@
       "expected": "Test both heading variants. Both proposal links and both archive links resolve from the brief. Removing a linked proposal or dated archive must fail verification. Invalid markers fail without truncating other content. Preserve all surrounding list content, including any label that distinguishes unreviewed discoveries.",
       "stage": "Publisher",
       "automated": {
-        "status": "partial",
+        "status": "pass",
         "evidence": {
           "checks": [
-            "baseline"
+            "publisher"
           ],
-          "result": "All four exact links resolve from the pinned brief. Heading variants, missing targets, malformed markers and surrounding-text preservation still need #10 coverage."
+          "result": "Both headings retain their original wording and surrounding bytes. The two proposal and two archive paths resolve from the brief. Each missing target, malformed marker fixture, and absent or ambiguous heading fails before writes."
         }
       }
     },
@@ -37,17 +38,21 @@
       "expected": "Compare a clean snapshot before and after applying. Event URLs, hashes, Radar membership and proposal text stay unchanged. Follow list → detail → return for both proposals. No IAA submission or rewriting of historical drafts.",
       "stage": "Publisher",
       "automated": {
-        "status": "partial",
+        "status": "pass",
         "evidence": {
           "checks": [
-            "baseline",
+            "publisher",
             "browser"
           ],
-          "result": "The baseline records event URLs, hashes and selected quarters. Chromium follows both proposal pages and their return links. The brief repair comparison remains open."
+          "result": "Whole-tree comparison preserves event URLs, content hashes, feed, indices, search, Radar membership, and proposal and archive bytes. Chromium follows both proposal pages and their return links under the project path."
         }
       },
       "manual": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["publisher", "browser"],
+          "result": "The #10 diff adds the approved fragment and publication logic. Existing published proposals, the brief, and historical archives retain their bytes. The repaired preview was exercised locally."
+        }
       }
     },
     {
@@ -56,7 +61,11 @@
       "expected": "Include the failing and passing check results and the brief diff in the PR. This issue owns brief restoration only.",
       "stage": "Publisher",
       "manual": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["publisher"],
+          "result": "The #10 closing PR records the baseline false pass, the corrected read-only failure and clean pass, and the focused brief diff."
+        }
       }
     },
     {

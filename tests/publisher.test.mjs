@@ -27,6 +27,8 @@ const feedPath = join("data", "updates.json");
 const indexPath = join("data", "update-index.json");
 const itemsPath = join("data", "update-items");
 const reviewPath = join("contributions", "review-2026-12-11.json");
+const briefPath = join("data", "iaa-brief.md");
+const fragmentPath = join("contributions", "approved-brief.md");
 const cleanCheck = "Editorial snapshot: 26 files checked; 0 stale";
 const cleanApply = "Editorial snapshot: 26 files checked; 0 updated";
 const feedTitle = "原始摘要";
@@ -74,6 +76,146 @@ function fails(result, diagnostic, status = 1) {
   assert.match(result.stderr, diagnostic);
 }
 
+function checkBrief(pinnedDocs) {
+  const docs = join(scratch, "brief", "docs");
+  cpSync(pinnedDocs, docs, { recursive: true });
+  const brief = join(docs, briefPath);
+  const original = readFileSync(brief, "utf8");
+  const begin = "<!-- BEGIN EDITORIAL REVIEWS -->";
+  const end = "<!-- END EDITORIAL REVIEWS -->";
+  const approved = original.match(/^<!-- BEGIN EDITORIAL REVIEWS -->\n[\s\S]*?^<!-- END EDITORIAL REVIEWS -->$/m)[0];
+  const stripped = original.replace(approved + "\n\n", "");
+  const suffix = " (unreviewed discovery list)";
+  const bare = original.replace(suffix, "");
+  const crlf = original.replaceAll("\n", "\r\n");
+  const mixed = "\tMaintainer note\r\n\r\n" + original;
+  const staleBrief = /Stale editorial snapshot: .*iaa-brief\.md/;
+  const check = ["--docs", docs, "--check"];
+  const apply = ["--docs", docs];
+  const clean = files(docs);
+  const annotated = original.replace(begin, [
+    "<!-- Editorial reviews were approved on December 11. -->",
+    "  <!-- Preserve the note before the BEGIN EDITORIAL REVIEWS marker. -->",
+    "<!-- END EDITORIAL REVIEWS closes the published section. -->",
+    "",
+    begin,
+  ].join("\n"));
+  writeFileSync(brief, annotated);
+  const annotatedBefore = files(docs, true);
+  succeeds(newRun(check), "Editorial snapshot: 27 files checked; 0 stale");
+  succeeds(newRun(apply), "Editorial snapshot: 27 files checked; 0 updated");
+  assert.deepEqual(files(docs, true), annotatedBefore, "ordinary editorial comments are not markers");
+  const archived = original.replace(begin + "\n", [
+    begin,
+    "<!-- Snapshot retained from the December 10 editorial review. -->",
+    "<!-- Archive note",
+    "# Earlier snapshot",
+    "-->",
+    "",
+  ].join("\n")).replace("Five proposed additions", "Four proposed additions");
+
+  for (const [label, input, restored] of [
+    ["missing / unreviewed list", stripped, original],
+    ["missing / bare list", stripped.replace(suffix, ""), bare],
+    ["missing / CRLF list", crlf.replace(approved.replaceAll("\n", "\r\n") + "\r\n\r\n", ""), crlf],
+    ["stale / mixed surrounding newlines", mixed.replace("Five proposed additions", "Old tally"), mixed],
+    ["stale / adjacent editorial comments", annotated.replace("Five proposed additions", "Old tally"), annotated],
+    ["stale / archive comments within marked section", archived, original],
+    ["stale / changed section heading", original.replace("## Editorial contribution reviews", "## Previously approved"), original],
+    ["stale / placeholder section", original.replace(approved, [begin, "Awaiting a rebuild.", end].join("\n")), original],
+  ]) {
+    writeFileSync(brief, input);
+    const before = files(docs, true);
+    const failure = newRun(check);
+    fails(failure, staleBrief);
+    assert.deepEqual(files(docs, true), before, label + ": check must be read-only");
+    succeeds(newRun(apply), "Editorial snapshot: 27 files checked; 1 updated");
+    assert.deepEqual(files(docs), new Map(clean).set(briefPath, Buffer.from(restored)), label);
+    const after = files(docs, true);
+    succeeds(newRun(check), "Editorial snapshot: 27 files checked; 0 stale");
+    succeeds(newRun(apply), "Editorial snapshot: 27 files checked; 0 updated");
+    assert.deepEqual(files(docs, true), after, label + ": reapply must keep bytes and times");
+    console.log(`R10.1–R10.3 ${label}: check exit ${failure.status}, one brief updated, clean check exit 0, reapply updated 0.`);
+  }
+
+  const fragment = join(docs, fragmentPath);
+  const originalFragment = readFileSync(fragment, "utf8");
+  assert.equal(canonical(originalFragment), approved + "\n");
+  const targets = ["two-stage-tabpfn.html", "non-life-pricing-agent.html",
+    "review-2026-12-10.md", "iaa-candidate-entries-2026-12-10.md"];
+  const paths = targets.map((name) => {
+    const href = "../contributions/" + name;
+    assert.ok(approved.includes(`](${href})`), href);
+    const path = join(dirname(brief), href);
+    assert.ok(statSync(path).isFile(), path);
+    return path;
+  });
+
+  const invalidMarkers = /Malformed editorial review markers/;
+  const invalidHeading = /exactly one Current review list heading/;
+  const crossedHeading = /Malformed editorial review markers: approved section crosses the Current review list heading/;
+  const crossedPreamble = /Malformed editorial review markers: approved section crosses the brief preamble/;
+  const heading = "## Current review list" + suffix;
+  const intro = original.split("\n\n")[1];
+  const noBegin = original.replace(begin + "\n", "");
+  const misplacedEnd = original.replace(end + "\n", "")
+    .replace(/(^## Current review list.*\n\n- .*)$/m, "$1\n" + end);
+  const reject = (diagnostic, label) => {
+    const before = files(docs, true);
+    for (const args of [check, apply]) {
+      fails(newRun(args), diagnostic);
+      assert.deepEqual(files(docs, true), before, label + ": invalid input must fail before writes");
+    }
+  };
+  const proposal = paths[0];
+  const proposalBytes = readFileSync(proposal);
+  const proposalHref = "../contributions/" + targets[0];
+  const titled = (text) => text.replace(`](${proposalHref})`, `]( ${proposalHref} "Full English proposal" )`);
+  writeFileSync(fragment, titled(originalFragment));
+  writeFileSync(brief, titled(original));
+  const titledBefore = files(docs, true);
+  succeeds(newRun(check), "Editorial snapshot: 27 files checked; 0 stale");
+  succeeds(newRun(apply), "Editorial snapshot: 27 files checked; 0 updated");
+  assert.deepEqual(files(docs, true), titledBefore);
+  rmSync(proposal);
+  reject(/Missing editorial brief link target: .*two-stage-tabpfn\.html/, "titled link target");
+  writeFileSync(proposal, proposalBytes);
+  writeFileSync(fragment, originalFragment);
+
+  writeFileSync(brief, original.replace(begin + "\n", "").replace(end + "\n", ""));
+  reject(invalidMarkers, "unmarked approved section");
+
+  const repairableDetail = join(docs, itemsPath, readJson(docs, indexPath).events[0].id + ".json");
+  writeFileSync(repairableDetail, "{}\n");
+  for (const [label, input, diagnostic] of [
+    ["missing end", original.replace(end, ""), invalidMarkers],
+    ["missing begin", original.replace(begin, ""), invalidMarkers],
+    ["duplicate begin", original.replace(begin, begin + "\n" + begin), invalidMarkers],
+    ["duplicate block", original.replace(approved, approved + "\n\n" + approved), invalidMarkers],
+    ["reversed", original.replace(approved, end + "\n" + begin), invalidMarkers],
+    ["broken end", original.replace(end, "<!-- END EDITORIAL REVIEWS ->"), invalidMarkers],
+    ["broken pair", original.replace(begin, "<!-- BEGIN  EDITORIAL REVIEWS -->").replace(end, end.slice(0, -1)), invalidMarkers],
+    ["indented end marker", original.replace(end, "  " + end), invalidMarkers],
+    ["begin before the page title", begin + "\n" + noBegin, crossedPreamble],
+    ["begin before the intro", noBegin.replace(intro, begin + "\n" + intro), crossedPreamble],
+    ["end after first discovery / unreviewed list", misplacedEnd, crossedHeading],
+    ["end after first discovery / bare list", misplacedEnd.replace(suffix, ""), crossedHeading],
+    ["missing heading", stripped.replace(heading, "## Recent discoveries"), invalidHeading],
+    ["ambiguous heading", stripped.replace(heading, heading + "\n\n## Current review list"), invalidHeading],
+  ]) {
+    writeFileSync(brief, input);
+    reject(diagnostic, label);
+  }
+  writeFileSync(brief, original);
+  for (const [i, path] of paths.entries()) {
+    const content = readFileSync(path);
+    rmSync(path);
+    reject(/Missing editorial brief link target/, targets[i]);
+    writeFileSync(path, content);
+  }
+  console.log("R10.2: both proposal pages and both dated archives resolve, including a titled link. Missing targets, unmarked or malformed sections and ambiguous or absent insertion headings fail before writes.");
+}
+
 try {
   const archive = execFileSync("git", ["archive", "--format=zip", revision, "docs", editorialScript], {
     cwd: root, maxBuffer: 16 * 1024 * 1024,
@@ -84,6 +226,7 @@ try {
   ], { input: archive });
   const pinnedDocs = join(legacy, "docs");
   const candidateDocs = join(candidate, "docs");
+  cpSync(join(root, "docs", fragmentPath), join(pinnedDocs, fragmentPath));
   cpSync(pinnedDocs, candidateDocs, { recursive: true });
   mkdirSync(dirname(command), { recursive: true });
   cpSync(join(root, editorialScript), command);
@@ -108,14 +251,16 @@ try {
   fails(oldNode, nodeRequired);
   assert.deepEqual(files(candidateDocs, true), frozen);
 
+  checkBrief(pinnedDocs);
+
   succeeds(oldRun(["--check"]), cleanCheck);
-  succeeds(newRun(["--check"]), cleanCheck);
+  succeeds(newRun(["--check"]), "Editorial snapshot: 27 files checked; 0 stale");
   succeeds(oldRun([]), cleanApply);
-  succeeds(newRun([]), cleanApply);
+  succeeds(newRun([]), "Editorial snapshot: 27 files checked; 0 updated");
   assert.deepEqual(files(candidateDocs), files(pinnedDocs));
   cpSync(pinnedDocs, join(candidate, "custom docs"), { recursive: true });
-  succeeds(newRun(["--docs=missing", "--d=custom docs", "--ch"], candidate), cleanCheck);
-  succeeds(newRun(["--docs", "custom docs"], candidate), cleanApply);
+  succeeds(newRun(["--docs=missing", "--d=custom docs", "--ch"], candidate), "Editorial snapshot: 27 files checked; 0 stale");
+  succeeds(newRun(["--docs", "custom docs"], candidate), "Editorial snapshot: 27 files checked; 0 updated");
   const measure = join(candidate, "scripts", "measure_indexes.py");
   cpSync(join(root, "scripts", "measure_indexes.py"), measure);
   const measured = run(python, ["-B", "-c", [
@@ -130,7 +275,7 @@ try {
   assert.equal(measured.stderr, "");
   assert.match(measured.stdout, /100,000 rows: filter [\d,]+ bytes, search [\d,]+ bytes/);
   assert.deepEqual(files(candidateDocs, true), frozen);
-  console.log(`Pinned ${revision} on ${process.version}: 26 files, 0 stale and byte-identical default apply from a separate cwd.`);
+  console.log(`Pinned ${revision} on ${process.version}: 26 legacy outputs and the approved brief, 0 stale and byte-identical default apply from a separate cwd.`);
 
   if (process.platform !== "win32") {
     const traversal = join(scratch, "traversal");
@@ -148,7 +293,7 @@ try {
     fails(oldRun([relativeDocs, "--check"], traversal), /^Stale editorial snapshot:/);
     fails(newRun([relativeDocs, "--check"], traversal), /^Stale editorial snapshot:/);
     assert.deepEqual(files(nestedDocs, true), nestedStale);
-    succeeds(newRun([relativeDocs], traversal), "Editorial snapshot: 26 files checked; 1 updated");
+    succeeds(newRun([relativeDocs], traversal), "Editorial snapshot: 27 files checked; 1 updated");
     assert.deepEqual(files(nestedDocs), files(pinnedDocs));
     assert.deepEqual(files(rootDocs, true), rootClean);
 
@@ -214,7 +359,7 @@ try {
   const repaired = oldRun(["--docs", workingPython]);
   assert.equal(repaired.status, 0, repaired.stderr);
   assert.match(repaired.stdout, /^Editorial snapshot: 27 files checked; [1-9]\d* updated$/);
-  succeeds(newRun([]), repaired.stdout);
+  succeeds(newRun([]), repaired.stdout.replace("27 files checked", "28 files checked"));
   assert.deepEqual(files(candidateDocs), files(workingPython), "whole-tree native disk byte parity");
 
   const result = readJson(candidateDocs, feedPath);
@@ -243,15 +388,15 @@ try {
   assert.match(canonical(nativeBody), /"2026": \[\n      1\.0,\n      -0\.0,\n      1e-06,\n      1e\+16,\n      9007199254740993\n    \],\n    "2024":/);
   const expectedFiles = files(candidateDocs);
   const currentTimes = files(candidateDocs, true);
-  succeeds(newRun(["--docs", candidateDocs, "--check"]), "Editorial snapshot: 27 files checked; 0 stale");
-  succeeds(newRun(["--docs", candidateDocs]), "Editorial snapshot: 27 files checked; 0 updated");
+  succeeds(newRun(["--docs", candidateDocs, "--check"]), "Editorial snapshot: 28 files checked; 0 stale");
+  succeeds(newRun(["--docs", candidateDocs]), "Editorial snapshot: 28 files checked; 0 updated");
   assert.deepEqual(files(candidateDocs, true), currentTimes);
   console.log("Changed public fixture: mixed LF/CRLF, stable ties, last review precedence, Unicode and additive metadata; stale check was read-only and repair matched the full native disk tree and canonical digests.");
 
   const oppositeNewline = EOL === "\n" ? "\r\n" : "\n";
   writeFileSync(join(candidateDocs, approvedPath), canonical(nativeBody).replaceAll("\n", oppositeNewline));
   const alternateFiles = files(candidateDocs, true);
-  succeeds(newRun(["--check"]), "Editorial snapshot: 27 files checked; 0 stale");
+  succeeds(newRun(["--check"]), "Editorial snapshot: 28 files checked; 0 stale");
   succeeds(oldRun(["--docs", candidateDocs, "--check"]), "Editorial snapshot: 27 files checked; 0 stale");
   assert.deepEqual(files(candidateDocs, true), alternateFiles);
 
