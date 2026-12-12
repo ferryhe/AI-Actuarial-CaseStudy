@@ -284,6 +284,53 @@ async function start() {
     return row(item.title, item.url, item.summary, shownOn, item.topic, meta);
   }
 
+  async function loadUpdateCard(item: FilterRow, options: RequestInit) {
+    const response = await fetch(new URL("data/update-items/" + item.id + ".json", import.meta.url), options);
+    if (!response.ok) throw new Error("Unable to load the update detail.");
+    const text = new TextDecoder("utf-8", {fatal: true, ignoreBOM: true}).decode(await response.arrayBuffer());
+    // The publisher hashes LF even when a Windows checkout serves CRLF.
+    const canonical = text.replaceAll("\r\n", "\n");
+    const detail: unknown = JSON.parse(canonical);
+    if (!isEvent(detail) || detail.source !== item.source || detail.topic !== item.topic || detail.observed_on !== item.observed_on
+      || !sources.has(detail.source)) throw new Error("Update detail does not match its index row.");
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(canonical));
+    const id = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+    if (id !== item.id) throw new Error("Update detail does not match its content ID.");
+    return eventCard(detail);
+  }
+
+  function currentUpdateRequest(signal: AbortSignal | null) {
+    return signal === pageRequest?.signal && !signal.aborted;
+  }
+
+  function failedUpdateCard(item: FilterRow, position: number, signal: AbortSignal | null) {
+    const article = element("article", "event");
+    const body = element("div");
+    const retry = element("button", "text-button", "Retry");
+    retry.type = "button";
+    retry.setAttribute("aria-label", "Retry update " + position);
+    body.append(element("h3", "", `Update ${position} could not be loaded.`), retry);
+    article.append(element("div", "event-time", item.observed_on), body);
+
+    retry.addEventListener("click", async () => {
+      if (!currentUpdateRequest(signal) || retry.getAttribute("aria-disabled") === "true") return;
+      retry.setAttribute("aria-disabled", "true");
+      retry.textContent = "Retrying…";
+      try {
+        const card = await loadUpdateCard(item, {signal, cache: "reload"});
+        if (!currentUpdateRequest(signal)) return;
+        const hadFocus = document.activeElement === retry;
+        article.replaceWith(card);
+        if (hadFocus) card.querySelector("a")?.focus();
+      } catch {
+        if (!currentUpdateRequest(signal)) return;
+        retry.removeAttribute("aria-disabled");
+        retry.textContent = "Retry";
+      }
+    });
+    return article;
+  }
+
   async function render() {
     const legacyDate = earth && isDate(state.period);
     const available = earth ? [...dateRanges.keys()] : quarters;
@@ -397,10 +444,13 @@ async function start() {
       }
 
       if (items.view === "updates") {
-        const details = await Promise.all(items.rows.slice(first, end).map((item) =>
-          readJson("update-items/" + item.id + ".json", isEvent, {signal})));
-        if (signal?.aborted) return;
-        results.replaceChildren(...details.map(eventCard));
+        const rows = items.rows.slice(first, end);
+        const cards = await Promise.allSettled(rows.map((item) => loadUpdateCard(item, {signal})));
+        if (!currentUpdateRequest(signal)) return;
+        results.replaceChildren(...rows.map((item, index) => {
+          const card = cards[index];
+          return card?.status === "fulfilled" ? card.value : failedUpdateCard(item, first + index + 1, signal);
+        }));
       } else if (items.view === "radar") {
         results.replaceChildren(...items.rows.slice(first, end).map(eventCard));
       } else {
