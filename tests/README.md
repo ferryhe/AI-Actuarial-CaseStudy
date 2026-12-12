@@ -20,6 +20,19 @@ The pinned brief points to two proposal pages and two dated archives. Removing t
 
 The measurement uses the script from `87949d7e2c0bf844ecac4434c351a5222fdab771` against the pinned public fixture twice. Both runs are read-only and produce identical results. The original browser trace records the 15 and 8 detail requests, the named search index on first input, and independent Sources and Radar loading. [Measurement and browser trace from PR #24](https://github.com/ferryhe/AI-Actuarial-CaseStudy/pull/24)
 
+## Comparing the parallel editorial publisher
+
+`npm run test:publisher` archives the same public fixture and compares its Python publisher with the TypeScript candidate in temporary copies. It checks the pinned 26 files, then replays curated and new events with tied observation dates, Unicode, mixed input newlines, and optional and additive fields. It compares the entire repaired docs tree byte for byte and checks the canonical bytes against the detail and search filenames. It also checks the read-only failure paths, reruns and repair with the previous Python command.
+
+Use Node.js 22.18 or newer to run the candidate directly. Point `--docs` at a disposable copy for apply or check.
+
+```sh
+node scripts/apply_editorial_reviews.ts --docs /path/to/docs-copy --check
+node scripts/apply_editorial_reviews.ts --docs /path/to/docs-copy
+```
+
+Without `--docs`, the command uses the repository's `docs/` beside `scripts/`, regardless of the working directory. Both commands compare text after normalizing newlines. The canonical JSON uses UTF-8, two-space indentation and a final LF for hashing. Newly written files use CRLF on Windows and LF on other platforms, matching Python. Existing current files keep their original newlines. The ordinary publication command remains `python scripts/apply_editorial_reviews.py`.
+
 ## Building and testing the browser
 
 After `npm ci`, run `npm run build:browser` to compile `site.ts`, `globe.ts` and the shared v1 guards into the checked-in JavaScript under `docs/`. Run `npm run check:browser` to compare a fresh build with those files byte for byte. The site serves these static modules on GitHub Pages.
