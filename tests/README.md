@@ -65,6 +65,7 @@ Run `npm run test:browser -- --channel chrome` if Chrome is already installed. T
 | `contract` | `node tests/contract.test.mjs` and `npm run check:types`. Includes positive and negative v1 inputs and the R15.1 metadata shapes. |
 | `issue11` | Offline build verification summarized below. |
 | `issue12` | Offline default-export verification summarized below. |
+| `issue15` | Offline snapshot status verification summarized below. |
 | `publisher` | `npm run test:publisher`. Includes the disposable brief-repair replay, whole-tree comparisons, and the R10 evidence in the closing PR linked above. |
 | `pr24` | [Original merged measurement report and browser trace](https://github.com/ferryhe/AI-Actuarial-CaseStudy/pull/24). |
 
@@ -81,3 +82,9 @@ Static preview and mocked daily intake left the site tree byte-identical. The pr
 An offline replay with 100 synthetic GitHub commits had 99 unapproved exports on the baseline and zero after the fix. The fixed replay preserved 100 local rows and added one approved update to the original 23. A separate replay added one control release for 25 updates. The artifact membership, dates, detail IDs and search keys matched across two byte-identical builds.
 
 The rebuilt fixed sample passed the All dates browser check with 23 updates, 18 assigned and 5 unclassified, US 7, GB 4, and 15 and 8 details across the two pages. The Issue #11 regressions also passed. [Issue #12 acceptance criteria](https://github.com/ferryhe/AI-Actuarial-CaseStudy/issues/12)
+
+## Snapshot status verification for Issue 15
+
+The current browser loads the pinned v1 data as served and with both metadata fields omitted or only `last_run` present. It shows the latest attempt when present, a separate previous result after a later 0/25 attempt, and the 20/25 count for a partial run. Equal instants with different ISO offsets render one result. The 00:01 UTC fixture is dated Dec 11 in New York.
+
+An offline replay matched both exported metadata objects to the browser status. Across recorded outcomes the 23 event records, dates, filter and search details, and Q2/Q3/Q4 membership stayed stable. An all-failed run recorded 25 checked and zero succeeded, returned 2, and skipped the build. [Issue #15 acceptance criteria](https://github.com/ferryhe/AI-Actuarial-CaseStudy/issues/15)
