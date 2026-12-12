@@ -29,7 +29,9 @@ python scripts/apply_editorial_reviews.py --docs "/path/to/docs copy" --check
 python scripts/apply_editorial_reviews.py --docs "/path/to/docs copy"
 ```
 
-`npm run test:publisher` compares the public command against the archived Python publisher from the pinned fixture. It checks the pinned 26 files, then replays curated and new events with tied observation dates, Unicode, mixed input newlines, and optional and additive fields. It compares the repaired docs tree byte for byte and checks the canonical bytes against the detail and search filenames. Canonical JSON uses UTF-8, two-space indentation and a final LF for hashing. New files use platform newlines. Current files keep their original newlines.
+`npm run test:publisher` compares the public command against the archived Python publisher for the pinned 26 outputs and exercises curated and new events with tied observation dates, Unicode, mixed input newlines, and optional and additive fields. It compares the repaired docs tree byte for byte and checks the canonical bytes against the detail and search filenames. Canonical JSON uses UTF-8, two-space indentation and a final LF for hashing. New JSON files use platform newlines. Current files keep their original newlines.
+
+The current publisher also checks and restores the approved section of `docs/data/iaa-brief.md` from [the versioned fragment](../docs/contributions/approved-brief.md). Make approved-section edits in the fragment and resolve its relative URLs from the brief's directory. The regression removes or changes the marked section in temporary copies. A missing or stale section now fails `--check` without writing. Apply restores the approved block, keeps either review-list heading and its surrounding content, and makes no further changes on reapply. The tests also check all four contribution targets and reject missing targets and malformed markers before writing. The pinned Python reference and rollback still cover the original outputs. See the closing PR linked from [Issue #10](https://github.com/ferryhe/AI-Actuarial-CaseStudy/issues/10) for the failing and passing public checks and the restored brief diff.
 
 To rehearse rollback in a disposable checkout, restore the previous Python implementation and run the same command. The test suite does this with a deleted detail, first checking that `--check` reports it without writing, then applying the repair and checking again. This restored command runs with Python alone.
 
@@ -61,6 +63,7 @@ Run `npm run test:browser -- --channel chrome` if Chrome is already installed. T
 | `baseline` | `node tests/baseline.test.mjs`. The output lists the IDs, replay observations, byte measurements and pinned revision. |
 | `browser` | `npm run test:browser`. Includes the real Chromium project-subpath smoke and pinned browser behavior. |
 | `contract` | `node tests/contract.test.mjs` and `npm run check:types`. Includes positive and negative v1 inputs and the R15.1 metadata shapes. |
+| `publisher` | `npm run test:publisher`. Includes the disposable brief-repair replay, whole-tree comparisons, and the R10 evidence in the closing PR linked above. |
 | `pr24` | [Original merged measurement report and browser trace](https://github.com/ferryhe/AI-Actuarial-CaseStudy/pull/24). |
 
 `npm run check:inventory` validates the inventory structure and allows pending items. `npm run check:inventory -- --complete` requires a passing record for every required evidence part and is expected to fail at this stage. The recorded results distinguish observed failures and partial checks from unrun work.
