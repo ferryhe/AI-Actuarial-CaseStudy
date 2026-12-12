@@ -146,7 +146,11 @@
       "expected": "Test with 100 synthetic raw commits and one approved research event that uses exactly one of those URLs. Leave the baseline intact. The public delta is exactly the approved event. Every raw signal remains locally available. The single editorial override appears once.",
       "stage": "Publisher",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["issue12"],
+          "result": "The baseline replay exported 99 unapproved commits. The fixed replay retained all 100 synthetic rows and added exactly one approved update to the original 23, with zero unapproved exports."
+        }
       }
     },
     {
@@ -155,7 +159,11 @@
       "expected": "A control release still exports. Repeat the build and compare event URLs, inclusion dates, detail IDs and search keys. No skipped raw event reaches the default artifacts.",
       "stage": "Publisher",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["issue12"],
+          "result": "With one control release, the fixed replay exported 25 updates. Exact artifact membership, dates, detail IDs, and search keys passed. Two builds were byte-identical."
+        }
       }
     },
     {
@@ -169,9 +177,10 @@
           "checks": [
             "baseline",
             "pr24",
-            "browser"
+            "browser",
+            "issue12"
           ],
-          "result": "The pinned browser shows 23 updates across 15 and 8 ordered details, 18 geographically assigned, 5 unclassified, US 7 and GB 4."
+          "result": "The reviewed fixed sample and the rebuilt All dates browser view showed 23 updates across 15 and 8 ordered details, 18 geographically assigned, 5 unclassified, US 7 and GB 4."
         }
       }
     },
@@ -181,7 +190,11 @@
       "expected": "Attach only aggregate before/after counts and the test result. No new activity tab, destructive migration or public journal upload.",
       "stage": "Publisher",
       "manual": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["issue12"],
+          "result": "The record includes only aggregate offline comparisons and test results. The public snapshot files are byte-identical."
+        }
       }
     },
     {

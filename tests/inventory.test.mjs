@@ -10,7 +10,7 @@ const register = {
 };
 const expected = new Map(Object.entries(register).flatMap(([issue, modes]) =>
   Array.from(modes, (mode, index) => ["R" + issue + "." + (index + 1), mode])));
-const references = new Set(["baseline", "browser", "contract", "issue11", "pr24", "publisher"]);
+const references = new Set(["baseline", "browser", "contract", "issue11", "issue12", "pr24", "publisher"]);
 const parts = { A: ["automated"], M: ["manual"], B: ["automated", "manual"] };
 const statuses = new Set(["pass", "failed", "partial", "pending", "skipped"]);
 const hasText = (value) => typeof value === "string" && value.trim().length > 0;

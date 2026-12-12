@@ -64,6 +64,7 @@ Run `npm run test:browser -- --channel chrome` if Chrome is already installed. T
 | `browser` | `npm run test:browser`. Includes the real Chromium project-subpath smoke and pinned browser behavior. |
 | `contract` | `node tests/contract.test.mjs` and `npm run check:types`. Includes positive and negative v1 inputs and the R15.1 metadata shapes. |
 | `issue11` | Offline build verification summarized below. |
+| `issue12` | Offline default-export verification summarized below. |
 | `publisher` | `npm run test:publisher`. Includes the disposable brief-repair replay, whole-tree comparisons, and the R10 evidence in the closing PR linked above. |
 | `pr24` | [Original merged measurement report and browser trace](https://github.com/ferryhe/AI-Actuarial-CaseStudy/pull/24). |
 
@@ -74,3 +75,9 @@ Run `npm run test:browser -- --channel chrome` if Chrome is already installed. T
 On disposable public fixtures, the baseline build produced 17 updates and the manual editorial apply restored 23. The verified build produced the same 23 event records in order, with one reviewed two-stage TabPFN record. Two full builds generated identical bytes. The tests independently exercised a missing bridge, apply failure and check failure, and verified the collection outcomes 0, 1 and 2.
 
 Static preview and mocked daily intake left the site tree byte-identical. The previous public snapshot and proposed output had the same 23 event URLs, two ordered proposal targets, four ordered brief targets, and exact Radar membership with 1, 2 and 7 entries for Q2, Q3 and Q4. No event URLs or targets were removed. [Issue #11 acceptance criteria](https://github.com/ferryhe/AI-Actuarial-CaseStudy/issues/11)
+
+## Default export verification for Issue 12
+
+An offline replay with 100 synthetic GitHub commits had 99 unapproved exports on the baseline and zero after the fix. The fixed replay preserved 100 local rows and added one approved update to the original 23. A separate replay added one control release for 25 updates. The artifact membership, dates, detail IDs and search keys matched across two byte-identical builds.
+
+The rebuilt fixed sample passed the All dates browser check with 23 updates, 18 assigned and 5 unclassified, US 7, GB 4, and 15 and 8 details across the two pages. The Issue #11 regressions also passed. [Issue #12 acceptance criteria](https://github.com/ferryhe/AI-Actuarial-CaseStudy/issues/12)
