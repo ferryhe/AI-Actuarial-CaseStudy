@@ -29,6 +29,11 @@ INITIAL_STATUS = "Initial editorial snapshot · automated collection pending."
 FIXED_TIME = datetime(2026, 12, 12, 15, tzinfo=timezone.utc)
 
 
+class ProjectServer(ThreadingHTTPServer):
+    # The browser requests 15 details and Globe assets concurrently.
+    request_queue_size = 32
+
+
 class ProjectHandler(SimpleHTTPRequestHandler):
     def send_head(self):
         if not urlsplit(self.path).path.startswith(PROJECT):
@@ -386,17 +391,232 @@ def check_proposals(browser, base):
     print("R10.3 and R20.1 browser subsets: all four navigation links, two proposals, return links and Markdown.")
 
 
+def check_detail_failures(browser, base, docs, index, legacy):
+    rows = index["events"]
+    initial = ["data/update-index.json", "data/country-boundaries.json", *details(rows[:15])]
+    if legacy:
+        for status, body in [(404, ""), (200, "{"), (200, "{}")]:
+            with fresh_page(browser, base) as (page, requests):
+                page.route(base + detail(rows[0]), lambda route: route.fulfill(status=status, body=body))
+                page.goto(base + "?range=all")
+                expect(page.locator(RESULTS)).to_have_text(PAGE_ERROR)
+                check_cards(page, [])
+                expect(page.locator("#location-count")).to_have_text("23")
+                expect(page.locator("#globe path.land").first).to_be_attached()
+                check_json_requests(requests, initial)
+        print("R19 baseline: 404, malformed JSON and {} each hid all 15 cards; coverage stayed at 23.")
+        return
+
+    for label, position, status, body in [
+        ("404", 0, 404, ""), ("malformed JSON", 5, 200, "{"), ("empty object", 5, 200, "{}"),
+    ]:
+        with fresh_page(browser, base) as (page, requests):
+            page.route(base + detail(rows[position]), lambda route: route.fulfill(status=status, body=body))
+            page.goto(base + "?range=all")
+            check_failed_slot(page, docs, rows, position)
+            check_json_requests(requests, initial)
+            print(f"R19.1/R19.4 {label}: 15 detail requests, 14 ordered cards, retry at slot {position + 1}, and Globe total 23.")
+
+    position = 5
+    original = read_json(docs, detail(rows[position]))
+    other_source = next(source["id"] for source in index["sources"] if source["id"] != original["source"])
+    other_topic = next(topic for topic in index["topics"] if topic != original["topic"])
+    for field, value in [
+        ("source", "missing-source"), ("source", other_source), ("topic", other_topic), ("observed_on", "2025-01-01"),
+    ]:
+        with fresh_page(browser, base) as (page, requests):
+            page.route(base + detail(rows[position]), lambda route: route.fulfill(json={**original, field: value}))
+            page.goto(base + "?range=all")
+            check_failed_slot(page, docs, rows, position)
+            check_json_requests(requests, initial)
+
+    with fresh_page(browser, base) as (page, requests):
+        title = json.dumps(original["title"] + " ↗")
+        page.add_init_script(f"""(() => {{
+          const property = Object.getOwnPropertyDescriptor(Node.prototype, 'textContent');
+          Object.defineProperty(Node.prototype, 'textContent', {{...property, set(value) {{
+            if (this instanceof HTMLAnchorElement && value === {title}) throw new Error('Fixture card rendering failure');
+            property.set.call(this, value);
+          }}}});
+        }})();""")
+        page.goto(base + "?range=all")
+        check_failed_slot(page, docs, rows, position)
+        check_json_requests(requests, initial)
+    print("R19.1: unknown and different sources, mismatched topic and date, and a per-card DOM render error each isolated one slot.")
+
+    with fresh_page(browser, base) as (page, requests):
+        target = base + detail(rows[position])
+        hold_detail_response(page, target, 2)
+        page.route(target, lambda route: route.fulfill(status=404), times=2)
+        page.goto(base + "?range=all")
+        retry = check_failed_slot(page, docs, rows, position)
+        check_json_requests(requests, initial)
+        start = len(requests)
+        with page.expect_request(target):
+            retry.press("Enter")
+        page.wait_for_function("Boolean(window.releaseDetail)")
+        expect(retry).to_be_disabled()
+        retry.evaluate("button => { button.click(); button.click(); }")
+        assert page.evaluate("window.releaseDetail()") == 404
+        expect(retry).to_be_enabled()
+        check_failed_slot(page, docs, rows, position)
+        check_json_requests(requests[start:], [detail(rows[position])])
+
+        start = len(requests)
+        retry.press("Enter")
+        check_update_cards(page, docs, rows[:15])
+        expect(page.locator(RESULTS + " article").nth(position).get_by_role("link")).to_be_focused()
+        expect(page.get_by_role("button", name=re.compile("^Retry update "))).to_have_count(0)
+        check_json_requests(requests[start:], [detail(rows[position])])
+        expect(page.locator("#location-count")).to_have_text("23")
+    print("R19.2/R19.4: two retry attempts each made one original-ID request; duplicate clicks made zero, and recovery restored all 15 links in order.")
+
+    with fresh_page(browser, base) as (page, requests):
+        page.route(re.compile(re.escape(base + "data/update-items/") + r"[a-f0-9]{64}\.json$"),
+                   lambda route: route.fulfill(status=404))
+        page.goto(base + "?range=all")
+        expect(page.get_by_role("button", name=re.compile("^Retry update "))).to_have_count(15)
+        expect(page.get_by_role("heading", name=re.compile(r"^Update \d+ could not be loaded\.$"))).to_have_count(15)
+        check_cards(page, [])
+        expect(page.locator(CAPTION)).to_have_text("All dates · 23 updates")
+        expect(page.locator("#location-count")).to_have_text("23")
+        expect(page.get_by_role("button", name="Next", exact=True)).to_be_enabled()
+        check_json_requests(requests, initial)
+    print("R19.2: all 15 failures show their own explanation and retry; pagination and 23 matches remain visible.")
+
+    with fresh_page(browser, base) as (page, requests):
+        matching = [row for row in rows if read_json(docs, detail(row))["title"] == "Two-Stage TabPFN for Zero-Inflated Counts"]
+        assert len(matching) == 1
+        page.route(base + detail(matching[0]), lambda route: route.fulfill(status=404))
+        page.goto(base + "?range=all&q=zero-inflated+counts")
+        expect(page.get_by_role("button", name="Retry update 1")).to_be_visible()
+        expect(page.locator(RESULTS + " article")).to_have_count(1)
+        expect(page.locator(CAPTION)).to_have_text("All dates · 1 update")
+        expect(page.locator("#location-count")).to_have_text("1")
+        expect(page.locator("#globe path.land").first).to_be_attached()
+        check_json_requests(requests, [*initial[:2], "data/update-items/" + index["search_file"], *details(matching)])
+    print("R19.4: a search-result 404 keeps one filtered slot and requests the named index and exactly one detail.")
+
+
+def check_failed_slot(page, docs, rows, position):
+    slot = page.locator(RESULTS + " article").nth(position)
+    expect(slot.get_by_role("heading", name=f"Update {position + 1} could not be loaded.")).to_be_visible()
+    retry = slot.get_by_role("button", name=f"Retry update {position + 1}")
+    expect(retry).to_be_visible()
+    expect(page.locator(RESULTS + " article")).to_have_count(15)
+    check_update_cards(page, docs, rows[:position] + rows[position + 1:15])
+    expect(page.locator(CAPTION)).to_have_text("All dates · 23 updates")
+    expect(page.locator("#location-count")).to_have_text("23")
+    expect(page.locator("#coverage-caption")).to_have_text("18 of 23 updates assigned to a country or region")
+    expect(page.locator('#globe path.land-3[data-country="US"]')).to_have_attribute("d", re.compile("^M"))
+    return retry
+
+
+def check_detail_identity(browser, base, docs, index):
+    rows = index["events"]
+    first, swapped = rows[0], rows[6]
+    assert first["id"] != swapped["id"]
+    assert all(first[field] == swapped[field] for field in ("source", "topic", "observed_on"))
+    target = base + detail(first)
+    other_body = (docs / detail(swapped)).read_bytes()
+    correct_body = (docs / detail(first)).read_bytes().replace(b"\r\n", b"\n")
+
+    with fresh_page(browser, base) as (page, requests):
+        page.route(target, lambda route: route.fulfill(content_type="application/json", body=other_body), times=1)
+        page.goto(base + "?range=all")
+        retry = check_failed_slot(page, docs, rows, 0)
+        check_json_requests(requests, ["data/update-index.json", "data/country-boundaries.json", *details(rows[:15])])
+
+        start = len(requests)
+        checked_out = correct_body.replace(b"\n", b"\r\n")
+        page.route(target, lambda route: route.fulfill(content_type="application/json", body=checked_out), times=1)
+        retry.press("Enter")
+        check_update_cards(page, docs, rows[:15])
+        expect(page.get_by_role("button", name="Retry update 1")).to_have_count(0)
+        check_json_requests(requests[start:], [detail(first)])
+    print("R19.1/R19.4: a different detail with identical index fields leaves one failed slot; one retry accepts the original CRLF body and restores 15 ordered links.")
+
+
+def hold_detail_response(page, target, attempt):
+    # Let the held HTTP response reach the caller even after the page aborts the request.
+    path = json.dumps(urlsplit(target).path)
+    page.add_init_script(f"""(() => {{
+      const fetch = window.fetch;
+      let attempts = 0;
+      window.fetch = (url, options) => {{
+        if (new URL(url, location.href).pathname !== {path} || ++attempts !== {attempt}) return fetch(url, options);
+        const response = fetch(url, {{...options, signal: null}});
+        window.heldDetailOptions = options;
+        return new Promise(resolve => {{
+          window.releaseDetail = async () => {{
+            const result = await response;
+            await result.clone().arrayBuffer();
+            resolve(result);
+            await new Promise(requestAnimationFrame);
+            return result.status;
+          }};
+        }});
+      }};
+    }})();""")
+
+
+def check_detail_races(browser, base, docs, index):
+    rows = index["events"]
+    position = 0
+    target = base + detail(rows[position])
+    with fresh_page(browser, base) as (page, requests):
+        hold_detail_response(page, target, 1)
+        page.route(target, lambda route: route.fulfill(status=404))
+        page.goto(base + "?range=all")
+        page.wait_for_function("Boolean(window.releaseDetail)")
+        expect(page.locator(RESULTS)).to_have_text("Loading updates…")
+        expect(page.locator("#globe path.land").first).to_be_attached()
+        check_json_requests(requests, ["data/update-index.json", "data/country-boundaries.json", *details(rows[:15])])
+        start = len(requests)
+        page.get_by_role("button", name="Next", exact=True).click()
+        check_update_cards(page, docs, rows[15:])
+        assert page.evaluate("window.heldDetailOptions.signal.aborted")
+        assert page.evaluate("window.releaseDetail()") == 404
+        check_update_cards(page, docs, rows[15:])
+        expect(page.locator("#page-status")).to_have_text("Page 2 of 2")
+        expect(page.locator(RESULTS + " button")).to_have_count(0)
+        check_json_requests(requests[start:], details(rows[15:]))
+    print("R19.3/R19.4: page 1's delayed 404 arrived after abort; page 2 kept 8 ordered cards and made exactly 8 detail requests.")
+
+    for response_status in (200, 404):
+        with fresh_page(browser, base) as (page, requests):
+            hold_detail_response(page, target, 2)
+            page.route(target, lambda route: route.fulfill(status=404), times=1 if response_status == 200 else 2)
+            page.goto(base + "?range=all")
+            retry = check_failed_slot(page, docs, rows, position)
+            start = len(requests)
+            with page.expect_request(target):
+                retry.press("Enter")
+            page.wait_for_function("Boolean(window.releaseDetail)")
+            assert page.evaluate("window.heldDetailOptions.cache") == "reload"
+            check_json_requests(requests[start:], [detail(rows[position])])
+            start = len(requests)
+            if response_status == 200:
+                page.get_by_role("searchbox", name="Search").fill("zero-inflated counts")
+                matching = [row for row in rows if read_json(docs, detail(row))["title"] == "Two-Stage TabPFN for Zero-Inflated Counts"]
+                expected_requests = ["data/update-items/" + index["search_file"], *details(matching)]
+            else:
+                topic = next(row["topic"] for row in rows if row["topic"] != rows[position]["topic"])
+                page.locator("#topic").select_option(topic)
+                matching = [row for row in rows if row["topic"] == topic]
+                expected_requests = details(matching)
+            assert matching and rows[position] not in matching
+            check_update_cards(page, docs, matching)
+            assert page.evaluate("window.heldDetailOptions.signal.aborted")
+            assert page.evaluate("window.releaseDetail()") == response_status
+            check_update_cards(page, docs, matching)
+            expect(page.locator(RESULTS + " button")).to_have_count(0)
+            check_json_requests(requests[start:], expected_requests)
+    print("R19.3/R19.4: delayed retry 200 and 404 arrived after abort; the current named-search and topic results and exact requests stayed intact.")
+
+
 def check_failures(browser, base, docs, index):
     rows = index["events"]
-    for status, body in [(404, ""), (200, "{"), (200, "{}")]:
-        with fresh_page(browser, base) as (page, requests):
-            page.route(base + detail(rows[0]), lambda route: route.fulfill(status=status, body=body))
-            page.goto(base + "?range=all")
-            expect(page.locator(RESULTS)).to_have_text(PAGE_ERROR)
-            expect(page.locator(RESULTS + " article")).to_have_count(0)
-            expect(page.locator("#location-count")).to_have_text("23")
-            expect(page.locator("#globe path.land").first).to_be_attached()
-            check_json_requests(requests, ["data/update-index.json", "data/country-boundaries.json", *details(rows[:15])])
 
     with fresh_page(browser, base) as (page, _):
         page.route(base + "data/update-index.json", lambda route: route.fulfill(json={"schema_version": 9}))
@@ -424,7 +644,6 @@ def check_failures(browser, base, docs, index):
         page.route(base + "data/radar/2026-Q4.json", lambda route: route.fulfill(json={}))
         page.goto(base + "radar/")
         expect(page.locator(RESULTS)).to_have_text(PAGE_ERROR)
-    print("R19 parity: batch fallback for 404, invalid JSON, or empty detail and unchanged 23-update coverage.")
     print("Existing startup, search, quarter, and geographic fallback paths exercised.")
 
 
@@ -452,7 +671,7 @@ def check_status(browser, base, index):
 def smoke(docs, channel, legacy):
     index = read_json(docs, "data/update-index.json")
     handler = partial(ProjectHandler, directory=str(docs))
-    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+    with ProjectServer(("127.0.0.1", 0), handler) as server:
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
         base = f"http://127.0.0.1:{server.server_port}{PROJECT}"
@@ -465,6 +684,10 @@ def smoke(docs, channel, legacy):
                 check_updates(browser, base, docs, index, legacy)
                 check_standalone(browser, base, docs)
                 check_proposals(browser, base)
+                check_detail_failures(browser, base, docs, index, legacy)
+                if not legacy:
+                    check_detail_identity(browser, base, docs, index)
+                    check_detail_races(browser, base, docs, index)
                 check_failures(browser, base, docs, index)
                 check_status(browser, base, index)
                 assert browser.new_context().request.get(base.replace(PROJECT, "/data/update-index.json")).status == 404

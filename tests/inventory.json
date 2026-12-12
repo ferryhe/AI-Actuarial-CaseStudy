@@ -442,10 +442,10 @@
       "expected": "One 404 gives 14 readable cards and one retry slot in the right position. Malformed JSON and an empty object behave the same way. Guard both loading and per-card rendering. The visible total and Globe still count all matching indexed updates.",
       "stage": "Browser",
       "automated": {
-        "status": "partial",
+        "status": "pass",
         "evidence": {
           "checks": ["browser"],
-          "result": "On the current reader each malformed or missing detail triggers the existing whole-page error and coverage stays at 23. The per-card retry remains open."
+          "result": "A 404, malformed JSON, an empty object, inconsistent index fields, another detail with the same index fields, or a DOM render error leaves 14 readable cards in index order and a retry at the failed position. The count and Globe still include all 23 updates. The original detail also recovers when a Windows checkout serves it with CRLF line endings."
         }
       }
     },
@@ -455,7 +455,11 @@
       "expected": "Restore the response and retry. Only the failed detail is requested. All 15 cards appear in index order with no duplicates. Keep the failure understandable if all details fail.",
       "stage": "Browser",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["browser"],
+          "result": "Keyboard retry requests one original detail per attempt, suppresses duplicate clicks, and restores all 15 ordered links after recovery. With all details missing, all 15 slots explain the failure and offer a retry."
+        }
       }
     },
     {
@@ -464,7 +468,11 @@
       "expected": "Delay a failing request or retry, change topic or page, then release it. Old content and errors must not replace current results. Page 2 still shows 8 items.",
       "stage": "Browser",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["browser"],
+          "result": "The browser observes an aborted request signal on page, search, and topic changes. Late 404 and 200 responses leave the current cards in place, including all 8 cards on page 2."
+        }
       }
     },
     {
@@ -473,14 +481,18 @@
       "expected": "Attach network counts and DOM assertions for clean and failed runs. Preserve the 15-detail page size from [the original pagination change](https://github.com/ferryhe/AI-Actuarial-CaseStudy/commit/46d3d31c1fb3d28ed13b58d174055426db98113c). Do not fetch `updates.json`, prefetch page 2 or turn a partial failure into an unfiltered fallback.",
       "stage": "Browser",
       "automated": {
-        "status": "partial",
+        "status": "pass",
         "evidence": {
           "checks": ["browser"],
-          "result": "The smoke asserts the exact detail requests and visible output on clean and failed loads. The network and DOM record for per-card retry remains open."
+          "result": "Exact requests and ordered DOM are checked for 15 initial details, 8 further details, and one detail per retry. When the only search result returns 404, the browser requests the named search index and that detail, and the result count stays filtered. No case prefetches or requests the full feed."
         }
       },
       "manual": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["browser"],
+          "result": "An independent Chromium trace records 17 JSON requests on each clean and failing first page, one original detail request per retry, and 8 JSON requests on page 2. A cacheable 404 reaches the origin on retry and the 15 ordered cards recover."
+        }
       }
     },
     {
