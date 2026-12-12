@@ -437,7 +437,11 @@
       "expected": "Complete → partial keeps the four-candidate daily file. The one-candidate retry and all three query failures remain inspectable separately. Two rapid partial retries must not overwrite each other.",
       "stage": "Local intake",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["issue17"],
+          "result": "Offline replay kept the daily file byte-identical with 4 candidates. Two separate partial attempts each contained 1 candidate. One recorded 3 failures and the other recorded 1 incomplete response across 4 checked queries. The run left 3 files."
+        }
       }
     },
     {
@@ -446,7 +450,11 @@
       "expected": "Partial-first still produces reviewable data. A later complete run can populate the standard daily path. An all-failed run returns 2 and leaves the previous daily file untouched.",
       "stage": "Local intake",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["issue17"],
+          "result": "A partial first run wrote 1 daily file. A later complete run put 4 candidates in the daily file. An all-failed run returned 2 with the previous files unchanged, and wrote 0 files on an empty day."
+        }
       }
     },
     {
@@ -455,7 +463,11 @@
       "expected": "A complete run with fewer valid results may replace an older complete run. Never infer completeness solely from candidate count. Preserve existing deduplication, ranking, date convention and exit codes.",
       "stage": "Local intake",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["issue17"],
+          "result": "Complete replays replaced 4 candidates with 1 and then 0 after all 4 queries succeeded. Offline assertions passed for filtering, deduplication, rank and tie order, configured dates across a UTC boundary, and exit codes 0, 1 and 2."
+        }
       }
     },
     {
@@ -464,7 +476,11 @@
       "expected": "Attach the test matrix and file counts only. This change is local to discovery. Do not publish discovery files, edit the source registry or change the website.",
       "stage": "Local intake",
       "manual": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["issue17"],
+          "result": "The public diff contains the 3 verification files. The README records the offline matrix and file counts."
+        }
       }
     },
     {

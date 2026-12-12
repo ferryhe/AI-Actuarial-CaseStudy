@@ -68,6 +68,7 @@ Run `npm run test:browser -- --channel chrome` if Chrome is already installed. T
 | `issue14` | Offline commit collection verification summarized below. |
 | `issue15` | Offline snapshot status verification summarized below. |
 | `issue16` | Offline editorial queue verification summarized below. |
+| `issue17` | Offline discovery retry matrix below. |
 | `publisher` | `npm run test:publisher`. Includes the disposable brief-repair replay, whole-tree comparisons, and the R10 evidence in the closing PR linked above. |
 | `pr24` | [Original merged measurement report and browser trace](https://github.com/ferryhe/AI-Actuarial-CaseStudy/pull/24). |
 
@@ -104,3 +105,15 @@ An offline replay matched both exported metadata objects to the browser status. 
 In a disposable offline replay, the original status count was 3 while the parsed review list had 1 entry. The corrected commands reported 1/1 on the same three-row fixture and 0/0 after the remaining link was curated. All three rows were retained.
 
 The fresh queue reported 0/0. The mixed-visibility fixture reported 4/4 and verified newest-added order and the existing URL comparison rules. Source status text and ordering stayed intact. The established journal, discovery files and public files in the disposable fixtures retained their bytes and timestamps. The local regression and strict TypeScript check passed. [Issue #16 acceptance criteria](https://github.com/ferryhe/AI-Actuarial-CaseStudy/issues/16)
+
+## Discovery retry verification for Issue 17
+
+| Offline case | Candidate and query results | Files |
+| --- | --- | --- |
+| Pre-fix baseline (failure reproduced), complete then partial | 4 candidates became 1 after 3 query failures | 1 daily file overwritten |
+| Complete, then two rapid partial retries | 4 daily candidates retained byte-for-byte. Each retry had 1 candidate. The retries recorded 3 query failures and 1 incomplete response respectively. | 1 daily file and 2 attempts |
+| Partial first, then complete recovery | 1 candidate on the first run and 4 on recovery | 1 daily file, plus 1 attempt when a second partial preceded recovery |
+| All queries failed | Exit 2 | 0 new files. Existing files were byte-identical. |
+| Smaller complete runs | 4 candidates became 1 and then 0. All 4 queries succeeded in each replacement. | The same daily filename held each replacement. |
+
+Offline assertions also passed for filtering, deduplication, rank and tie order, the configured date at a UTC boundary, and exit codes 0, 1 and 2. [Issue #17 acceptance criteria](https://github.com/ferryhe/AI-Actuarial-CaseStudy/issues/17)
