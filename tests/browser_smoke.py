@@ -25,7 +25,7 @@ FIXTURE = "8a366bacd61673a6503f5efdddc5d7e2c0ed7c0b"
 CAPTION = "#period-caption"
 RESULTS = "#results"
 PAGE_ERROR = "This page could not be loaded. Reload the site to try again."
-INITIAL_STATUS = "Initial editorial snapshot · automated collection pending."
+UNAVAILABLE_STATUS = "Collection status unavailable in this snapshot."
 FIXED_TIME = datetime(2026, 12, 12, 15, tzinfo=timezone.utc)
 
 
@@ -745,25 +745,41 @@ def check_failures(browser, base, docs, index):
     print("Existing startup, search, quarter, and geographic fallback paths exercised.")
 
 
-def check_status(browser, base, index):
+def check_status(browser, base, index, legacy):
+    if index.get("last_run") is None and index.get("last_attempt") is None:
+        with fresh_page(browser, base) as (page, _):
+            page.goto(base + "?range=all")
+            status = "Initial editorial snapshot · automated collection pending." if legacy else UNAVAILABLE_STATUS
+            expect(page.locator("#snapshot-status")).to_have_text(status)
+    if legacy:
+        return
+
     timestamp = "2026-12-12T00:01:00+00:00"
     success = {"started_at": timestamp, "checked": 25, "succeeded": 25}
     failed = {**success, "started_at": "2026-12-12T00:02:00+00:00", "succeeded": 0}
-    partial_run = {**success, "succeeded": 20}
+    partial_run = {**failed, "started_at": "2026-12-12T00:03:00+00:00", "succeeded": 20}
+    equivalent_success = {**success, "started_at": "2026-12-11T19:01:00-05:00"}
     public_index = {key: value for key, value in index.items() if key not in ("last_run", "last_attempt")}
+    eastern_date = "Dec 11, 2026"
+    attempt_status = f"Latest recorded collection attempt in this snapshot · {eastern_date}"
+    failed_status = f"{attempt_status} · 0 of 25 checks succeeded."
+    success_status = f"{attempt_status} · 25 of 25 checks succeeded."
     for metadata, status in [
-        ({}, INITIAL_STATUS),
-        ({"last_run": None, "last_attempt": None}, INITIAL_STATUS),
-        ({"last_run": success}, "Dec 11, 2026 · 25 of 25 checks succeeded."),
-        ({"last_run": None, "last_attempt": failed}, INITIAL_STATUS),
-        ({"last_run": success, "last_attempt": failed}, "Dec 11, 2026 · 25 of 25 checks succeeded."),
-        ({"last_run": partial_run, "last_attempt": partial_run}, "Dec 11, 2026 · 20 of 25 checks succeeded."),
+        ({}, UNAVAILABLE_STATUS),
+        ({"last_run": None, "last_attempt": None}, UNAVAILABLE_STATUS),
+        ({"last_run": success}, f"Last recorded run with successful checks · {eastern_date} · 25 of 25 checks succeeded."),
+        ({"last_run": None, "last_attempt": failed}, failed_status),
+        ({"last_run": success, "last_attempt": failed},
+         f"{failed_status} Previous recorded run with successful checks · {eastern_date} · 25 of 25 checks succeeded."),
+        ({"last_run": partial_run, "last_attempt": partial_run}, f"{attempt_status} · 20 of 25 checks succeeded."),
+        ({"last_run": success, "last_attempt": success}, success_status),
+        ({"last_run": success, "last_attempt": equivalent_success}, success_status),
     ]:
         with fresh_page(browser, base) as (page, _):
             page.route(base + "data/update-index.json", lambda route: route.fulfill(json={**public_index, **metadata}))
             page.goto(base + "?range=today")
             expect(page.locator("#snapshot-status")).to_have_text(status)
-    print("R15.1–2 browser subset: absent, initial, legacy, failed attempt, partial and Eastern-date status.")
+    print("R15.1–2 and R15.4 browser: original v1, omitted and null metadata, failed and partial attempts, equal instants and Eastern dates.")
 
 
 def smoke(docs, channel, legacy):
@@ -789,7 +805,7 @@ def smoke(docs, channel, legacy):
                     check_detail_identity(browser, base, docs, index)
                     check_detail_races(browser, base, docs, index)
                 check_failures(browser, base, docs, index)
-                check_status(browser, base, index)
+                check_status(browser, base, index, legacy)
                 assert browser.new_context().request.get(base.replace(PROJECT, "/data/update-index.json")).status == 404
                 browser.close()
         finally:

@@ -301,13 +301,14 @@
       "expected": "Test null/null, legacy 25/25 with no new field, one 0/25 attempt with no prior successes, 25/25 followed by 0/25, and a newer partial 20/25. The newest result is unambiguous and a partial run is never called complete.",
       "stage": "Browser and local intake",
       "automated": {
-        "status": "partial",
+        "status": "pass",
         "evidence": {
           "checks": [
             "contract",
-            "browser"
+            "browser",
+            "issue15"
           ],
-          "result": "The validators accept all five shapes plus omitted metadata. Chromium preserves the existing last_run status, including the 20/25 case. Display of a newer failed attempt remains open."
+          "result": "Paired offline snapshots and Chromium covered null, omitted and legacy metadata, 0/25 alone and after 25/25, and a newer partial 20/25. The latest counts and the separate previous run matched the expected status."
         }
       }
     },
@@ -317,10 +318,10 @@
       "expected": "For equal attempt and success timestamps, display one result. Confirm `2026-12-12T00:01:00+00:00` renders December 11 in Eastern time.",
       "stage": "Browser and local intake",
       "automated": {
-        "status": "partial",
+        "status": "pass",
         "evidence": {
           "checks": ["browser"],
-          "result": "Chromium displays one result dated Dec 11 Eastern with equal timestamps. The current UI displays only last_run."
+          "result": "Chromium displayed one result for the same instant with identical timestamps and equivalent ISO offsets. The result at 2026-12-12T00:01:00+00:00 was dated Dec 11 Eastern."
         }
       }
     },
@@ -330,7 +331,11 @@
       "expected": "Compare both JSON metadata objects and the rendered status using local fixtures. Check that an all-failed `run` still skips building and that an offline build changes no event, date, filter behavior or quarter membership for fixed inputs.",
       "stage": "Browser and local intake",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["browser", "issue15"],
+          "result": "The paired feed and filter index metadata matched the browser status. All 25 failed checks were recorded and build was skipped. Explicit builds retained the 23 event records, dates, filter and search details, and quarter membership."
+        }
       }
     },
     {
@@ -339,18 +344,23 @@
       "expected": "Provide a sanitized local test result and a public UI fixture screenshot. The public PR should handle absent fields independently of the external generator rollout.",
       "stage": "Browser and local intake",
       "automated": {
-        "status": "partial",
+        "status": "pass",
         "evidence": {
           "checks": [
             "contract",
             "baseline",
-            "browser"
+            "browser",
+            "issue15"
           ],
-          "result": "Chromium loads snapshots with the metadata omitted or only a legacy last_run. Independent producer results and UI screenshot are pending."
+          "result": "Current Chromium loaded the archived v1 snapshot, omitted fields, and the legacy last_run alone independently of the producer. A separate offline replay verified the paired exports."
         }
       },
       "manual": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["issue15"],
+          "result": "The cropped public browser fixture showed the latest 0/25 attempt and separately labeled the previous 25/25 run. The offline result is reported only as aggregate counts."
+        }
       }
     },
     {

@@ -481,14 +481,24 @@ async function start() {
     state = readLocation();
     countryOptions();
     if (earth && updates) {
-        const run = updates.last_run;
         get("total-sources").textContent = String(updates.sources.length);
         get("total-countries").textContent = String(trackedCountries.size);
         get("total-events").textContent = String(updates.events.length);
-        status.textContent = run
-            ? new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: updates.timezone }).format(new Date(run.started_at))
-                + " · " + run.succeeded + " of " + run.checked + " checks succeeded."
-            : "Initial editorial snapshot · automated collection pending.";
+        const { last_attempt: attempt, last_run: run } = updates;
+        const date = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: updates.timezone });
+        const describe = (entry) => `${date.format(new Date(entry.started_at))} · ${entry.succeeded} of ${entry.checked} checks succeeded.`;
+        const attemptTime = attempt ? Date.parse(attempt.started_at) : -Infinity;
+        const runTime = run ? Date.parse(run.started_at) : -Infinity;
+        if (attempt && attemptTime >= runTime) {
+            status.textContent = `Latest recorded collection attempt in this snapshot · ${describe(attempt)}`;
+            if (attempt.succeeded === 0 && run && attemptTime > runTime) {
+                status.append(element("br"), ` Previous recorded run with successful checks · ${describe(run)}`);
+            }
+        }
+        else {
+            status.textContent = run ? `Last recorded run with successful checks · ${describe(run)}`
+                : "Collection status unavailable in this snapshot.";
+        }
     }
     for (const region of regions)
         inputs.region.append(option(region, region));
