@@ -1,0 +1,101 @@
+function isRecord(value) {
+    if (typeof value !== "object" || value === null)
+        return false;
+    const prototype = Object.getPrototypeOf(value);
+    return prototype === Object.prototype || prototype === null;
+}
+function object(required, optional) {
+    const requiredFields = Object.entries(required);
+    const optionalFields = Object.entries(optional ?? {});
+    return (value) => isRecord(value)
+        && requiredFields.every(([key, check]) => Object.hasOwn(value, key) && check(value[key]))
+        && optionalFields.every(([key, check]) => !Object.hasOwn(value, key) || check(value[key]));
+}
+function array(check) {
+    return (value) => {
+        if (!Array.isArray(value))
+            return false;
+        for (const item of value) {
+            if (!check(item))
+                return false;
+        }
+        return true;
+    };
+}
+const text = (value) => typeof value === "string";
+const nonblank = (value) => text(value) && value.trim().length > 0;
+const version = (value) => value === 1;
+function matches(pattern) {
+    return (value) => text(value) && pattern.test(value);
+}
+const url = (value) => {
+    if (!text(value) || !/^https?:\/\//i.test(value))
+        return false;
+    try {
+        new URL(value);
+        return true;
+    }
+    catch {
+        return false;
+    }
+};
+const date = (value) => {
+    if (!text(value) || !/^\d{4}-\d{2}-\d{2}$/.test(value))
+        return false;
+    const day = new Date(value + "T00:00:00Z");
+    return Number.isFinite(day.valueOf()) && day.toISOString().slice(0, 10) === value;
+};
+const timestamp = (value) => text(value) && /^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value)
+    && date(value.slice(0, 10)) && Number.isFinite(Date.parse(value));
+const timezone = (value) => {
+    if (!nonblank(value))
+        return false;
+    try {
+        new Intl.DateTimeFormat("en", { timeZone: value });
+        return true;
+    }
+    catch {
+        return false;
+    }
+};
+const count = (value) => typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
+const contentId = matches(/^[a-f0-9]{64}$/);
+const quarter = matches(/^\d{4}-Q[1-4]$/);
+const searchFile = matches(/^search-[a-f0-9]{64}\.json$/);
+const sourceKind = (value) => value === "github" || value === "web";
+const sourceFields = { id: nonblank, name: nonblank, kind: sourceKind, url, region: nonblank, topic: nonblank };
+const sourceOptions = { country: matches(/^(?:[A-Z]{2}|NE-\d+)$/) };
+export const isSourceMetadata = object(sourceFields, sourceOptions);
+export const isSourceProfile = object({ ...sourceFields, summary: text }, sourceOptions);
+const eventFields = { source: nonblank, topic: nonblank, observed_on: date };
+export const isEvent = object({ ...eventFields, title: nonblank, url, kind: nonblank, summary: text }, { published_on: date, publication_label: text });
+export const isFilterRow = object({ ...eventFields, id: contentId });
+export const isQuarter = array(isEvent);
+export function isSearchIndex(value) {
+    return isRecord(value) && Object.entries(value).every(([id, description]) => contentId(id) && text(description));
+}
+const runFields = object({ started_at: timestamp, checked: count, succeeded: count });
+export function isRun(value) {
+    return runFields(value) && value.succeeded <= value.checked;
+}
+function successfulRun(value) {
+    return value === null || (isRun(value) && value.succeeded > 0);
+}
+function attemptedRun(value) {
+    return value === null || isRun(value);
+}
+const runOptions = { last_run: successfulRun, last_attempt: attemptedRun };
+const header = { schema_version: version, topics: array(nonblank) };
+const timedHeader = { ...header, timezone };
+const urlList = array(url);
+function quarterLinks(value) {
+    return isRecord(value) && Object.entries(value).every(([period, links]) => quarter(period) && urlList(links));
+}
+export const isFeed = object({
+    ...timedHeader, sources: array(isSourceProfile), events: array(isEvent), quarters: quarterLinks,
+}, runOptions);
+export const isFilterIndex = object({
+    ...timedHeader, sources: array(isSourceMetadata), events: array(isFilterRow), search_file: searchFile,
+}, runOptions);
+export const isSourceCatalog = object({ ...header, sources: array(isSourceProfile) });
+export const isRadarIndex = object({ ...header, sources: array(isSourceMetadata), quarters: array(quarter) });

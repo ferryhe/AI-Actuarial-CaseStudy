@@ -6,7 +6,10 @@
     "node": ">=22.18.0"
   },
   "scripts": {
-    "check:types": "tsc --noEmit",
+    "check:types": "tsc --noEmit && tsc -p tsconfig.browser.json --noEmit",
+    "build:browser": "node scripts/build_browser.mjs",
+    "check:browser": "node scripts/build_browser.mjs --check",
+    "test:browser": "python -B tests/browser_smoke.py",
     "test": "node tests/contract.test.mjs && node tests/baseline.test.mjs && npm run check:inventory",
     "check:inventory": "node tests/inventory.test.mjs"
   },

@@ -40,9 +40,10 @@
         "status": "partial",
         "evidence": {
           "checks": [
-            "baseline"
+            "baseline",
+            "browser"
           ],
-          "result": "The pinned baseline records event URLs, hashes, selected quarters, proposal pages and both return links. Still need before/after comparison with the brief repair."
+          "result": "The baseline records event URLs, hashes and selected quarters. Chromium follows both proposal pages and their return links. The brief repair comparison remains open."
         }
       },
       "manual": {
@@ -140,9 +141,10 @@
         "evidence": {
           "checks": [
             "baseline",
-            "pr24"
+            "pr24",
+            "browser"
           ],
-          "result": "All dates shows 23 updates across 15 and 8 details, 18 geographically assigned, 5 unclassified, US 7 and GB 4. The baseline pins all aggregate counts and ordered detail IDs."
+          "result": "The pinned browser shows 23 updates across 15 and 8 ordered details, 18 geographically assigned, 5 unclassified, US 7 and GB 4."
         }
       }
     },
@@ -173,9 +175,10 @@
         "status": "pass",
         "evidence": {
           "checks": [
-            "baseline"
+            "baseline",
+            "browser"
           ],
-          "result": "The pinned Q2, Q3 and Q4 files hold 1, 2 and 7 selected feed events. The older tutorials remain feed-only."
+          "result": "The pinned Q2, Q3 and Q4 files and rendered cards hold 1, 2 and 7 selected feed events. The older tutorials remain feed-only."
         }
       }
     },
@@ -185,7 +188,11 @@
       "expected": "Run the same check on the proposed PR snapshot and include its output. Open Q3, download Markdown and compare it with the selected quarter. Verify the independent Sources view still reads its own catalog.",
       "stage": "Publisher",
       "automated": {
-        "status": "pending"
+        "status": "partial",
+        "evidence": {
+          "checks": ["browser"],
+          "result": "On the pinned snapshot Chromium downloads the expected Q3 Markdown and Sources independently fetches its catalog. The publisher PR verification remains open."
+        }
       },
       "manual": {
         "status": "pending"
@@ -245,9 +252,10 @@
         "status": "partial",
         "evidence": {
           "checks": [
-            "contract"
+            "contract",
+            "browser"
           ],
-          "result": "Feed and index validators accept all five run metadata shapes, plus omitted metadata. The rendered status and chronological behavior are pending."
+          "result": "The validators accept all five shapes plus omitted metadata. Chromium preserves the existing last_run status, including the 20/25 case. Display of a newer failed attempt remains open."
         }
       }
     },
@@ -257,7 +265,11 @@
       "expected": "For equal attempt and success timestamps, display one result. Confirm `2026-12-12T00:01:00+00:00` renders December 11 in Eastern time.",
       "stage": "Browser and local intake",
       "automated": {
-        "status": "pending"
+        "status": "partial",
+        "evidence": {
+          "checks": ["browser"],
+          "result": "Chromium displays one result dated Dec 11 Eastern with equal timestamps. The current UI displays only last_run."
+        }
       }
     },
     {
@@ -279,9 +291,10 @@
         "evidence": {
           "checks": [
             "contract",
-            "baseline"
+            "baseline",
+            "browser"
           ],
-          "result": "Pinned v1 data and a synthetic legacy run with no new field validate. Independent producer results and UI screenshot are pending."
+          "result": "Chromium loads snapshots with the metadata omitted or only a legacy last_run. Independent producer results and UI screenshot are pending."
         }
       },
       "manual": {
@@ -366,7 +379,11 @@
       "expected": "On the fixed fixture the example opens the unfiltered 25-profile directory, with `ifoa-actuarial-tabpfn` on the first page. It does not promise exactly one profile. With GB selected it opens the GB directory with IFoA as its only profile.",
       "stage": "Browser",
       "automated": {
-        "status": "pending"
+        "status": "partial",
+        "evidence": {
+          "checks": ["browser"],
+          "result": "Standalone Sources renders 25 profiles and the GB URL yields one. The existing link from the sample search still opens an empty directory carrying q."
+        }
       }
     },
     {
@@ -375,7 +392,11 @@
       "expected": "When `country=unclassified&region=Global` is active, preserve both parameters. Toggling unclassified off still preserves the region as in #9.",
       "stage": "Browser",
       "automated": {
-        "status": "pending"
+        "status": "partial",
+        "evidence": {
+          "checks": ["browser"],
+          "result": "The Updates toggle keeps Global in the control and URL through both states."
+        }
       }
     },
     {
@@ -384,7 +405,11 @@
       "expected": "Back returns to the original filtered update. A direct Sources link with custom `q` or `topic` still applies it. No additional event or search files are fetched by Sources.",
       "stage": "Browser",
       "automated": {
-        "status": "pending"
+        "status": "partial",
+        "evidence": {
+          "checks": ["browser"],
+          "result": "Back returns to the sample filtered update. Direct filters survive reload and Sources loads only its catalog on the pinned snapshot."
+        }
       }
     },
     {
@@ -397,9 +422,10 @@
         "evidence": {
           "checks": [
             "baseline",
-            "pr24"
+            "pr24",
+            "browser"
           ],
-          "result": "Pinned All dates geography and pagination counts are recorded. Comparison of directory URLs and before/after behavior needs #18."
+          "result": "The browser checks pinned All dates geography, pagination, and the current directory URLs. Comparison with the #18 corrections remains open."
         }
       },
       "manual": {
@@ -412,7 +438,11 @@
       "expected": "One 404 gives 14 readable cards and one retry slot in the right position. Malformed JSON and an empty object behave the same way. Guard both loading and per-card rendering. The visible total and Globe still count all matching indexed updates.",
       "stage": "Browser",
       "automated": {
-        "status": "pending"
+        "status": "partial",
+        "evidence": {
+          "checks": ["browser"],
+          "result": "On the current reader each malformed or missing detail triggers the existing whole-page error and coverage stays at 23. The per-card retry remains open."
+        }
       }
     },
     {
@@ -439,7 +469,11 @@
       "expected": "Attach network counts and DOM assertions for clean and failed runs. Preserve the 15-detail page size from [the original pagination change](https://github.com/ferryhe/AI-Actuarial-CaseStudy/commit/46d3d31c1fb3d28ed13b58d174055426db98113c). Do not fetch `updates.json`, prefetch page 2 or turn a partial failure into an unfiltered fallback.",
       "stage": "Browser",
       "automated": {
-        "status": "pending"
+        "status": "partial",
+        "evidence": {
+          "checks": ["browser"],
+          "result": "The smoke asserts the exact detail requests and visible output on clean and failed loads. The network and DOM record for per-card retry remains open."
+        }
       },
       "manual": {
         "status": "pending"
@@ -454,9 +488,10 @@
         "status": "partial",
         "evidence": {
           "checks": [
-            "baseline"
+            "baseline",
+            "browser"
           ],
-          "result": "The pinned site serves four views and four editorial targets. The search text produces one match, both proposal pages have return links, and both dated archives resolve from the brief. The rendered README/live walkthrough needs #20."
+          "result": "The pinned browser follows the four site destinations, the sample search and both proposal return links. The baseline resolves both dated archives. The rendered README and live walkthrough remain open."
         }
       },
       "manual": {
@@ -472,9 +507,10 @@
         "status": "pass",
         "evidence": {
           "checks": [
-            "baseline"
+            "baseline",
+            "browser"
           ],
-          "result": "A public-only Git export returns HTTP 200 for four static views and the Python check exits 0 with 26 files and zero stale."
+          "result": "A public-only export returns HTTP 200 for four static views, including the Chromium preview under the project path. The Python check reports 26 files and zero stale."
         }
       }
     },
@@ -520,7 +556,11 @@
       "expected": "Keyboard users can still reach the original skip link. Check 1440 × 940 desktop and the other pages for unexpected changes. Preserve all four primary navigation entries from #5, map controls and the existing page size.",
       "stage": "Browser",
       "automated": {
-        "status": "pending"
+        "status": "partial",
+        "evidence": {
+          "checks": ["browser"],
+          "result": "At 1440 × 940 Chromium describes and operates the globe, keyboard focus reaches the skip link, and all four navigation destinations and page sizes are present."
+        }
       },
       "manual": {
         "status": "pending"
@@ -563,9 +603,10 @@
         "status": "pass",
         "evidence": {
           "checks": [
-            "pr24"
+            "pr24",
+            "browser"
           ],
-          "result": "The baseline browser trace recorded 15 initial and 8 next-page details, no search before input, one named index on first search and no full feed."
+          "result": "The baseline trace and Chromium smoke match all 15 initial and 8 next-page detail URLs. Only first input loads the named index. The full feed stays unfetched."
         }
       }
     },
@@ -578,9 +619,10 @@
         "status": "pass",
         "evidence": {
           "checks": [
-            "pr24"
+            "pr24",
+            "browser"
           ],
-          "result": "Separate Sources and Radar views loaded their dedicated data. All dates, geography and Globe totals were preserved in the baseline trace."
+          "result": "The browser verifies the independent Sources catalog and the Radar index plus selected quarters, with the same All dates and Globe counts as the baseline trace."
         }
       },
       "manual": {

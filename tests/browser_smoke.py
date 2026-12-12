@@ -1,0 +1,448 @@
+"""Exercise the public snapshot in Chromium at the GitHub Pages project path."""
+
+import argparse
+from collections import Counter
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from io import BytesIO
+import json
+from pathlib import Path
+import re
+from shutil import copytree, ignore_patterns
+import tarfile
+from tempfile import TemporaryDirectory
+from threading import Thread
+from urllib.parse import parse_qs, urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+from public_fixture import git
+
+
+PROJECT = "/AI-Actuarial-CaseStudy/"
+FIXTURE = "8a366bacd61673a6503f5efdddc5d7e2c0ed7c0b"
+CAPTION = "#period-caption"
+RESULTS = "#results"
+PAGE_ERROR = "This page could not be loaded. Reload the site to try again."
+INITIAL_STATUS = "Initial editorial snapshot · automated collection pending."
+FIXED_TIME = datetime(2026, 12, 12, 15, tzinfo=timezone.utc)
+
+
+class ProjectHandler(SimpleHTTPRequestHandler):
+    def send_head(self):
+        if not urlsplit(self.path).path.startswith(PROJECT):
+            self.send_error(404)
+            return None
+        return super().send_head()
+
+    def translate_path(self, path):
+        return super().translate_path(path[len(PROJECT) - 1:])
+
+    def copyfile(self, source, outputfile):
+        try:
+            super().copyfile(source, outputfile)
+        except (BrokenPipeError, ConnectionAbortedError, ConnectionResetError):
+            pass
+
+    def log_message(self, *_):
+        pass
+
+
+@contextmanager
+def preview_docs(explicit):
+    if explicit is not None:
+        yield explicit.resolve()
+        return
+    with TemporaryDirectory(prefix="monitor-smoke-") as directory:
+        archive_bytes = git("-c", "core.autocrlf=false", "archive", FIXTURE, "docs")
+        with tarfile.open(fileobj=BytesIO(archive_bytes)) as archive:
+            archive.extractall(directory)
+        fixture = Path(directory) / "docs"
+        docs = Path(directory) / "preview"
+        current = Path(__file__).resolve().parents[1] / "docs"
+        copytree(current, docs, ignore=ignore_patterns("data", "contributions"))
+        for name in ("data", "contributions"):
+            (fixture / name).rename(docs / name)
+        yield docs
+
+
+@contextmanager
+def fresh_page(browser, base):
+    page = browser.new_page(viewport={"width": 1440, "height": 940})
+    page.set_default_timeout(8000)
+    page.clock.set_fixed_time(FIXED_TIME)
+    requests, errors = [], []
+    page.on("request", lambda request: requests.append(request.url))
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    try:
+        yield page, requests
+        assert not errors, errors
+        assert all(url.startswith(base) for url in requests), requests
+    finally:
+        page.close()
+
+
+def read_json(docs, filename):
+    return json.loads((docs / filename).read_bytes())
+
+
+def detail(row):
+    return "data/update-items/" + row["id"] + ".json"
+
+
+def details(rows):
+    return [detail(row) for row in rows]
+
+
+def requests_for(requests, suffix):
+    return [path[len(PROJECT):] for url in requests if (path := urlsplit(url).path).endswith(suffix)]
+
+
+def check_json_requests(requests, expected):
+    assert Counter(requests_for(requests, ".json")) == Counter(expected), (requests, expected)
+
+
+def check_cards(page, urls):
+    links = page.locator(RESULTS + " article h3 a")
+    expect(links).to_have_count(len(urls))
+    assert links.evaluate_all("links => links.map(link => link.href)") == urls
+
+
+def check_update_cards(page, docs, rows):
+    check_cards(page, [read_json(docs, detail(row))["url"] for row in rows])
+
+
+def check_calendar(browser, base, docs, rows):
+    with fresh_page(browser, base) as (page, requests):
+        page.goto(base)
+        expect(page.locator(CAPTION)).to_have_text("Dec 6 – Dec 12, 2026 · 23 updates")
+        expect(page.get_by_label("Date range")).to_have_value("last-7-days")
+        check_update_cards(page, docs, rows[:15])
+        assert page.url == base
+
+        page.goto(base + "?period=2026-12-11")
+        expect(page.locator(CAPTION)).to_have_text("Dec 11, 2026 · 7 updates")
+        expect(page.get_by_label("Date range")).to_have_value("2026-12-11")
+        check_update_cards(page, docs, [row for row in rows if row["observed_on"] == "2026-12-11"])
+
+        page.goto(base + "?view=weekly&period=2026-12-07")
+        expect(page.locator(CAPTION)).to_have_text("Dec 7 – Dec 13, 2026 · 23 updates")
+        expect(page.get_by_label("Date range")).to_have_value("2026-12-07")
+        check_update_cards(page, docs, rows[:15])
+        page.locator("#topic").select_option("Research")
+        check_update_cards(page, docs, [row for row in rows if row["topic"] == "Research"])
+        assert parse_qs(urlsplit(page.url).query) == {
+            "view": ["weekly"], "period": ["2026-12-07"], "topic": ["Research"],
+        }
+
+        start = len(requests)
+        page.goto(base + "?range=today")
+        expect(page.locator(RESULTS)).to_have_text("No entries found for this period.")
+        expect(page.locator("#globe path.land").first).to_be_attached()
+        check_json_requests(requests[start:], ["data/update-index.json", "data/country-boundaries.json"])
+    print("Updates calendar: fixed Eastern clock, default, legacy daily and weekly URLs, and empty date.")
+
+
+def check_url_compatibility(browser, base, docs, rows):
+    with fresh_page(browser, base) as (page, _):
+        page.add_init_script("delete URL.canParse")
+        page.goto(base + "?range=all")
+        assert page.evaluate("typeof URL.canParse") == "undefined"
+        expect(page.locator(CAPTION)).to_have_text("All dates · 23 updates")
+        check_update_cards(page, docs, rows[:15])
+    print("Updates loads the same 15 cards without URL.canParse.")
+
+
+def check_updates(browser, base, docs, index):
+    rows = index["events"]
+    sources = {source["id"]: source for source in index["sources"]}
+    countries = [sources[row["source"]].get("country") for row in rows]
+    assert (len(sources), len(rows), countries.count(None), countries.count("US"), countries.count("GB")) == (25, 23, 5, 7, 4)
+    with fresh_page(browser, base) as (page, requests):
+        page.goto(base + "?range=all")
+        expect(page.locator(CAPTION)).to_have_text("All dates · 23 updates")
+        expect(page.locator("#page-status")).to_have_text("Page 1 of 2")
+        expect(page.locator("#total-sources")).to_have_text("25")
+        expect(page.locator("#total-events")).to_have_text("23")
+        expect(page.locator("#coverage-caption")).to_have_text("18 of 23 updates assigned to a country or region")
+        expect(page.locator("#unclassified-count")).to_have_text("5")
+        expect(page.locator(RESULTS)).to_have_attribute("aria-live", "polite")
+        expect(page.locator('#top-countries button[data-country="US"]')).to_have_text("United States7")
+        expect(page.locator('#top-countries button[data-country="GB"]')).to_have_text("United Kingdom4")
+        expect(page.locator(RESULTS + " article .meta").first).to_contain_text("Research update: November 29, 2026")
+        check_update_cards(page, docs, rows[:15])
+        globe = page.get_by_role("img", name="Interactive globe")
+        expect(globe).to_have_accessible_description(re.compile("use arrow keys to rotate"))
+        us = globe.locator('path.land-3[data-country="US"]')
+        expect(us).to_have_attribute("d", re.compile("^M"))
+        first = ["data/update-index.json", "data/country-boundaries.json", *details(rows[:15])]
+        check_json_requests(requests, first)
+        assert set(requests_for(requests, ".js")) >= {
+            "site.js", "globe.js", "vendor/d3-array.v3.min.js", "vendor/d3-geo.v3.min.js",
+        }
+        page.keyboard.press("Tab")
+        expect(page.get_by_role("link", name="Skip to results")).to_be_focused()
+
+        start = len(requests)
+        page.get_by_role("button", name="Next", exact=True).press("Enter")
+        check_update_cards(page, docs, rows[15:])
+        expect(page.locator("#page-status")).to_have_text("Page 2 of 2")
+        expect(page.get_by_role("heading", name="Updates", exact=True)).to_be_focused()
+        expect(page.get_by_role("button", name="Next", exact=True)).to_be_disabled()
+        expect(page.locator("#location-count")).to_have_text("23")
+        check_json_requests(requests[start:], details(rows[15:]))
+
+        start = len(requests)
+        search = page.get_by_role("searchbox", name="Search")
+        search.fill("zero-inflated counts")
+        matches = [row for row in rows if read_json(docs, detail(row))["title"] == "Two-Stage TabPFN for Zero-Inflated Counts"]
+        assert len(matches) == 1
+        check_update_cards(page, docs, matches)
+        expect(page.locator(RESULTS + " article .meta")).to_contain_text("Source date: Nov 23, 2026")
+        check_json_requests(requests[start:], ["data/update-items/" + index["search_file"], *details(matches)])
+
+        start = len(requests)
+        page.get_by_role("link", name="Browse source directory").click()
+        expect(page.locator(CAPTION)).to_have_text("Public sources · 0 sources")
+        assert parse_qs(urlsplit(page.url).query) == {"q": ["zero-inflated counts"]}
+        check_json_requests(requests[start:], ["data/sources.json"])
+        page.go_back()
+        check_update_cards(page, docs, matches)
+        expect(search).to_have_value("zero-inflated counts")
+
+        start = len(requests)
+        search.fill("No match for these words")
+        expect(page.locator(RESULTS)).to_have_text("No matches for these filters.")
+        check_json_requests(requests[start:], [])
+        search.fill("")
+        check_update_cards(page, docs, rows[:15])
+        expect(us).to_have_attribute("d", re.compile("^M"))
+
+        path = us.get_attribute("d")
+        globe.press("ArrowRight")
+        expect(us).not_to_have_attribute("d", path)
+        expect(globe).to_be_focused()
+        globe.press("Home")
+        expect(us).to_have_attribute("d", path)
+        page.get_by_role("button", name="Zoom in").click()
+        expect(us).not_to_have_attribute("d", path)
+        page.get_by_role("button", name="Reset globe view").click()
+        expect(us).to_have_attribute("d", path)
+
+        us_marker = globe.locator('.country-marker[data-country="US"]')
+        us_marker.hover()
+        expect(page.locator("#map-tooltip")).to_have_text("United States · 7 matching updates")
+        us_marker.click()
+        check_update_cards(page, docs, [row for row, country in zip(rows, countries) if country == "US"])
+        us_rank = page.locator('#top-countries button[data-country="US"]')
+        expect(us_rank).to_have_attribute("aria-pressed", "true")
+        expect(globe.locator('path.selected-land[data-country="US"]')).to_be_attached()
+        us_rank.click()
+        check_update_cards(page, docs, rows[:15])
+
+        page.locator("#country").select_option("GB")
+        expect(page.locator("#location-name")).to_have_text("United Kingdom")
+        expect(globe.locator('path.selected-land[data-country="GB"]')).to_be_attached()
+        check_update_cards(page, docs, [row for row, country in zip(rows, countries) if country == "GB"])
+        page.locator("#region").select_option("Global")
+        global_rows = [row for row in rows if sources[row["source"]]["region"] == "Global"]
+        check_update_cards(page, docs, global_rows)
+        unclassified = page.get_by_role("button", name="Global / Unclassified")
+        unclassified.click()
+        expect(unclassified).to_have_attribute("aria-pressed", "true")
+        expect(page.locator("#region")).to_have_value("Global")
+        assert parse_qs(urlsplit(page.url).query) == {
+            "range": ["all"], "country": ["unclassified"], "region": ["Global"],
+        }
+        check_update_cards(page, docs, [row for row in global_rows if not sources[row["source"]].get("country")])
+        unclassified.click()
+        expect(unclassified).to_have_attribute("aria-pressed", "false")
+        expect(page.locator("#region")).to_have_value("Global")
+        assert parse_qs(urlsplit(page.url).query) == {"range": ["all"], "region": ["Global"]}
+        check_update_cards(page, docs, global_rows)
+    print("R12.3, R18 and R21 desktop subsets: ordered cards, country counts, redirects, globe pointer and keyboard, and focus.")
+    print("R22.2: exact 15 + 8 detail URLs, one named search plus its matching detail, no other JSON.")
+
+
+def check_standalone(browser, base, docs):
+    with fresh_page(browser, base) as (page, requests):
+        catalog = read_json(docs, "data/sources.json")["sources"]
+        page.goto(base + "sources/")
+        expect(page.locator(CAPTION)).to_have_text("Public sources · 25 sources")
+        for number in range(3):
+            if number:
+                page.get_by_role("button", name="Next", exact=True).click()
+            check_cards(page, [source["url"] for source in catalog[number * 12:(number + 1) * 12]])
+        check_json_requests(requests, ["data/sources.json"])
+        assert requests_for(requests, ".js") in (["site.js"], ["site.js", "contracts/v1.js"])
+
+        start = len(requests)
+        page.goto(base + "?view=sources&country=GB&topic=Research#updates")
+        expect(page).to_have_url(base + "sources/?country=GB&topic=Research#updates")
+        expect(page.locator(CAPTION)).to_have_text("Public sources · 1 source · United Kingdom")
+        check_cards(page, [source["url"] for source in catalog if source.get("country") == "GB"])
+        page.locator("#region").select_option("Europe")
+        page.get_by_role("searchbox", name="Search").fill("IFoA Tabular")
+        check_cards(page, [source["url"] for source in catalog if source.get("country") == "GB"])
+        assert parse_qs(urlsplit(page.url).query) == {"topic": ["Research"], "region": ["Europe"], "q": ["IFoA Tabular"]}
+        check_json_requests(requests[start:], ["data/sources.json"])
+        start = len(requests)
+        page.reload()
+        check_cards(page, [source["url"] for source in catalog if source.get("country") == "GB"])
+        check_json_requests(requests[start:], ["data/sources.json"])
+
+    with fresh_page(browser, base) as (page, requests):
+        page.goto(base + "radar/")
+        for quarter, total in [("2026-Q4", 7), ("2026-Q3", 2), ("2026-Q2", 1)]:
+            if quarter != "2026-Q4":
+                page.locator("#period").select_option(quarter)
+            events = read_json(docs, f"data/radar/{quarter}.json")
+            assert len(events) == total
+            check_cards(page, [event["url"] for event in events])
+            wording = "evidence item" if total == 1 else "evidence items"
+            expect(page.locator(CAPTION)).to_have_text(f"{quarter.replace('-', ' ')} · {total} {wording}")
+            markdown = f"data/radar/{quarter}.md"
+            download_link = page.get_by_role("link", name=f"Download {quarter.replace('-', ' ')} Markdown")
+            expect(download_link).to_have_attribute("href", base + markdown)
+            if quarter == "2026-Q3":
+                with page.expect_download() as downloaded:
+                    download_link.click()
+                assert downloaded.value.path().read_bytes() == (docs / markdown).read_bytes()
+        check_json_requests(requests, ["data/radar/index.json", "data/radar/2026-Q4.json", "data/radar/2026-Q3.json", "data/radar/2026-Q2.json"])
+        assert requests_for(requests, ".js") in (["site.js"], ["site.js", "contracts/v1.js"])
+
+        start = len(requests)
+        page.goto(base + "?view=radar&period=2026-Q2#updates")
+        expect(page).to_have_url(base + "radar/?period=2026-Q2#updates")
+        check_cards(page, [event["url"] for event in events])
+        page.locator("#topic").select_option(events[0]["topic"])
+        check_cards(page, [event["url"] for event in events])
+        page.get_by_role("searchbox", name="Search").fill("No match for these words")
+        expect(page.locator(RESULTS)).to_have_text("No matches for these filters.")
+        check_json_requests(requests[start:], ["data/radar/index.json", "data/radar/2026-Q2.json"])
+    print("R13.2–3 and R22.3 browser subsets: independent Sources/Radar requests and selected Q2/Q3/Q4 counts of 1/2/7.")
+
+
+def check_proposals(browser, base):
+    with fresh_page(browser, base) as (page, requests):
+        page.goto(base + "contributions/")
+        nav = page.get_by_role("navigation", name="Site navigation")
+        for label, path in [("Updates", base), ("Sources", base + "sources/"),
+                            ("Quarterly Radar", base + "radar/"), ("IAA Proposals", base + "contributions/")]:
+            assert nav.get_by_role("link", name=label, exact=True).evaluate("(link) => link.href") == path
+        for title, slug in [("Two-Stage TabPFN for Zero-Inflated Counts", "two-stage-tabpfn"),
+                            ("Non-Life Pricing Agent", "non-life-pricing-agent")]:
+            page.get_by_role("link", name=re.compile(title)).click()
+            expect(page).to_have_url(base + "contributions/" + slug + ".html")
+            expect(page.get_by_role("heading", level=1)).to_contain_text(title)
+            page.locator("a.contribution-back").click()
+            expect(page.get_by_role("heading", level=1)).to_have_text("Proposed IAA catalog entries")
+        for name in ["December 10 English draft archive", "IAA contribution review"]:
+            href = page.get_by_role("link", name=name).evaluate("(link) => link.href")
+            response = page.request.get(href)
+            assert href.startswith(base) and response.ok and response.body()
+        check_json_requests(requests, [])
+    print("R10.3 and R20.1 browser subsets: all four navigation links, two proposals, return links and Markdown.")
+
+
+def check_failures(browser, base, docs, index):
+    rows = index["events"]
+    for status, body in [(404, ""), (200, "{"), (200, "{}")]:
+        with fresh_page(browser, base) as (page, requests):
+            page.route(base + detail(rows[0]), lambda route: route.fulfill(status=status, body=body))
+            page.goto(base + "?range=all")
+            expect(page.locator(RESULTS)).to_have_text(PAGE_ERROR)
+            expect(page.locator(RESULTS + " article")).to_have_count(0)
+            expect(page.locator("#location-count")).to_have_text("23")
+            expect(page.locator("#globe path.land").first).to_be_attached()
+            check_json_requests(requests, ["data/update-index.json", "data/country-boundaries.json", *details(rows[:15])])
+
+    with fresh_page(browser, base) as (page, _):
+        page.route(base + "data/update-index.json", lambda route: route.fulfill(json={"schema_version": 9}))
+        page.goto(base)
+        expect(page.locator(CAPTION)).to_have_text("The public snapshot could not be loaded.")
+        expect(page.locator("#snapshot-status")).to_have_text("Snapshot unavailable.")
+        expect(page.locator(RESULTS)).to_have_text("Reload the page to try again.")
+
+    with fresh_page(browser, base) as (page, _):
+        page.route(base + "data/country-boundaries.json", lambda route: route.fulfill(json={"type": "FeatureCollection", "features": []}))
+        page.goto(base + "?range=all")
+        check_update_cards(page, docs, rows[:15])
+        expect(page.locator("#map-error")).not_to_have_attribute("hidden", "")
+        expect(page.get_by_role("button", name="Zoom in")).to_have_count(0)
+        assert page.locator("#globe").evaluate("node => node.hidden") is True
+
+    with fresh_page(browser, base) as (page, _):
+        page.route(base + "data/update-items/" + index["search_file"], lambda route: route.fulfill(body="{"))
+        page.goto(base + "?range=all")
+        check_update_cards(page, docs, rows[:15])
+        page.get_by_role("searchbox", name="Search").fill("zero-inflated counts")
+        expect(page.locator(RESULTS)).to_have_text(PAGE_ERROR)
+
+    with fresh_page(browser, base) as (page, _):
+        page.route(base + "data/radar/2026-Q4.json", lambda route: route.fulfill(json={}))
+        page.goto(base + "radar/")
+        expect(page.locator(RESULTS)).to_have_text(PAGE_ERROR)
+    print("R19 parity: batch fallback for 404, invalid JSON, or empty detail and unchanged 23-update coverage.")
+    print("Existing startup, search, quarter, and geographic fallback paths exercised.")
+
+
+def check_status(browser, base, index):
+    timestamp = "2026-12-12T00:01:00+00:00"
+    success = {"started_at": timestamp, "checked": 25, "succeeded": 25}
+    failed = {**success, "started_at": "2026-12-12T00:02:00+00:00", "succeeded": 0}
+    partial_run = {**success, "succeeded": 20}
+    public_index = {key: value for key, value in index.items() if key not in ("last_run", "last_attempt")}
+    for metadata, status in [
+        ({}, INITIAL_STATUS),
+        ({"last_run": None, "last_attempt": None}, INITIAL_STATUS),
+        ({"last_run": success}, "Dec 11, 2026 · 25 of 25 checks succeeded."),
+        ({"last_run": None, "last_attempt": failed}, INITIAL_STATUS),
+        ({"last_run": success, "last_attempt": failed}, "Dec 11, 2026 · 25 of 25 checks succeeded."),
+        ({"last_run": partial_run, "last_attempt": partial_run}, "Dec 11, 2026 · 20 of 25 checks succeeded."),
+    ]:
+        with fresh_page(browser, base) as (page, _):
+            page.route(base + "data/update-index.json", lambda route: route.fulfill(json={**public_index, **metadata}))
+            page.goto(base + "?range=today")
+            expect(page.locator("#snapshot-status")).to_have_text(status)
+    print("R15.1–2 browser subset: absent, initial, legacy, failed attempt, partial and Eastern-date status.")
+
+
+def smoke(docs, channel):
+    index = read_json(docs, "data/update-index.json")
+    handler = partial(ProjectHandler, directory=str(docs))
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        base = f"http://127.0.0.1:{server.server_port}{PROJECT}"
+        try:
+            with sync_playwright() as playwright:
+                browser = playwright.chromium.launch(channel=channel)
+                print(f"Chromium {browser.version} at {PROJECT}")
+                check_url_compatibility(browser, base, docs, index["events"])
+                check_calendar(browser, base, docs, index["events"])
+                check_updates(browser, base, docs, index)
+                check_standalone(browser, base, docs)
+                check_proposals(browser, base)
+                check_failures(browser, base, docs, index)
+                check_status(browser, base, index)
+                assert browser.new_context().request.get(base.replace(PROJECT, "/data/update-index.json")).status == 404
+                browser.close()
+        finally:
+            server.shutdown()
+            thread.join()
+    print("PASS: public browser smoke.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--channel", help="Use an installed Chromium channel such as chrome.")
+    parser.add_argument("--docs", type=Path, help="Use an existing static tree of the same fixture for legacy parity.")
+    args = parser.parse_args()
+    with preview_docs(args.docs) as docs:
+        smoke(docs, args.channel)
+
+
+if __name__ == "__main__":
+    main()

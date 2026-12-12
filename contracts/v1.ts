@@ -38,8 +38,15 @@ function matches(pattern: RegExp): Guard<string> {
   return (value): value is string => text(value) && pattern.test(value);
 }
 
-const url: Guard<string> = (value): value is string =>
-  text(value) && /^https?:\/\//i.test(value) && URL.canParse(value);
+const url: Guard<string> = (value): value is string => {
+  if (!text(value) || !/^https?:\/\//i.test(value)) return false;
+  try {
+    new URL(value);
+    return true;
+  } catch {
+    return false;
+  }
+};
 const date: Guard<string> = (value): value is string => {
   if (!text(value) || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const day = new Date(value + "T00:00:00Z");
