@@ -110,7 +110,7 @@ The fresh queue reported 0/0. The mixed-visibility fixture reported 4/4 and veri
 
 | Offline case | Candidate and query results | Files |
 | --- | --- | --- |
-| Legacy complete, then partial | 4 candidates became 1 after 3 query failures | 1 daily file overwritten |
+| Pre-fix baseline (failure reproduced), complete then partial | 4 candidates became 1 after 3 query failures | 1 daily file overwritten |
 | Complete, then two rapid partial retries | 4 daily candidates retained byte-for-byte. Each retry had 1 candidate. The retries recorded 3 query failures and 1 incomplete response respectively. | 1 daily file and 2 attempts |
 | Partial first, then complete recovery | 1 candidate on the first run and 4 on recovery | 1 daily file, plus 1 attempt when a second partial preceded recovery |
 | All queries failed | Exit 2 | 0 new files. Existing files were byte-identical. |
