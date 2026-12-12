@@ -385,7 +385,11 @@
       "expected": "In the three-row fixture, the actionable count equals 1 and the JSON array contains exactly the pending URL. Add a matching local editorial entry and rerun. Both show zero without deleting signals.",
       "stage": "Local intake",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["issue16"],
+          "result": "On the three-row fixture the count and parsed list were 1/1, then 0/0 after the last link was curated. All three rows were retained."
+        }
       }
     },
     {
@@ -394,7 +398,11 @@
       "expected": "Include baseline rows (`-1`), exportable rows (`1`), an empty queue and multiple pending entries. Verify newest-first ordering (`rowid DESC`) and the existing URL normalization rules.",
       "stage": "Local intake",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["issue16"],
+          "result": "The fresh queue was 0/0 and the mixed-visibility fixture was 4/4. Baseline and exportable rows stayed out of the queue. Newest-added order and legacy URL handling matched the expected list."
+        }
       }
     },
     {
@@ -403,7 +411,11 @@
       "expected": "For every fixture, count equals the length of the parsed JSON array. Per-source status lines remain intact. Discovery files, the public checkout and existing journal contents stay unchanged.",
       "stage": "Local intake",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["issue16"],
+          "result": "The count matched the parsed list in every offline fixture. Source status lines retained their order and text. Existing journal bytes and timestamps and the discovery and public files in the disposable fixtures were unchanged."
+        }
       }
     },
     {
@@ -412,7 +424,11 @@
       "expected": "Post the sanitized count pairs and the local regression test result. No public collector code or database belongs in the PR.",
       "stage": "Local intake",
       "manual": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["issue16"],
+          "result": "The offline baseline reproduced 3/1. The corrected replay passed with 1/1, 0/0 and 4/4. The evidence revision contains aggregate results only."
+        }
       }
     },
     {

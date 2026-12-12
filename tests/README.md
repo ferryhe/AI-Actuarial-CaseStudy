@@ -67,6 +67,7 @@ Run `npm run test:browser -- --channel chrome` if Chrome is already installed. T
 | `issue12` | Offline default-export verification summarized below. |
 | `issue14` | Offline commit collection verification summarized below. |
 | `issue15` | Offline snapshot status verification summarized below. |
+| `issue16` | Offline editorial queue verification summarized below. |
 | `publisher` | `npm run test:publisher`. Includes the disposable brief-repair replay, whole-tree comparisons, and the R10 evidence in the closing PR linked above. |
 | `pr24` | [Original merged measurement report and browser trace](https://github.com/ferryhe/AI-Actuarial-CaseStudy/pull/24). |
 
@@ -97,3 +98,9 @@ The handled `OSError` control returned 1 with 1/2 successful checks and one sign
 The current browser loads the pinned v1 data as served and with both metadata fields omitted or only `last_run` present. It shows the latest attempt when present, a separate previous result after a later 0/25 attempt, and the 20/25 count for a partial run. Equal instants with different ISO offsets render one result. The 00:01 UTC fixture is dated Dec 11 in New York.
 
 An offline replay matched both exported metadata objects to the browser status. Across recorded outcomes the 23 event records, dates, filter and search details, and Q2/Q3/Q4 membership stayed stable. An all-failed run recorded 25 checked and zero succeeded, returned 2, and skipped the build. [Issue #15 acceptance criteria](https://github.com/ferryhe/AI-Actuarial-CaseStudy/issues/15)
+
+## Editorial queue verification for Issue 16
+
+In a disposable offline replay, the original status count was 3 while the parsed review list had 1 entry. The corrected commands reported 1/1 on the same three-row fixture and 0/0 after the remaining link was curated. All three rows were retained.
+
+The fresh queue reported 0/0. The mixed-visibility fixture reported 4/4 and verified newest-added order and the existing URL comparison rules. Source status text and ordering stayed intact. The established journal, discovery files and public files in the disposable fixtures retained their bytes and timestamps. The local regression and strict TypeScript check passed. [Issue #16 acceptance criteria](https://github.com/ferryhe/AI-Actuarial-CaseStudy/issues/16)
