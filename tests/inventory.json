@@ -74,7 +74,11 @@
       "expected": "Matching fixture produces the same 23 event URLs and content as the original, with one two-stage TabPFN record. Two full builds from unchanged inputs produce identical files.",
       "stage": "Publisher",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["issue11"],
+          "result": "The offline baseline build left 17 updates. The verified build restored the same 23 event records in order, with one reviewed two-stage TabPFN record. Two full builds produced identical file bytes."
+        }
       }
     },
     {
@@ -83,7 +87,11 @@
       "expected": "Stub an apply failure and a check failure independently. Each fails the build before it can be reported ready. Test `run` with mocked collection outcomes 0, 1 and 2. Retain the existing build-on-0/1 and skip-on-2 behavior and collection exit codes when the build succeeds.",
       "stage": "Publisher",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["issue11"],
+          "result": "Missing bridge, failed apply and failed check each returned nonzero without reporting a ready build. The missing bridge left the site files intact. Mocked collection retained exit codes 0, 1 and 2, building on 0 and 1 and skipping on 2."
+        }
       }
     },
     {
@@ -92,7 +100,11 @@
       "expected": "Confirm a preview and daily intake do not alter public files. Preserve the selected Radar and static Pages layout. Once #10 lands, the same build must retain all four approved brief links.",
       "stage": "Publisher",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["issue11"],
+          "result": "Static preview and mocked daily intake left the full public file tree byte-identical. The preview served all four views and the selected Radar files. The build preserved the static layout files and all four approved brief links."
+        }
       }
     },
     {
@@ -101,16 +113,18 @@
       "expected": "During release review, compare the previous and proposed event URL sets, proposal targets and quarter membership. List intentional removals with reasons. A matching total alone cannot establish preservation.",
       "stage": "Publisher",
       "automated": {
-        "status": "partial",
+        "status": "pass",
         "evidence": {
-          "checks": [
-            "baseline"
-          ],
-          "result": "Pinned event URLs, proposal links and quarter membership are recorded. The corresponding candidate-release comparison is pending."
+          "checks": ["issue11"],
+          "result": "The previous public snapshot and disposable build had equal event URL sets and order, ordered proposal and brief link targets, and matching quarter membership."
         }
       },
       "manual": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["issue11"],
+          "result": "Compared the previous public snapshot with the disposable proposed output. The delta had zero added or removed event URLs and zero proposal target or Radar membership changes. There were no intentional removals."
+        }
       }
     },
     {
@@ -119,7 +133,11 @@
       "expected": "Report sanitized before/after counts and test results here. No private files, automatic commits, pushes or publication.",
       "stage": "Publisher",
       "manual": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["issue11"],
+          "result": "The public register records the offline comparison of 17 baseline-build updates against 23 verified updates and the associated checks. Site data was neither published nor changed in this evidence revision."
+        }
       }
     },
     {
