@@ -36,6 +36,7 @@ button:disabled { cursor: default; opacity: .42; }
 .intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.35rem; padding: 30px 0 24px; }
 .intro h1 { margin: 0; font-size: clamp(1.9rem, 3.6vw, 3.04rem); font-weight: 770; line-height: 1.12; letter-spacing: -.05em; }
 .intro p { margin: .45rem 0 0; color: var(--muted); font-size: .94rem; }
+.intro .updates-shortcut { display: none; }
 .metrics { display: flex; margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
 .metrics div { display: flex; flex-direction: column-reverse; min-width: 106px; padding: .6rem .85rem; border-right: 1px solid var(--line); }
 .metrics div:last-child { border: 0; }
@@ -180,6 +181,7 @@ button:disabled { cursor: default; opacity: .42; }
   .top-links { grid-area: 2 / 1 / auto / -1; gap: 1.15rem; flex-wrap: wrap; padding-bottom: .55rem; }
   .topbar .utility { grid-area: 1 / 2; }
   .intro { padding: 20px 0 15px; gap: .8rem; }
+  .intro .updates-shortcut { display: inline-block; margin-top: .65rem; }
   .metrics { width: 100%; }
   .metrics div { min-width: 0; flex: 1; padding: .48rem .55rem; }
   .explorer, .monitor-layout { grid-template-columns: minmax(0, 1fr); }

@@ -545,7 +545,11 @@
       "expected": "At 390 × 844 and 360 × 800 the shortcut is visible without scrolling. One tap brings the Updates heading and first result, or empty message, into view.",
       "stage": "Browser",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["browser"],
+          "result": "At 390 × 844 and 360 × 800 the intro link is fully in view on load. One tap focuses and shows the Updates heading with the first card. A filtered empty view shows its message after the jump."
+        }
       }
     },
     {
@@ -554,7 +558,11 @@
       "expected": "Test with `?range=all&q=zero-inflated+counts` and with no matches. The URL keeps its query, the results remain filtered and navigation does not fetch another page.",
       "stage": "Browser",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["browser"],
+          "result": "The matching and empty query views retain their URL, search text and result with zero new JSON requests. Browser Back and Forward still restore the respective search results."
+        }
       }
     },
     {
@@ -563,7 +571,11 @@
       "expected": "From page 2, both the keyboard link and the touch shortcut leave the same eight cards and page status in place, with zero new detail requests. Focus reaches the results heading.",
       "stage": "Browser",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["browser"],
+          "result": "Keyboard Enter and the two mobile touch viewports keep the eight ordered second-page cards and Page 2 of 2, focus the heading, and make zero new JSON requests."
+        }
       }
     },
     {
@@ -572,14 +584,18 @@
       "expected": "Keyboard users can still reach the original skip link. Check 1440 × 940 desktop and the other pages for unexpected changes. Preserve all four primary navigation entries from #5, map controls and the existing page size.",
       "stage": "Browser",
       "automated": {
-        "status": "partial",
+        "status": "pass",
         "evidence": {
           "checks": ["browser"],
-          "result": "At 1440 × 940 Chromium describes and operates the globe, keyboard focus reaches the skip link, and all four navigation destinations and page sizes are present."
+          "result": "The first Tab focuses the desktop skip link. The suite exercises the globe controls, all four navigation entries, correct Updates and Sources pagination, Radar quarters, and proposal navigation."
         }
       },
       "manual": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["browser"],
+          "result": "The 1440 × 940 desktop screenshots match pixel for pixel. Sources, Quarterly Radar and IAA Proposals show all four primary links and no mobile Updates shortcut at 390 × 844 and 1440 × 940."
+        }
       }
     },
     {
@@ -588,10 +604,18 @@
       "expected": "Provide before/after mobile screenshots, a desktop comparison and a horizontal overflow check. No generated data diffs.",
       "stage": "Browser",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["browser"],
+          "result": "Chromium reports equal document and viewport widths at 390 × 844, 360 × 800, and 1440 × 940. The worktree diff has no files under docs/data."
+        }
       },
       "manual": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["browser"],
+          "result": "The six R21 before and after screenshots use the same pinned data, browser clock, and viewport dimensions. The mobile link is in the intro on both narrow sizes and the desktop screenshots are identical."
+        }
       }
     },
     {

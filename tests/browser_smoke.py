@@ -73,8 +73,9 @@ def preview_docs(explicit):
 
 
 @contextmanager
-def fresh_page(browser, base):
-    page = browser.new_page(viewport={"width": 1440, "height": 940})
+def fresh_page(browser, base, width=1440, height=940, touch=False, javascript=True):
+    page = browser.new_page(viewport={"width": width, "height": height},
+                            is_mobile=touch, has_touch=touch, java_script_enabled=javascript)
     page.set_default_timeout(8000)
     page.clock.set_fixed_time(FIXED_TIME)
     requests, errors = [], []
@@ -116,6 +117,103 @@ def check_cards(page, urls):
 
 def check_update_cards(page, docs, rows):
     check_cards(page, [read_json(docs, detail(row))["url"] for row in rows])
+
+
+def check_updates_jump(browser, base, docs, rows):
+    all_dates = base + "?range=all"
+    matching_url = all_dates + "&q=zero-inflated+counts"
+    empty_url = all_dates + "&q=no+matches+for+these+words"
+    matches = [row for row in rows if read_json(docs, detail(row))["title"] == "Two-Stage TabPFN for Zero-Inflated Counts"]
+    assert len(matches) == 1
+
+    for width, height in [(1440, 940), (390, 844), (360, 800)]:
+        touch = width < 580
+        with fresh_page(browser, base, width, height, touch) as (page, requests):
+            page.goto(all_dates)
+            check_update_cards(page, docs, rows[:15])
+            expect(page.locator("#globe path.land").first).to_be_attached()
+            check_no_overflow(page)
+            shortcut = page.locator(".intro").get_by_role("link", name="View updates", exact=True)
+            skip = page.get_by_role("link", name="Skip to results", exact=True)
+            if touch:
+                expect(shortcut).to_be_in_viewport(ratio=1)
+            else:
+                expect(shortcut).to_be_hidden()
+                page.keyboard.press("Tab")
+                expect(skip).to_be_focused()
+            page.get_by_role("button", name="Next", exact=True).click()
+            check_update_cards(page, docs, rows[15:])
+            page.evaluate("scrollTo(0, 0)")
+            history_length = page.evaluate("history.length")
+            start = len(requests)
+            if touch:
+                shortcut.tap()
+            else:
+                skip.focus()
+                page.keyboard.press("Enter")
+            expect(page.locator("#page-status")).to_have_text("Page 2 of 2")
+            check_update_cards(page, docs, rows[15:])
+            check_jump_destination(page, page.locator(RESULTS + " article").first)
+            check_json_requests(requests[start:], [])
+            assert page.url == all_dates and page.evaluate("history.length") == history_length
+
+    for url, query in [(matching_url, "zero-inflated counts"), (empty_url, "no matches for these words")]:
+        with fresh_page(browser, base, 390, 844, touch=True) as (page, requests):
+            page.goto(url)
+            expect(page.locator("#globe path.land").first).to_be_attached()
+            if url == matching_url:
+                check_update_cards(page, docs, matches)
+                result = page.locator(RESULTS + " article").first
+            else:
+                result = page.get_by_text("No matches for these filters.", exact=True)
+                expect(result).to_be_visible()
+            history_length = page.evaluate("history.length")
+            start = len(requests)
+            page.get_by_role("link", name="View updates", exact=True).tap()
+            check_jump_destination(page, result)
+            expect(page.get_by_role("searchbox", name="Search")).to_have_value(query)
+            check_json_requests(requests[start:], [])
+            assert page.url == url and page.evaluate("history.length") == history_length
+            check_no_overflow(page)
+
+    with fresh_page(browser, base) as (page, _):
+        page.goto(matching_url + "#updates")
+        check_update_cards(page, docs, matches)
+        expect(page.locator("#stream-title")).to_be_in_viewport(ratio=1)
+        # Filters replace the current entry. Add a second entry to exercise browser traversal.
+        page.evaluate("url => history.pushState(null, '', url)", all_dates)
+        page.go_back()
+        expect(page.get_by_role("searchbox", name="Search")).to_have_value("zero-inflated counts")
+        page.go_forward()
+        check_update_cards(page, docs, rows[:15])
+        expect(page.get_by_role("searchbox", name="Search")).to_have_value("")
+        skip = page.get_by_role("link", name="Skip to results", exact=True)
+        skip.focus()
+        with page.context.expect_page() as new_page:
+            skip.click(modifiers=["ControlOrMeta"])
+        opened = new_page.value
+        opened.wait_for_url(all_dates + "#updates")
+        opened.close()
+        assert page.url == all_dates
+
+    with fresh_page(browser, base, 390, 844, touch=True, javascript=False) as (page, _):
+        page.goto(matching_url)
+        page.get_by_role("link", name="View updates", exact=True).tap()
+        assert page.url == matching_url + "#updates"
+        expect(page.locator("#stream-title")).to_be_in_viewport(ratio=1)
+        expect(page.get_by_role("link", name="public feed")).to_be_in_viewport()
+    print("R21.1–R21.5: mobile and keyboard jumps, pinned pagination and filters, zero JSON on jumps, native links, and no overflow.")
+
+
+def check_no_overflow(page):
+    assert page.evaluate("document.documentElement.scrollWidth === document.documentElement.clientWidth")
+
+
+def check_jump_destination(page, result):
+    heading = page.locator("#stream-title")
+    expect(heading).to_be_focused()
+    expect(heading).to_be_in_viewport(ratio=1)
+    expect(result).to_be_in_viewport()
 
 
 def check_calendar(browser, base, docs, rows):
@@ -682,6 +780,8 @@ def smoke(docs, channel, legacy):
                 check_url_compatibility(browser, base, docs, index["events"])
                 check_calendar(browser, base, docs, index["events"])
                 check_updates(browser, base, docs, index, legacy)
+                if not legacy:
+                    check_updates_jump(browser, base, docs, index["events"])
                 check_standalone(browser, base, docs)
                 check_proposals(browser, base)
                 check_detail_failures(browser, base, docs, index, legacy)

@@ -553,6 +553,17 @@ function redirectLegacyView() {
     return true;
 }
 if (!redirectLegacyView()) {
+    if (!standalone) {
+        for (const link of document.querySelectorAll('a.skip[href="#updates"], .intro .updates-shortcut')) {
+            link.addEventListener("click", (event) => {
+                if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+                    return;
+                event.preventDefault();
+                get("stream-title").focus({ preventScroll: true });
+                get("updates").scrollIntoView();
+            });
+        }
+    }
     start().catch((error) => {
         console.error(error);
         get("period-caption").textContent = "The public snapshot could not be loaded.";
