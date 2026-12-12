@@ -265,7 +265,11 @@
       "expected": "Add a local test for an empty string, a blank first line followed by a body, and whitespace. No empty event is inserted and processing continues to the next valid commit and release.",
       "stage": "Local intake",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["issue14"],
+          "result": "The offline replay skipped empty, blank-first-line and whitespace-only subjects. It retained one later commit and one release. The commit title matched the trimmed first line capped at 200 Unicode characters."
+        }
       }
     },
     {
@@ -274,7 +278,11 @@
       "expected": "The empty-only two-source fixture returns 0 with a 2/2 run, both checkpoints present and no signals. In a separate mixed fixture a valid single-parent commit is retained once across repeated checks. Merge commits stay excluded.",
       "stage": "Local intake",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["issue14"],
+          "result": "The empty-only replay returned 0 with 2/2 successful checks, two checkpoints and zero signals. Both mixed runs returned 0 with 2/2 successful checks. The total stayed at two signals, one eligible commit and one release, with zero merge commits."
+        }
       }
     },
     {
@@ -283,7 +291,11 @@
       "expected": "As a negative control, pre-seed an older successful checkpoint for the second source and have it raise a handled `OSError`. Collection returns 1 with a 1/2 run, preserves the first success and leaves the failed source's previous success intact.",
       "stage": "Local intake",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["issue14"],
+          "result": "The handled OSError control returned 1 with 1/2 successful checks and one signal. The successful source recorded its new checkpoint, and the failed source recorded its attempt while retaining its older success."
+        }
       }
     },
     {
@@ -292,7 +304,11 @@
       "expected": "Record the before/after exception, exit code and aggregate counts. Keep the test and collector in the maintainer workspace. No public data changes.",
       "stage": "Local intake",
       "manual": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["issue14"],
+          "result": "The baseline raised IndexError before returning a collection code and recorded zero runs, checkpoints and signals. The corrected empty-only replay raised no exception, returned 0 and recorded one 2/2 run, two checkpoints and zero signals. This record contains only aggregate offline results."
+        }
       }
     },
     {

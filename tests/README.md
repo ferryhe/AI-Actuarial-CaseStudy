@@ -65,6 +65,7 @@ Run `npm run test:browser -- --channel chrome` if Chrome is already installed. T
 | `contract` | `node tests/contract.test.mjs` and `npm run check:types`. Includes positive and negative v1 inputs and the R15.1 metadata shapes. |
 | `issue11` | Offline build verification summarized below. |
 | `issue12` | Offline default-export verification summarized below. |
+| `issue14` | Offline commit collection verification summarized below. |
 | `issue15` | Offline snapshot status verification summarized below. |
 | `publisher` | `npm run test:publisher`. Includes the disposable brief-repair replay, whole-tree comparisons, and the R10 evidence in the closing PR linked above. |
 | `pr24` | [Original merged measurement report and browser trace](https://github.com/ferryhe/AI-Actuarial-CaseStudy/pull/24). |
@@ -82,6 +83,14 @@ Static preview and mocked daily intake left the site tree byte-identical. The pr
 An offline replay with 100 synthetic GitHub commits had 99 unapproved exports on the baseline and zero after the fix. The fixed replay preserved 100 local rows and added one approved update to the original 23. A separate replay added one control release for 25 updates. The artifact membership, dates, detail IDs and search keys matched across two byte-identical builds.
 
 The rebuilt fixed sample passed the All dates browser check with 23 updates, 18 assigned and 5 unclassified, US 7, GB 4, and 15 and 8 details across the two pages. The Issue #11 regressions also passed. [Issue #12 acceptance criteria](https://github.com/ferryhe/AI-Actuarial-CaseStudy/issues/12)
+
+## Commit collection verification for Issue 14
+
+The synthetic two-source baseline raised `IndexError` before returning a collection code. It recorded zero runs, checkpoints and signals. The corrected empty-only replay raised no exception, returned 0 and recorded one 2/2 run, two successful checkpoints and zero signals.
+
+Two mixed runs each returned 0 with 2/2 successful checks. The one eligible commit and one release stayed at two signals total. The commit matched the trimmed first line capped at 200 Unicode characters. Empty, blank-first-line, whitespace-only and merge records produced zero signals.
+
+The handled `OSError` control returned 1 with 1/2 successful checks and one signal. The successful source kept its new checkpoint. The failed source kept its older success and recorded its failed attempt. [Issue #14 acceptance criteria](https://github.com/ferryhe/AI-Actuarial-CaseStudy/issues/14)
 
 ## Snapshot status verification for Issue 15
 
