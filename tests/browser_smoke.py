@@ -154,7 +154,7 @@ def check_url_compatibility(browser, base, docs, rows):
     print("Updates loads the same 15 cards without URL.canParse.")
 
 
-def check_updates(browser, base, docs, index):
+def check_updates(browser, base, docs, index, legacy):
     rows = index["events"]
     sources = {source["id"]: source for source in index["sources"]}
     countries = [sources[row["source"]].get("country") for row in rows]
@@ -204,8 +204,12 @@ def check_updates(browser, base, docs, index):
 
         start = len(requests)
         page.get_by_role("link", name="Browse source directory").click()
-        expect(page.locator(CAPTION)).to_have_text("Public sources · 0 sources")
-        assert parse_qs(urlsplit(page.url).query) == {"q": ["zero-inflated counts"]}
+        expect(page.locator(CAPTION)).to_have_text("Public sources · 0 sources" if legacy else "Public sources · 25 sources")
+        assert parse_qs(urlsplit(page.url).query) == ({"q": ["zero-inflated counts"]} if legacy else {})
+        if not legacy:
+            catalog = read_json(docs, "data/sources.json")["sources"]
+            assert any(source["id"] == "ifoa-actuarial-tabpfn" for source in catalog[:12])
+            check_cards(page, [source["url"] for source in catalog[:12]])
         check_json_requests(requests[start:], ["data/sources.json"])
         page.go_back()
         check_update_cards(page, docs, matches)
@@ -245,6 +249,16 @@ def check_updates(browser, base, docs, index):
         expect(page.locator("#location-name")).to_have_text("United Kingdom")
         expect(globe.locator('path.selected-land[data-country="GB"]')).to_be_attached()
         check_update_cards(page, docs, [row for row, country in zip(rows, countries) if country == "GB"])
+        if not legacy:
+            search.fill("zero-inflated counts")
+            check_update_cards(page, docs, matches)
+            page.get_by_role("link", name="Browse source directory").click()
+            expect(page.locator(CAPTION)).to_have_text("Public sources · 1 source · United Kingdom")
+            assert parse_qs(urlsplit(page.url).query) == {"country": ["GB"]}
+            page.go_back()
+            check_update_cards(page, docs, matches)
+            search.fill("")
+            check_update_cards(page, docs, [row for row, country in zip(rows, countries) if country == "GB"])
         page.locator("#region").select_option("Global")
         global_rows = [row for row in rows if sources[row["source"]]["region"] == "Global"]
         check_update_cards(page, docs, global_rows)
@@ -256,11 +270,26 @@ def check_updates(browser, base, docs, index):
             "range": ["all"], "country": ["unclassified"], "region": ["Global"],
         }
         check_update_cards(page, docs, [row for row in global_rows if not sources[row["source"]].get("country")])
+        if not legacy:
+            page.get_by_role("link", name="Browse source directory").click()
+            assert parse_qs(urlsplit(page.url).query) == {"country": ["unclassified"], "region": ["Global"]}
+            page.go_back()
+            expect(unclassified).to_have_attribute("aria-pressed", "true")
         unclassified.click()
         expect(unclassified).to_have_attribute("aria-pressed", "false")
         expect(page.locator("#region")).to_have_value("Global")
         assert parse_qs(urlsplit(page.url).query) == {"range": ["all"], "region": ["Global"]}
         check_update_cards(page, docs, global_rows)
+        if not legacy:
+            page.get_by_role("link", name="Browse source directory").click()
+            assert parse_qs(urlsplit(page.url).query) == {"region": ["Global"]}
+            page.go_back()
+            page.locator("#region").select_option("")
+            page.locator("#topic").select_option("Governance")
+            expect(page.locator(CAPTION)).to_have_text("All dates · 4 updates")
+            page.get_by_role("link", name="Browse source directory").click()
+            expect(page.locator(CAPTION)).to_have_text("Public sources · 25 sources")
+            assert not urlsplit(page.url).query
     print("R12.3, R18 and R21 desktop subsets: ordered cards, country counts, redirects, globe pointer and keyboard, and focus.")
     print("R22.2: exact 15 + 8 detail URLs, one named search plus its matching detail, no other JSON.")
 
@@ -276,6 +305,17 @@ def check_standalone(browser, base, docs):
             check_cards(page, [source["url"] for source in catalog[number * 12:(number + 1) * 12]])
         check_json_requests(requests, ["data/sources.json"])
         assert requests_for(requests, ".js") in (["site.js"], ["site.js", "contracts/v1.js"])
+
+        for query, field, value, source_id in [
+            ("q=IFoA+Tabular", "#search", "IFoA Tabular", "ifoa-actuarial-tabpfn"),
+            ("topic=Governance", "#topic", "Governance", "dav-fairness-notebooks"),
+        ]:
+            start = len(requests)
+            page.goto(base + "sources/?" + query)
+            expect(page.locator(field)).to_have_value(value)
+            expect(page.locator(CAPTION)).to_have_text("Public sources · 1 source")
+            check_cards(page, [source["url"] for source in catalog if source["id"] == source_id])
+            check_json_requests(requests[start:], ["data/sources.json"])
 
         start = len(requests)
         page.goto(base + "?view=sources&country=GB&topic=Research#updates")
@@ -409,7 +449,7 @@ def check_status(browser, base, index):
     print("R15.1–2 browser subset: absent, initial, legacy, failed attempt, partial and Eastern-date status.")
 
 
-def smoke(docs, channel):
+def smoke(docs, channel, legacy):
     index = read_json(docs, "data/update-index.json")
     handler = partial(ProjectHandler, directory=str(docs))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
@@ -422,7 +462,7 @@ def smoke(docs, channel):
                 print(f"Chromium {browser.version} at {PROJECT}")
                 check_url_compatibility(browser, base, docs, index["events"])
                 check_calendar(browser, base, docs, index["events"])
-                check_updates(browser, base, docs, index)
+                check_updates(browser, base, docs, index, legacy)
                 check_standalone(browser, base, docs)
                 check_proposals(browser, base)
                 check_failures(browser, base, docs, index)
@@ -441,7 +481,8 @@ def main():
     parser.add_argument("--docs", type=Path, help="Use an existing static tree of the same fixture for legacy parity.")
     args = parser.parse_args()
     with preview_docs(args.docs) as docs:
-        smoke(docs, args.channel)
+        legacy = args.docs is not None and (docs / "site.js").read_bytes().replace(b"\r\n", b"\n") == git("show", f"{FIXTURE}:docs/site.js").replace(b"\r\n", b"\n")
+        smoke(docs, args.channel, legacy)
 
 
 if __name__ == "__main__":
