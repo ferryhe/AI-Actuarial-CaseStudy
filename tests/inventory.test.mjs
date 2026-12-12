@@ -10,7 +10,7 @@ const register = {
 };
 const expected = new Map(Object.entries(register).flatMap(([issue, modes]) =>
   Array.from(modes, (mode, index) => ["R" + issue + "." + (index + 1), mode])));
-const references = new Set(["baseline", "browser", "contract", "issue11", "issue12", "issue14", "issue15", "issue16", "issue17", "pr24", "publisher"]);
+const references = new Set(["baseline", "browser", "contract", "issue11", "issue12", "issue14", "issue15", "issue16", "issue17", "pr24", "pr40", "publisher", "snapshot-parity"]);
 const parts = { A: ["automated"], M: ["manual"], B: ["automated", "manual"] };
 const statuses = new Set(["pass", "failed", "partial", "pending", "skipped"]);
 const hasText = (value) => typeof value === "string" && value.trim().length > 0;
@@ -74,4 +74,4 @@ for (const part of ["automated", "manual"]) {
 }
 
 console.log("Inventory verified: " + expected.size + " IDs, 34 A / 8 M / 10 B.");
-console.log(open.length + " evidence parts are open; use --complete for the Epic exit check.");
+console.log(open.length + " historical evidence parts are open.");

@@ -56,7 +56,7 @@ Run `npm run test:browser -- --channel chrome` if Chrome is already installed. T
 
 ## Acceptance inventory
 
-[`inventory.json`](inventory.json) maps the 52 original Epic #23 IDs to their linked issue checkboxes in order. Each item records its original expectation, stage and the observed automated part (A), manual part (M), or both (B). Results cover the pinned baseline, public contract and browser checks. Later candidate releases and private-workspace fixtures require their own verification. [Epic #23 regression register](https://github.com/ferryhe/AI-Actuarial-CaseStudy/issues/23)
+[`inventory.json`](inventory.json) maps the 52 original Epic #23 IDs to their linked issue checkboxes in order. Each item records its original expectation, stage and the observed automated part (A), manual part (M), or both (B). Later stages require verification against their own version pair. [Epic #23 regression register](https://github.com/ferryhe/AI-Actuarial-CaseStudy/issues/23)
 
 | Evidence key | Command or record |
 | --- | --- |
@@ -71,8 +71,10 @@ Run `npm run test:browser -- --channel chrome` if Chrome is already installed. T
 | `issue17` | Offline discovery retry matrix below. |
 | `publisher` | `npm run test:publisher`. Includes the disposable brief-repair replay, whole-tree comparisons, and the R10 evidence in the closing PR linked above. |
 | `pr24` | [Original merged measurement report and browser trace](https://github.com/ferryhe/AI-Actuarial-CaseStudy/pull/24). |
+| `pr40` | [Issue #20 rendered README walkthrough, clean public preview and scope review](https://github.com/ferryhe/AI-Actuarial-CaseStudy/pull/40). |
+| `snapshot-parity` | Aggregate Windows and Ubuntu replay of the explicit build candidate, summarized below. |
 
-`npm run check:inventory` validates the inventory structure and allows pending items. `npm run check:inventory -- --complete` requires a passing record for every required evidence part and is expected to fail at this stage. The recorded results distinguish observed failures and partial checks from unrun work.
+`npm run check:inventory` validates the inventory structure and allows pending items. `npm run check:inventory -- --complete` passes when all 52 historical acceptance IDs have passing evidence for their required parts. The final Epic cutover requires its own verification.
 
 ## Local build verification for Issue 11
 
@@ -117,3 +119,19 @@ The fresh queue reported 0/0. The mixed-visibility fixture reported 4/4 and veri
 | Smaller complete runs | 4 candidates became 1 and then 0. All 4 queries succeeded in each replacement. | The same daily filename held each replacement. |
 
 Offline assertions also passed for filtering, deduplication, rank and tie order, the configured date at a UTC boundary, and exit codes 0, 1 and 2. [Issue #17 acceptance criteria](https://github.com/ferryhe/AI-Actuarial-CaseStudy/issues/17)
+
+## Public README verification for Issue 20
+
+- R20.1 followed the four rendered README links, the separate sample search and two-stage proposal, and the proposal return link. On the pinned preview the search returned one result with the original IFoA report as its title target. The two proposals and both dated archive targets remained discoverable.
+- R20.2 ran `python -B scripts/apply_editorial_reviews.py --check` in a clean public checkout. It exited 0 with 27 files checked and zero stale. `python -m http.server 8765 --bind 127.0.0.1 --directory docs` served the preview without a token, database or collector.
+- R20.3 verified the PR changed only the README and retained the independent editorial workflow and the distinction between publication on the Monitor and official IAA submission and acceptance.
+
+[Issue #20 verification in PR #40](https://github.com/ferryhe/AI-Actuarial-CaseStudy/pull/40)
+
+## Offline snapshot build comparison
+
+On Windows and Ubuntu, strict TypeScript and six paired replay tests passed on Node.js 22.18.0. Both actual build commands used separate temporary journals and site copies with the same fixed inputs and public revision `924632013946ae04823d20b23ad4918ec8411c49`. For each successful comparison, both commands ran twice with the same file paths and raw bytes. Both journals retained their bytes and passed SQLite readback.
+
+Editorial apply took the fixture from 17 to 23 events, with one reviewed two-stage proposal, four brief links and 1, 2 and 7 quarterly entries. The 100-commit replay added only one approved update. One eligible control release then brought the total to 25, and two withheld controls stayed in the journal. Publication and observation dates, ordering, detail IDs and the search hash matched. The latest attempt and latest successful run matched for empty, all-failed, successful and partial histories.
+
+Missing bridge, apply failure and check failure tests exited nonzero without reporting readiness. Apply and check could each acquire a SQLite write lock. The explicit candidate also returned nonzero during writer contention and invalid fixture input, then succeeded on retry. The Python maintenance command remains active. Collector, scheduler, deployment and cutover verification are later stages.
