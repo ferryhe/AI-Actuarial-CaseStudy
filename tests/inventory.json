@@ -76,8 +76,8 @@
       "automated": {
         "status": "pass",
         "evidence": {
-          "checks": ["issue11"],
-          "result": "The offline baseline build left 17 updates. The verified build restored the same 23 event records in order, with one reviewed two-stage TabPFN record. Two full builds produced identical file bytes."
+          "checks": ["issue11", "snapshot-parity"],
+          "result": "The offline baseline build produced 17 updates before editorial apply and 23 after, including one reviewed two-stage TabPFN record. The explicit candidate and Python commands each built twice with matching file paths and bytes on Windows and Ubuntu."
         }
       }
     },
@@ -89,8 +89,8 @@
       "automated": {
         "status": "pass",
         "evidence": {
-          "checks": ["issue11"],
-          "result": "Missing bridge, failed apply and failed check each returned nonzero without reporting a ready build. The missing bridge left the site files intact. Mocked collection retained exit codes 0, 1 and 2, building on 0 and 1 and skipping on 2."
+          "checks": ["issue11", "snapshot-parity"],
+          "result": "Both commands returned nonzero without reporting readiness after a missing bridge, apply failure or check failure. The missing bridge left the site files intact. The bridge could acquire its own SQLite write lock on both platforms. The legacy run command retained mocked collection exit codes 0, 1 and 2, building on 0 and 1 and skipping on 2."
         }
       }
     },
@@ -115,8 +115,8 @@
       "automated": {
         "status": "pass",
         "evidence": {
-          "checks": ["issue11"],
-          "result": "The previous public snapshot and disposable build had equal event URL sets and order, ordered proposal and brief link targets, and matching quarter membership."
+          "checks": ["issue11", "snapshot-parity"],
+          "result": "The previous public snapshot and disposable build had equal event URL sets and order, two ordered proposal targets, four ordered brief targets, and quarter membership of 1, 2 and 7. The candidate preserved the same results and file bytes."
         }
       },
       "manual": {
@@ -148,8 +148,8 @@
       "automated": {
         "status": "pass",
         "evidence": {
-          "checks": ["issue12"],
-          "result": "The baseline replay exported 99 unapproved commits. The fixed replay retained all 100 synthetic rows and added exactly one approved update to the original 23, with zero unapproved exports."
+          "checks": ["issue12", "snapshot-parity"],
+          "result": "The baseline replay exported 99 unapproved commits. The fixed replay and the explicit candidate retained all 100 synthetic commit rows and added exactly one approved update to the original 23, with zero unapproved exports."
         }
       }
     },
@@ -161,8 +161,8 @@
       "automated": {
         "status": "pass",
         "evidence": {
-          "checks": ["issue12"],
-          "result": "With one control release, the fixed replay exported 25 updates. Exact artifact membership, dates, detail IDs, and search keys passed. Two builds were byte-identical."
+          "checks": ["issue12", "snapshot-parity"],
+          "result": "With one eligible control release the replay exported 25 updates. Two separately withheld controls stayed in the journal and out of the artifacts. Exact artifact membership, dates, detail IDs and search keys passed. Two builds from each command matched byte for byte."
         }
       }
     },
@@ -322,9 +322,10 @@
           "checks": [
             "contract",
             "browser",
-            "issue15"
+            "issue15",
+            "snapshot-parity"
           ],
-          "result": "Paired offline snapshots and Chromium covered null, omitted and legacy metadata, 0/25 alone and after 25/25, and a newer partial 20/25. The latest counts and the separate previous run matched the expected status."
+          "result": "Paired offline snapshots covered null values, 0/25 alone, 25/25 alone and followed by 0/25, and a newer partial 20/25. Chromium covered omitted and legacy-only metadata and rendered the latest counts and separate previous run."
         }
       }
     },
@@ -349,8 +350,8 @@
       "automated": {
         "status": "pass",
         "evidence": {
-          "checks": ["browser", "issue15"],
-          "result": "The paired feed and filter index metadata matched the browser status. All 25 failed checks were recorded and build was skipped. Explicit builds retained the 23 event records, dates, filter and search details, and quarter membership."
+          "checks": ["browser", "issue15", "snapshot-parity"],
+          "result": "The paired feed and filter index metadata matched the browser status. The legacy all-failed run recorded 25 failed checks and skipped build. Both explicit build commands retained the 23 event records, dates, filter and search details, quarter membership and journal history."
         }
       }
     },
@@ -611,17 +612,22 @@
       "expected": "From the rendered README, follow all four links, test the search and open the proposal via its separate README link. Verify its return link. On the pinned local snapshot the query returns one result. Check that both proposal pages and dated archives remain discoverable.",
       "stage": "Public documentation",
       "automated": {
-        "status": "partial",
+        "status": "pass",
         "evidence": {
           "checks": [
             "baseline",
-            "browser"
+            "browser",
+            "pr40"
           ],
-          "result": "The pinned browser follows the four site destinations, the sample search and both proposal return links. The baseline resolves both dated archives. The rendered README and live walkthrough remain open."
+          "result": "The pinned search returned one result with the original IFoA report as its title target. The browser and baseline verified both proposal pages, their return links and both dated archive targets."
         }
       },
       "manual": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["pr40"],
+          "result": "The rendered README walkthrough followed all four site links, the separate search and two-stage proposal links, and the proposal's return link. The IAA proposal list and approved brief retained both proposals and the dated archive targets."
+        }
       }
     },
     {
@@ -632,11 +638,8 @@
       "automated": {
         "status": "pass",
         "evidence": {
-          "checks": [
-            "baseline",
-            "browser"
-          ],
-          "result": "A public-only export returns HTTP 200 for four static views, including the Chromium preview under the project path. The Python check reports 26 files and zero stale."
+          "checks": ["pr40"],
+          "result": "The clean public checkout used no token, journal database or collector. The Python editorial check exited 0 with 27 files checked and zero stale. The standalone loopback preview served the sample search with one matching result and left the checkout clean."
         }
       }
     },
@@ -646,7 +649,11 @@
       "expected": "Record link and command results. `git diff --name-only` against the base shows only the README. Preserve #1's independent editorial workflow and #4's distinction between publication on the Monitor and official submission. No local paths, private drafts or new automation claims.",
       "stage": "Public documentation",
       "manual": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["pr40"],
+          "result": "The PR diff against its base lists only README.md. The reviewed instructions preserve the independent editorial workflow and distinguish Monitor publication from official IAA submission and acceptance. The review found no local paths, private drafts or new automation claims."
+        }
       }
     },
     {
