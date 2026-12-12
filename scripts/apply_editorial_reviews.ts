@@ -2,14 +2,19 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { EOL } from "node:os";
 import { dirname, join } from "node:path";
-import { parseArgs } from "node:util";
-import { isEvent, isFeed, isFilterIndex, type Event } from "../contracts/v1.ts";
+import { isDeepStrictEqual, parseArgs } from "node:util";
+import {
+  isEvent, isFeed, isFilterIndex, isRadarIndex, isSourceCatalog, isSourceMetadata, isSourceProfile,
+  type Event, type Feed, type FilterIndex, type SourceMetadata,
+} from "../contracts/v1.ts";
 import { encodeEditorialJson, parseEditorialJson } from "./editorial_json.ts";
 
 const utf8 = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
 const digest = (text: string) => createHash("sha256").update(text, "utf8").digest("hex");
 const isMissing = (error: unknown) => error instanceof Error && "code" in error && error.code === "ENOENT";
 const normalizeNewlines = (text: string) => text.replace(/\r\n?/g, "\n");
+const markdownListRow = /^ {0,3}(?:[-+*]|\d{1,9}[.)])(?:[ \t]+([^\n]*)|$)/gm;
+const markdownInlineLink = /\[((?:\\[\[\]]|[^\]\n])*)\]\((?:<([^>\n]+)>|([^)\n]+))\)/;
 
 function readText(path: string): string {
   const bytes = readFileSync(path);
@@ -105,18 +110,164 @@ function expectedBrief(path: string, fragmentPath: string): Buffer {
   return Buffer.from(brief.slice(0, heading.index) + insertion + brief.slice(heading.index));
 }
 
-function build(docs: string): Map<string, string | Buffer> {
+function firstDifference(actual: unknown[], expected: unknown[]): number {
+  for (let i = 0; i < Math.max(actual.length, expected.length); i++) {
+    if (!isDeepStrictEqual(actual[i], expected[i])) return i;
+  }
+  return -1;
+}
+
+function checkProfiles(path: string, actual: SourceMetadata[], expected: SourceMetadata[]): void {
+  const i = firstDifference(actual, expected);
+  if (i !== -1) throw new Error("Stale source profile: " + path + " — " + (expected[i]?.id ?? actual[i]?.id));
+}
+
+function malformedSourceId(
+  artifact: unknown, isSource: (source: unknown) => boolean, feedSources: SourceMetadata[],
+): string | undefined {
+  if (typeof artifact !== "object" || artifact === null || !("sources" in artifact) || !Array.isArray(artifact.sources)) return;
+  for (const source of artifact.sources as unknown[]) {
+    if (typeof source !== "object" || source === null || isSource(source)) continue;
+    if ("id" in source && typeof source.id === "string" && source.id.trim()) return source.id;
+    if ("url" in source) {
+      const matches = feedSources.filter(({ url }) => url === source.url);
+      if (matches.length === 1) return matches[0]?.id;
+    }
+  }
+}
+
+function invalidView(name: string, path: string, sourceId?: string): Error {
+  return new Error("Invalid v1 " + name + ": " + path + (sourceId ? " — " + sourceId : ""));
+}
+
+function checkRadarArchive(path: string, periods: string[]): void {
+  const [heading, ...links] = normalizeNewlines(readText(path)).split("\n").map((line) => line.trimEnd()).filter(Boolean);
+  const expected = periods.length > 0
+    ? periods.map((period) => "- [" + period + "](radar/" + period + ".md)")
+    : ["No quarterly briefs are available yet."];
+  const i = firstDifference(links, expected);
+  if (i === -1 && heading?.startsWith("# ")) return;
+  const period = links[i]?.match(/\b\d{4}-Q\d+\b/)?.[0] ?? periods[i];
+  throw new Error("Stale Radar archive: " + path + (period ? " — " + period : ""));
+}
+
+function checkRadarMarkdown(path: string, events: Event[], sourceNames: Map<string, string>): void {
+  const text = normalizeNewlines(readText(path));
+  // Comment and fence blocks can hide list rows, including when the block runs to EOF.
+  const hidden = [...text.matchAll(/^ {0,3}(?:<!--[\s\S]*?(?:-->|(?![\s\S]))|((`|~)\2{2,})[^\n]*\n[\s\S]*?(?:^ {0,3}\1\2*[ \t]*$|(?![\s\S])))/gm)];
+  const rows = [...text.matchAll(markdownListRow)].filter(({ index }) =>
+    !hidden.some((block) => index >= block.index && index < block.index + block[0].length));
+  let next = 0;
+  for (const event of events) {
+    const row = rows[next++];
+    const content = row?.[1] ?? "";
+    const link = content.match(markdownInlineLink);
+    const url = link?.[2] ?? link?.[3];
+    if (!row || !link || link.index !== 0 || url !== event.url
+      || link[1]?.replace(/\\([\[\]])/g, "$1") !== normalizeNewlines(event.title).replaceAll("\n", " ")) {
+      const found = url && url !== event.url ? " (found " + url + ")" : "";
+      throw new Error("Stale Radar Markdown link: " + path + " — " + event.url + found);
+    }
+    const prefix = " · " + sourceNames.get(event.source) + ". ";
+    const start = row.index + row[0].length - content.length + link[0].length;
+    const summary = normalizeNewlines(event.summary).trimEnd();
+    const summaryStart = start + prefix.length;
+    const end = summaryStart + summary.length;
+    // List rows inside the expected multiline summary belong to that event.
+    while ((rows[next]?.index ?? Infinity) < end) next++;
+    if (!text.startsWith(prefix, start) || !text.startsWith(summary, summaryStart)
+      || text.slice(end, rows[next]?.index).trim() !== "") {
+      throw new Error("Stale Radar Markdown summary: " + path + " — " + event.url);
+    }
+  }
+  const extra = rows[next];
+  if (extra) {
+    const link = extra[1]?.match(markdownInlineLink);
+    const url = link?.[2] ?? link?.[3];
+    throw new Error("Unexpected Radar Markdown list item: " + path + (url ? " — " + url : ""));
+  }
+}
+
+function checkSourceAndRadar(docs: string, feed: Feed, index: FilterIndex): void {
+  const data = join(docs, "data");
+  const catalogPath = join(data, "sources.json");
+  const radarDir = join(data, "radar");
+  const radarPath = join(radarDir, "index.json");
+  const filterPath = join(data, "update-index.json");
+  const catalog = readJson(catalogPath);
+  const radar = readJson(radarPath);
+  if (!isSourceCatalog(catalog)) {
+    throw invalidView("source catalog", catalogPath, malformedSourceId(catalog, isSourceProfile, feed.sources));
+  }
+
+  const periods = Object.keys(feed.quarters).sort().reverse();
+  if (typeof radar === "object" && radar !== null && "quarters" in radar && Array.isArray(radar.quarters)) {
+    const i = firstDifference(radar.quarters, periods);
+    if (i !== -1) {
+      const actual: unknown = radar.quarters[i];
+      const difference = [periods[i], typeof actual === "string" ? actual : undefined].filter(Boolean).join(" / ");
+      throw new Error("Stale Radar quarter list: " + radarPath + " — " + (difference || "row " + (i + 1)));
+    }
+  }
+  if (!isRadarIndex(radar)) {
+    throw invalidView("Radar index", radarPath, malformedSourceId(radar, isSourceMetadata, feed.sources));
+  }
+  checkProfiles(catalogPath, catalog.sources, feed.sources);
+  const compact = feed.sources.map(({ summary, ...profile }) => profile);
+  checkProfiles(filterPath, index.sources, compact);
+  checkProfiles(radarPath, radar.sources, compact);
+  for (const [path, { topics }] of [[catalogPath, catalog], [filterPath, index], [radarPath, radar]] as const) {
+    if (!isDeepStrictEqual(topics, feed.topics)) throw new Error("Stale topics: " + path);
+  }
+
+  checkRadarArchive(join(data, "quarterly-radar.md"), periods);
+  const byUrl = new Map(feed.events.map((event) => [event.url, event]));
+  const sourceNames = new Map(feed.sources.map(({ id, name }) => [id, name]));
+  const seen = new Set<string>();
+  for (const period of periods) {
+    const markdownPath = join(radarDir, period + ".md");
+    if (!statSync(markdownPath, { throwIfNoEntry: false })?.isFile()) {
+      throw new Error("Missing Radar download: " + markdownPath);
+    }
+    const path = join(radarDir, period + ".json");
+    const rows = readJson(path);
+    const urls = feed.quarters[period]!;
+    if (!Array.isArray(rows)) throw new Error("Invalid Radar quarter: " + path);
+    const events: Event[] = [];
+    for (let j = 0; j < Math.max(rows.length, urls.length); j++) {
+      const row: unknown = rows[j];
+      const url = urls[j];
+      if (!isEvent(row)) {
+        const actualUrl = typeof row === "object" && row !== null && "url" in row && typeof row.url === "string"
+          ? row.url.trim() : "";
+        throw new Error("Missing or invalid Radar event: " + path + " — " + (actualUrl || url || "row " + (j + 1)));
+      }
+      if (seen.has(row.url)) throw new Error("Duplicate Radar event: " + path + " — " + row.url);
+      if (row.url !== url) throw new Error("Stale Radar membership: " + path + " — " + (url ?? row.url));
+      if (!isDeepStrictEqual(row, byUrl.get(url)) || !sourceNames.has(row.source) || !feed.topics.includes(row.topic)) {
+        throw new Error("Stale Radar event: " + path + " — " + url);
+      }
+      seen.add(row.url);
+      events.push(row);
+    }
+    checkRadarMarkdown(markdownPath, events, sourceNames);
+  }
+}
+
+function build(docs: string, check: boolean) {
   const data = join(docs, "data");
   const feedPath = join(data, "updates.json");
   const indexPath = join(data, "update-index.json");
   const feed = readJson(feedPath);
   const index = readJson(indexPath);
   if (!isFeed(feed)) throw new Error(`Invalid v1 feed: ${feedPath}`);
-  if (!isFilterIndex(index)) throw new Error(`Invalid v1 filter index: ${indexPath}`);
+  if (!isFilterIndex(index)) {
+    throw invalidView("filter index", indexPath, check ? malformedSourceId(index, isSourceMetadata, feed.sources) : undefined);
+  }
 
   const sources = new Set(feed.sources.map(({ id }) => id));
   const indexSources = new Set(index.sources.map(({ id }) => id));
-  if (sources.size !== indexSources.size || [...sources].some((id) => !indexSources.has(id))) {
+  if (!check && (sources.size !== indexSources.size || [...sources].some((id) => !indexSources.has(id)))) {
     throw new Error("Feed and index sources differ");
   }
 
@@ -161,7 +312,7 @@ function build(docs: string): Map<string, string | Buffer> {
   files.set(indexPath, encodeEditorialJson(index));
   const brief = join(data, "iaa-brief.md");
   files.set(brief, expectedBrief(brief, join(contributions, "approved-brief.md")));
-  return files;
+  return { files, feed, index };
 }
 
 function isStale(path: string, content: string | Buffer): boolean {
@@ -194,10 +345,11 @@ function main(args: string[]): void {
     return;
   }
   const docs = options.docs ?? join(dirname(realpathSync(import.meta.filename)), "..", "docs");
-  const files = build(docs);
+  const { files, feed, index } = build(docs, options.check ?? false);
   const stale = [...files].filter(([path, content]) => isStale(path, content));
-  if (options.check && stale.length > 0) {
-    throw new Error("Stale editorial snapshot: " + stale.map(([path]) => path).join(", "));
+  if (options.check) {
+    if (stale.length > 0) throw new Error("Stale editorial snapshot: " + stale.map(([path]) => path).join(", "));
+    checkSourceAndRadar(docs, feed, index);
   }
   // Build and inspect every file before writing any of them.
   for (const [path, content] of stale) {

@@ -172,7 +172,11 @@
       "expected": "Add tests with temporary fixtures for all three cases, a Markdown-only edit, a removed download and a duplicate member. Each check exits nonzero without writing. Clean data passes.",
       "stage": "Publisher",
       "automated": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["publisher"],
+          "result": "Clean data passes. Independent damaged copies exit 1 with the affected path and record. The check preserves bytes and modification times for empty Q4, a reviewed summary correction after apply, stale Sources, Markdown drift, a missing download and duplicate archive members."
+        }
       }
     },
     {
@@ -197,14 +201,18 @@
       "expected": "Run the same check on the proposed PR snapshot and include its output. Open Q3, download Markdown and compare it with the selected quarter. Verify the independent Sources view still reads its own catalog.",
       "stage": "Publisher",
       "automated": {
-        "status": "partial",
+        "status": "pass",
         "evidence": {
-          "checks": ["browser"],
-          "result": "On the pinned snapshot Chromium downloads the expected Q3 Markdown and Sources independently fetches its catalog. The publisher PR verification remains open."
+          "checks": ["browser", "publisher"],
+          "result": "On the proposed snapshot Chromium compares Q3's selected cards and downloads the exact quarter Markdown. The Sources view requests only its standalone catalog."
         }
       },
       "manual": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["publisher"],
+          "result": "The proposed snapshot passes the public Python CLI check with exit 0 and output: Editorial snapshot: 27 files checked; 0 stale."
+        }
       }
     },
     {
@@ -213,7 +221,11 @@
       "expected": "Limit the change to validation and tests. Do not silently rewrite quarterly selections, invent publication dates or add a second generator.",
       "stage": "Publisher",
       "manual": {
-        "status": "pending"
+        "status": "pass",
+        "evidence": {
+          "checks": ["publisher", "baseline"],
+          "result": "The TypeScript change extends read-only verification. The public data and generator are unchanged. Default apply repaired the corrected review in Updates and left the archived files untouched."
+        }
       }
     },
     {
