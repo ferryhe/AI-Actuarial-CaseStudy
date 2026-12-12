@@ -9,5 +9,5 @@
     "erasableSyntaxOnly": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["contracts/**/*.ts", "tests/**/*.ts"]
+  "include": ["contracts/**/*.ts", "scripts/**/*.ts", "tests/**/*.ts"]
 }

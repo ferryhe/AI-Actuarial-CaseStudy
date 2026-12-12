@@ -10,10 +10,12 @@
     "build:browser": "node scripts/build_browser.mjs",
     "check:browser": "node scripts/build_browser.mjs --check",
     "test:browser": "python -B tests/browser_smoke.py",
-    "test": "node tests/contract.test.mjs && node tests/baseline.test.mjs && npm run check:inventory",
+    "test": "node tests/contract.test.mjs && node tests/baseline.test.mjs && npm run test:publisher && npm run check:inventory",
+    "test:publisher": "node tests/publisher.test.mjs",
     "check:inventory": "node tests/inventory.test.mjs"
   },
   "devDependencies": {
+    "@types/node": "22.20.8",
     "typescript": "5.9.3"
   }
 }
