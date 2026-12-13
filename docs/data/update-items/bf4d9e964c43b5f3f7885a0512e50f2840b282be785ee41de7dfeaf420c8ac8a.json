@@ -1,0 +1,10 @@
+{
+  "source": "mdpi-mathematics",
+  "title": "Predicting Individual Ultimate Claim Amounts with Hybrid Neural Networks and Claim Segmentation: A Benchmark for Microlevel Loss Reserving",
+  "url": "https://www.mdpi.com/2227-7390/14/22/4258",
+  "observed_on": "2026-12-12",
+  "published_on": "2026-11-19",
+  "topic": "Research",
+  "kind": "Editorial research review",
+  "summary": "In a simulated motor portfolio, the comparison between two approaches to individual claims reserving depended on which claims the model scored. The hybrid network reduced mean absolute error for open claims compared with payments to date. Applying it to all test claims reversed the result. The study used final outcomes in training, which limits what the backtest says about future valuations."
+}

@@ -1,7 +1,16 @@
 {
   "schema_version": 1,
   "timezone": "America/New_York",
-  "last_run": null,
+  "last_run": {
+    "started_at": "2026-12-13T04:07:59.232000+00:00",
+    "checked": 25,
+    "succeeded": 25
+  },
+  "last_attempt": {
+    "started_at": "2026-12-13T04:07:59.232000+00:00",
+    "checked": 25,
+    "succeeded": 25
+  },
   "topics": [
     "Case study",
     "Tooling",
@@ -228,9 +237,37 @@
       "region": "Asia-Pacific",
       "topic": "Education",
       "country": "AU"
+    },
+    {
+      "id": "mdpi-mathematics",
+      "name": "Mathematics (MDPI)",
+      "kind": "web",
+      "url": "https://www.mdpi.com/journal/mathematics",
+      "region": "Global",
+      "topic": "Research"
+    },
+    {
+      "id": "arxiv",
+      "name": "arXiv",
+      "kind": "web",
+      "url": "https://arxiv.org/",
+      "region": "Global",
+      "topic": "Research"
     }
   ],
   "events": [
+    {
+      "source": "mdpi-mathematics",
+      "topic": "Research",
+      "observed_on": "2026-12-12",
+      "id": "bf4d9e964c43b5f3f7885a0512e50f2840b282be785ee41de7dfeaf420c8ac8a"
+    },
+    {
+      "source": "arxiv",
+      "topic": "Research",
+      "observed_on": "2026-12-12",
+      "id": "d0ef734e885e755c6e2bb7672da9c84f0b7c59bef44ddee782c347b8f4a2270b"
+    },
     {
       "source": "ifoa-actuarial-tabpfn",
       "topic": "Research",
@@ -370,5 +407,5 @@
       "id": "5378f5f0f8c4758af3456387257a7d2a955150f080701b41cf0e9208b54c3a7e"
     }
   ],
-  "search_file": "search-713b159285748f0716a2e00b2a16dd77b012b4ef6c737f9b2863c795c741f010.json"
+  "search_file": "search-6a0ba2a384e3ad37ea2da9155f64afb4e3463d60b49dd0fd804b1ff03421294b.json"
 }

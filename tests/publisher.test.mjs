@@ -328,7 +328,10 @@ function checkBrief(pinnedDocs) {
   const proposal = paths[0];
   const proposalBytes = readFileSync(proposal);
   const proposalHref = "../contributions/" + targets[0];
-  const titled = (text) => text.replace(`](${proposalHref})`, `]( ${proposalHref} "Full English proposal" )`);
+  const titled = (text) => text
+    .replace(/\]\((https:\/\/[^)]+)\)/, ']( <$1> "Original source" )')
+    .replace(/\]\((https:\/\/[^)]+)\)/, ']( $1 "Original source" )')
+    .replace(`](${proposalHref})`, `]( ${proposalHref} "Full English proposal" )`);
   writeFileSync(fragment, titled(originalFragment));
   writeFileSync(brief, titled(original));
   const titledBefore = files(docs, true);
@@ -338,6 +341,12 @@ function checkBrief(pinnedDocs) {
   rmSync(proposal);
   reject(/Missing editorial brief link target: .*two-stage-tabpfn\.html/, "titled link target");
   writeFileSync(proposal, proposalBytes);
+  const orphan = originalFragment.replace(/https:\/\/[^)]+/, "https://example.org/not-yet-in-updates");
+  writeFileSync(fragment, orphan);
+  reject(/Proposal needs a matching Updates entry: .*two-stage-tabpfn\.html/, "proposal without an update");
+  const publicHref = "https://ferryhe.github.io/AI-Actuarial-CaseStudy/contributions/" + targets[0];
+  writeFileSync(fragment, orphan.replace(proposalHref, publicHref + "#evidence"));
+  reject(/Proposal needs a matching Updates entry: .*two-stage-tabpfn\.html/, "absolute proposal without an update");
   writeFileSync(fragment, originalFragment);
 
   writeFileSync(brief, original.replace(begin + "\n", "").replace(end + "\n", ""));
