@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A proposed IAA case study on how settlement status affects the evaluation of hybrid neural networks for motor claims.">
+  <meta name="theme-color" content="#f2f5f6">
+  <title>Predicting Individual Ultimate Claim Amounts with Hybrid Neural Networks and Claim Segmentation: A Benchmark for Microlevel Loss Reserving · Actuarial AI Monitor</title>
+  <link rel="stylesheet" href="../site.css?v=proposal-list">
+</head>
+<body>
+  <a class="skip" href="#hybrid-claims-segmentation">Skip to the draft</a>
+  <header class="topbar">
+    <div class="shell topbar-content">
+      <a href="../" class="brand"><span class="brand-mark" aria-hidden="true">◉</span>Actuarial AI Monitor</a>
+      <nav class="top-links" aria-label="Site navigation">
+        <a href="../">Updates</a>
+        <a href="../sources/">Sources</a>
+        <a href="../radar/">Quarterly Radar</a>
+        <a href="./" aria-current="location">IAA Proposals</a>
+      </nav>
+      <a class="utility" href="https://github.com/ferryhe/AI-Actuarial-CaseStudy">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell contributions" aria-labelledby="title">
+    <header class="intro">
+      <div>
+        <a class="contribution-back" href="./">← Proposed IAA catalog entries</a>
+        <h1 id="title">Predicting Individual Ultimate Claim Amounts with Hybrid Neural Networks and Claim Segmentation: A Benchmark for Microlevel Loss Reserving</h1>
+        <p>Reviewed <time datetime="2026-12-12">December 12, 2026</time></p>
+      </div>
+    </header>
+    <div class="monitor-layout">
+      <article class="panel contribution-draft" id="hybrid-claims-segmentation" aria-labelledby="draft-title">
+        <h2 id="draft-title">IAA-format English draft</h2>
+        <dl class="contribution-fields">
+          <div><dt>Author</dt><dd>Re-Mi Hage, Rabih Badran, Sarah Aramouny</dd></div>
+          <div><dt>Date</dt><dd><time datetime="2026-11-19">2026-11-19</time></dd></div>
+          <div>
+            <dt>Resources</dt>
+            <dd><a href="https://doi.org/10.3390/math14224258">Article (Mathematics, 14, 4258)</a>, <a href="https://www.mdpi.com/2227-7390/14/22/4258">Full text and tables</a></dd>
+          </div>
+          <div><dt>Type</dt><dd>Case Study</dd></div>
+          <div><dt>Level</dt><dd><span aria-hidden="true">🟨🟨⬜</span> Advanced</dd></div>
+          <div><dt>Field</dt><dd>P&amp;C</dd></div>
+          <div><dt>Primary Topics</dt><dd>Individual Claims Reserving, Ultimate Claim Amounts</dd></div>
+          <div><dt>Secondary Topics</dt><dd>LSTM, Feature Selection, Severity Segmentation, Backtesting</dd></div>
+          <div><dt>Language(s)</dt><dd>English</dd></div>
+          <div><dt>Programming Language(s)</dt><dd>Python, R</dd></div>
+          <div>
+            <dt>Methods and/or Models</dt>
+            <dd>A feedforward network processes static claim characteristics and an LSTM processes payments. The authors compare full and Boruta-selected features, investigate severity groups defined by ultimate amounts, and truncate payment histories at December 2019 for a separate backtest.</dd>
+          </div>
+          <div>
+            <dt>Notes</dt>
+            <dd>The simulated motor claims were selected for closure by the end of 2021. Final outcomes were used for training even in the backtest. Aggregate comparisons include training and validation claims. The article is CC BY 4.0. Simulation files are available on request. The models have not been independently rerun.</dd>
+          </div>
+        </dl>
+        <h3>Abstract/Summary</h3>
+        <p class="contribution-abstract">The study shows how claim status changes the interpretation of prediction errors. Among 932 test claims open at the 2019 cutoff, the fixed network with all features reduced mean absolute error from 9,119.6 for payments to date to 7,731.1. Across all 6,495 test claims, that network performed worse than payments to date when applied to every claim. Keeping settled claims at their paid amounts and predicting only open claims reversed the ranking. The design supports a retrospective comparison of ultimate amounts. It leaves performance on future accident years and the adequacy of operational reserves unresolved.</p>
+        <h3 id="evidence">Evidence and limitations</h3>
+        <p><strong>Population and design.</strong> Sections 2.7 and 3.1 describe 51,708 closed claims, of which 48,942 had payments and entered modelling. The random claim split was 34,259 / 7,341 / 7,342, stratified by ultimate quintile with seed 42. Fitting the clustering threshold on training claims still leaves assignment to a severity group dependent on the ultimate outcome. The comparison above uses the full portfolio without this assignment.</p>
+        <p><strong>Backtest.</strong> Section 3.5 retains 43,350 reported claims, split 30,384 / 6,471 / 6,495. The fixed network used Adam, batch size 32, up to 100 epochs and patience 10. The tuned alternative searched 20 trials. Each configuration was fitted once. There is no independent time split or uncertainty interval for the difference.</p>
+        <p><strong>Metric check.</strong> Table 5 gives all-test MAE of 1,481.2 for the fixed all-feature network, 1,308.6 for paid to date and 1,109.4 for the settlement override. Lower is better. The open-claim MAE reduction calculated from the table is 15.23%. Open-claim percentage error moved the other way (MAPE 198.3% versus 84.3%). Table 6 compares accident-year MAPE of 2.51% with the override against 16.49% for paid chain ladder without a tail factor. Those totals cover all retained claims. The aggregate result is unsuitable as a test-set improvement claim.</p>
+        <p><strong>Rights and reproduction.</strong> The <a href="https://creativecommons.org/licenses/by/4.0/">article license</a> covers the paper. The data statement directs readers to the corresponding author for the simulation scripts and generated sample. Their reuse terms, the training code license and a licensed checkpoint were not verified. The paper reports a Wang–Wüthrich simulation in R and Python 3.13, TensorFlow 2.21 and Keras 3.15 for modelling. Dependency rights are separate. No weights or external inference API were used in this review.</p>
+        <p><strong>Next check.</strong> Before attempting replication, obtain the exact sample, scripts, environment, splits and reuse terms. Request an evaluation trained only on outcomes available at the valuation date. Keep this as a bibliographic proposal.</p>
+      </article>
+      <aside class="sidebar" aria-label="Editorial recommendation and related material">
+        <section class="side-block contribution-recommendation" aria-labelledby="recommendation-title">
+          <h2 id="recommendation-title">Editorial recommendation</h2>
+          <p><strong>Propose a link to the paper as a separate case study.</strong> The useful lesson for actuaries is to compare like claims at the same valuation date and to state which claims the model actually scores. The IAA entry by Schwab and Schneider also uses a hybrid architecture. This paper has different authors, a different simulation and a distinct experiment on settlement, feature selection and segmentation. No matching DOI, title or experiment was found in the catalogs and PRs checked on December 12.</p>
+          <p><a href="#evidence">Review the evidence and limitations ↓</a></p>
+        </section>
+        <nav class="side-block" aria-labelledby="related-title">
+          <h3 id="related-title">Related material</h3>
+          <a href="https://www.mdpi.com/2227-7390/14/22/4258">Journal article and tables</a>
+          <a href="https://www.mdpi.com/2227-7390/14/22/4258/notes">Article version history</a>
+          <a href="../data/iaa-brief.md">IAA contribution review</a>
+        </nav>
+      </aside>
+    </div>
+  </main>
+  <footer class="shell footer"><span>Actuarial AI Monitor</span><a href="./">Back to proposed entries</a></footer>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A proposed IAA case study on adapting chain ladder for individual claims, with a review of the reported reserve estimates.">
+  <meta name="theme-color" content="#f2f5f6">
+  <title>From Chain-Ladder to Individual Claims Reserving · Actuarial AI Monitor</title>
+  <link rel="stylesheet" href="../site.css?v=proposal-list">
+</head>
+<body>
+  <a class="skip" href="#chain-ladder-individual-claims">Skip to the draft</a>
+  <header class="topbar">
+    <div class="shell topbar-content">
+      <a href="../" class="brand"><span class="brand-mark" aria-hidden="true">◉</span>Actuarial AI Monitor</a>
+      <nav class="top-links" aria-label="Site navigation">
+        <a href="../">Updates</a>
+        <a href="../sources/">Sources</a>
+        <a href="../radar/">Quarterly Radar</a>
+        <a href="./" aria-current="location">IAA Proposals</a>
+      </nav>
+      <a class="utility" href="https://github.com/ferryhe/AI-Actuarial-CaseStudy">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell contributions" aria-labelledby="title">
+    <header class="intro">
+      <div>
+        <a class="contribution-back" href="./">← Proposed IAA catalog entries</a>
+        <h1 id="title">From Chain-Ladder to Individual Claims Reserving</h1>
+        <p>Reviewed <time datetime="2026-12-12">December 12, 2026</time></p>
+      </div>
+    </header>
+    <div class="monitor-layout">
+      <article class="panel contribution-draft" id="chain-ladder-individual-claims" aria-labelledby="draft-title">
+        <h2 id="draft-title">IAA-format English draft</h2>
+        <dl class="contribution-fields">
+          <div><dt>Author</dt><dd>Ronald Richman, Mario V. Wüthrich</dd></div>
+          <div><dt>Date</dt><dd><time datetime="2026-02-17">2026-02-17</time></dd></div>
+          <div>
+            <dt>Resources</dt>
+            <dd><a href="https://doi.org/10.48550/arXiv.2602.15385">Preprint</a>, <a href="https://arxiv.org/html/2602.15385v2">Version 2 including the addendum and results</a>, <a href="https://arxiv.org/abs/2603.11660">Authors’ follow-up</a></dd>
+          </div>
+          <div><dt>Type</dt><dd>Case Study</dd></div>
+          <div><dt>Level</dt><dd><span aria-hidden="true">🟨🟨⬜</span> Advanced</dd></div>
+          <div><dt>Field</dt><dd>P&amp;C</dd></div>
+          <div><dt>Primary Topics</dt><dd>Individual Claims Reserving, Chain Ladder</dd></div>
+          <div><dt>Secondary Topics</dt><dd>Feedforward Neural Networks, Bias Correction, Reported Claims</dd></div>
+          <div><dt>Language(s)</dt><dd>English</dd></div>
+          <div><dt>Programming Language(s)</dt><dd>–</dd></div>
+          <div>
+            <dt>Methods and/or Models</dt>
+            <dd>The authors adapt a direct projection to ultimate claims from the chain-ladder literature. Separate networks learn projections at each development age, using estimates from later ages when ultimate outcomes are unavailable. They adjust fitted means to control bias and average ten fits.</dd>
+          </div>
+          <div>
+            <dt>Notes</dt>
+            <dd>This preprint covers two historical portfolios. Comparisons are restricted to reported claims. Some printed totals and signed errors do not reconcile. Study-specific code, implementation language, claim files and trained weights were not verified. No independent model fit was performed.</dd>
+          </div>
+        </dl>
+        <h3>Abstract/Summary</h3>
+        <p class="contribution-abstract">Instead of predicting every future change in a claim’s status, the method uses its current information to estimate its ultimate amount directly. The authors reconstruct past valuations for accident and non-motor liability insurance. In both examples, the network’s aggregate estimate was closer to the observed outstanding amount than the chain-ladder estimate for reported claims. Results varied by accident year. For example, the network increased individual prediction error in the second accident year of both portfolios. The study illustrates how a familiar reserving method can incorporate claim characteristics while retaining a benchmark for bias checks.</p>
+        <h3 id="evidence">Evidence and limitations</h3>
+        <p><strong>Evidence and design.</strong> Sections 4.1–4.2 describe 66,639 reported accident claims and 21,991 reported liability claims in two fully observed five-by-five development squares. The main fits use the upper triangles. The lower triangles provide retrospective outcomes. Table 7 deliberately uses future outcomes for a diagnostic fit and is excluded from the main comparison. The baseline is chain ladder for reported but not settled claims (RBNS). Mack’s combined RBNS and incurred-but-not-reported estimate has a different target.</p>
+        <p><strong>Training.</strong> Four age-specific networks per portfolio use hidden widths 20, 15 and 10. Table 4 specifies mean squared error, Adam at 0.001, batches of 4,096, a 1,000-epoch budget, early stopping, a 9:1 learning-validation split and ten initializations. The method matches the fitted mean to the observed or estimated response mean at each step. This correction does not establish calibration on a new portfolio.</p>
+        <p><strong>Arithmetic audit.</strong> Forecast minus observed, in paper units. In Table 6, 19,437 minus 19,735 gives −298 and 18,959 minus 19,735 gives −776. The printed errors are −296 and −774 and Table 5 uses 19,733. In Table 8, 9,505 minus 11,494 gives −1,989, while the printed neural error is −1,894. The RBNS baseline gives 8,602 minus 11,494 = −2,892. These discrepancies do not change the aggregate ordering. Avoid quoting exact gains until reconciled. For accident year 2, individual RMSE goes from 1.499 to 2.575 in accident insurance and from 2.717 to 4.483 in liability insurance. Smaller values are better.</p>
+        <p><strong>Limits and rights.</strong> Two old cohorts of accident years offer limited evidence on changing portfolios, large losses and propagation of estimation bias. No interval for the difference between methods was established. The <a href="https://creativecommons.org/licenses/by/4.0/">preprint license</a> does not establish permission for the two underlying portfolios. No study-specific source license, data terms, model weights license, dependency lockfile or seed list was verified. The review checked the published tables only.</p>
+        <p><strong>Next check.</strong> Reconcile Tables 5, 6 and 8 against unrounded outputs or an author correction. Check for a public implementation and data permissions before suggesting a runnable example.</p>
+      </article>
+      <aside class="sidebar" aria-label="Editorial recommendation and related material">
+        <section class="side-block contribution-recommendation" aria-labelledby="recommendation-title">
+          <h2 id="recommendation-title">Editorial recommendation</h2>
+          <p><strong>Propose a methods reference with a qualification on the figures.</strong> The v2 addendum credits the earlier grossing-up result to Lorenz and Schmidt. The contribution here is its application to individual claims and recursive learning. The March follow-up develops the same question and is linked as context. The IAA comparison found separate work on aggregate chain-ladder tuning, reinforcement learning and transactional inputs. None of those entries covers this paper.</p>
+          <p><a href="#evidence">Review the evidence and limitations ↓</a></p>
+        </section>
+        <nav class="side-block" aria-labelledby="related-title">
+          <h3 id="related-title">Related material</h3>
+          <a href="https://arxiv.org/abs/2602.15385">Preprint and version history</a>
+          <a href="https://arxiv.org/html/2602.15385v2">Full text and tables</a>
+          <a href="../data/iaa-brief.md">IAA contribution review</a>
+        </nav>
+      </aside>
+    </div>
+  </main>
+  <footer class="shell footer"><span>Actuarial AI Monitor</span><a href="./">Back to proposed entries</a></footer>
+</body>
+</html>
