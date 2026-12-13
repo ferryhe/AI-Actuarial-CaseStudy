@@ -74,7 +74,7 @@ Run `npm run test:browser -- --channel chrome` if Chrome is already installed. T
 | `pr40` | [Issue #20 rendered README walkthrough, clean public preview and scope review](https://github.com/ferryhe/AI-Actuarial-CaseStudy/pull/40). |
 | `snapshot-parity` | Aggregate Windows and Ubuntu replay of the explicit build candidate, summarized below. |
 
-`npm run check:inventory` validates the inventory structure and allows pending items. `npm run check:inventory -- --complete` passes when all 52 historical acceptance IDs have passing evidence for their required parts. The final Epic cutover requires its own verification.
+`npm run check:inventory` validates the inventory structure and allows pending items. `npm run check:inventory -- --complete` passes when all 52 historical acceptance IDs have passing evidence for their required parts. The final cutover verification is recorded below.
 
 ## Local build verification for Issue 11
 
@@ -155,3 +155,11 @@ The daily runner passed all nine collection and discovery exit-code combinations
 On each platform, two full builds from the same inputs produced byte-identical copies of 58 files with 23 events and matched the Python reference. Each frozen Python reference resumed collection on a separate copy of the candidate-written SQLite journal. Both preserved the previous runs and signals, appended one run and recorded one new source link. The test restored all 59 original static files byte for byte.
 
 The clean public preview passed in Chromium using only the public checkout. The editorial check reported 27 files and zero stale, and the complete inventory verified all 52 historical IDs. All cutover and recovery tests used disposable copies.
+
+## Reviewed cutover and rollback acceptance
+
+[PR #43](https://github.com/ferryhe/AI-Actuarial-CaseStudy/pull/43) was reviewed and merged. GitHub Pages [deployed](https://github.com/ferryhe/AI-Actuarial-CaseStudy/actions/runs/49046300664/job/150864457065) `ac6d8641f7d437a76837bd722d8c62b6c7c2b125`. Browser verification passed for [Updates](https://ferryhe.github.io/AI-Actuarial-CaseStudy/?range=all#updates), [Sources](https://ferryhe.github.io/AI-Actuarial-CaseStudy/sources/), [Quarterly Radar](https://ferryhe.github.io/AI-Actuarial-CaseStudy/radar/) and [IAA Proposals](https://ferryhe.github.io/AI-Actuarial-CaseStudy/contributions/) under the project subpath, including the sample search, proposal return links and selected quarterly archives.
+
+The complete inventory verified all 52 historical acceptance IDs, and the public editorial check reported 27 files and zero stale. Windows and Ubuntu each passed 53 maintainer tests on the frozen candidate pair. Two isolated builds from the same inputs matched byte for byte. The Windows daily dry run covered all nine exit combinations and left the public snapshot unchanged. The 23-event and quarterly counts above describe the specified historical fixtures, not a current site total.
+
+In disposable rollback rehearsals, all 59 prior static files were restored byte for byte. The prior collector continued on a copy of the candidate-written journal, preserving its prior history and adding a run and source link. The reviewed local activation covered 16 files. The prior public deployment was `640d0ac1e35444c9e0eae0b5bfbb8f1b043913ac`. [Issue #23 deployment and rollback record](https://github.com/ferryhe/AI-Actuarial-CaseStudy/issues/23#issuecomment-7662921471)
