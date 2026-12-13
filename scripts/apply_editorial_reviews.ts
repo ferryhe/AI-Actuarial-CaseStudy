@@ -60,17 +60,32 @@ function markedBlock(text: string, path: string) {
   return { start: begin.index, end: end.index + end[0].length, afterBegin: begin.index + begin[0].length };
 }
 
-function expectedBrief(path: string, fragmentPath: string): Buffer {
+function expectedBrief(path: string, fragmentPath: string, updateUrls: ReadonlySet<string>): Buffer {
   const fragment = normalizeNewlines(readText(fragmentPath)).replace(/\n$/, "");
   const approved = markedBlock(fragment, fragmentPath);
   if (!approved || approved.start !== 0 || approved.end !== fragment.length) {
     throw new Error(`Expected one approved editorial review block: ${fragmentPath}`);
   }
-  // Check the destination path independently of Markdown titles and anchors.
-  for (const [, href] of fragment.matchAll(/\]\(\s*<?(\.\.\/contributions\/[^\s#>)]+)(?=[\s#>)])/g)) {
-    const target = join(dirname(path), href!);
-    if (!statSync(target, { throwIfNoEntry: false })?.isFile()) {
-      throw new Error(`Missing editorial brief link target: ${target}`);
+  // Resolve relative and absolute Monitor links to the same file, ignoring titles and anchors.
+  const publicBrief = "https://ferryhe.github.io/AI-Actuarial-CaseStudy/data/iaa-brief.md";
+  const contributionRoot = new URL("../contributions/", publicBrief);
+  for (const line of fragment.split("\n")) {
+    const links = Array.from(line.matchAll(/\]\(\s*(?:<([^>]+)>|([^\s)]+))/g), (match) => match[1] ?? match[2]!);
+    for (const link of links) {
+      const destination = URL.parse(link, publicBrief);
+      if (!destination?.href.startsWith(contributionRoot.href)) continue;
+      const href = "../contributions/" + destination.pathname.slice(contributionRoot.pathname.length);
+      const target = join(dirname(path), href);
+      if (!statSync(target, { throwIfNoEntry: false })?.isFile()) {
+        throw new Error(`Missing editorial brief link target: ${target}`);
+      }
+      if (href.endsWith(".html")) {
+        // Proposal rows link the original resource first. Dated Markdown archives are separate.
+        const url = links[0];
+        if (!url || !updateUrls.has(url)) {
+          throw new Error("Proposal needs a matching Updates entry: " + href + " — " + (url ?? "missing source"));
+        }
+      }
     }
   }
 
@@ -292,7 +307,8 @@ function build(docs: string, check: boolean) {
   const combined = [...reviewed.values(), ...feed.events.filter(({ url }) => !reviewed.has(url))];
   combined.sort((left, right) => left.observed_on > right.observed_on ? -1
     : left.observed_on < right.observed_on ? 1 : 0);
-  if (new Set(combined.map(({ url }) => url)).size !== combined.length) throw new Error("Duplicate update URL");
+  const updateUrls = new Set(combined.map(({ url }) => url));
+  if (updateUrls.size !== combined.length) throw new Error("Duplicate update URL");
 
   const files = new Map<string, string | Buffer>();
   const search: Record<string, string> = {};
@@ -311,7 +327,7 @@ function build(docs: string, check: boolean) {
   files.set(feedPath, encodeEditorialJson(feed));
   files.set(indexPath, encodeEditorialJson(index));
   const brief = join(data, "iaa-brief.md");
-  files.set(brief, expectedBrief(brief, join(contributions, "approved-brief.md")));
+  files.set(brief, expectedBrief(brief, join(contributions, "approved-brief.md"), updateUrls));
   return { files, feed, index };
 }
 

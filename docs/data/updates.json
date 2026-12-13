@@ -1,7 +1,16 @@
 {
   "schema_version": 1,
   "timezone": "America/New_York",
-  "last_run": null,
+  "last_run": {
+    "started_at": "2026-12-13T04:07:59.232000+00:00",
+    "checked": 25,
+    "succeeded": 25
+  },
+  "last_attempt": {
+    "started_at": "2026-12-13T04:07:59.232000+00:00",
+    "checked": 25,
+    "succeeded": 25
+  },
   "sources": [
     {
       "id": "iaa-case-studies",
@@ -246,6 +255,24 @@
       "topic": "Education",
       "summary": "Australian Actuaries Institute articles and practice resources on AI and data science.",
       "country": "AU"
+    },
+    {
+      "id": "mdpi-mathematics",
+      "name": "Mathematics (MDPI)",
+      "kind": "web",
+      "url": "https://www.mdpi.com/journal/mathematics",
+      "region": "Global",
+      "topic": "Research",
+      "summary": "Selected peer-reviewed articles on actuarial methods and machine learning from the journal Mathematics."
+    },
+    {
+      "id": "arxiv",
+      "name": "arXiv",
+      "kind": "web",
+      "url": "https://arxiv.org/",
+      "region": "Global",
+      "topic": "Research",
+      "summary": "Selected preprints on actuarial methods and AI. Check the version history for revisions, follow-up papers and published results."
     }
   ],
   "topics": [
@@ -256,6 +283,26 @@
     "Education"
   ],
   "events": [
+    {
+      "source": "mdpi-mathematics",
+      "title": "Predicting Individual Ultimate Claim Amounts with Hybrid Neural Networks and Claim Segmentation: A Benchmark for Microlevel Loss Reserving",
+      "url": "https://www.mdpi.com/2227-7390/14/22/4258",
+      "observed_on": "2026-12-12",
+      "published_on": "2026-11-19",
+      "topic": "Research",
+      "kind": "Editorial research review",
+      "summary": "In a simulated motor portfolio, the comparison between two approaches to individual claims reserving depended on which claims the model scored. The hybrid network reduced mean absolute error for open claims compared with payments to date. Applying it to all test claims reversed the result. The study used final outcomes in training, which limits what the backtest says about future valuations."
+    },
+    {
+      "source": "arxiv",
+      "title": "From Chain-Ladder to Individual Claims Reserving",
+      "url": "https://arxiv.org/abs/2602.15385",
+      "observed_on": "2026-12-12",
+      "published_on": "2026-02-17",
+      "topic": "Research",
+      "kind": "Editorial research review",
+      "summary": "Richman and Wüthrich adapt chain ladder to estimate ultimate amounts for reported claims. In two historical portfolios, neural networks came closer to the observed aggregate outstanding amounts than chain ladder did. Individual errors varied by accident year. Several printed errors do not reconcile with the totals, so the size of the improvement remains uncertain."
+    },
     {
       "source": "ifoa-actuarial-tabpfn",
       "title": "IFoA November benchmark separates fine-tuning gains from actuarial baseline performance",
@@ -484,6 +531,7 @@
   ],
   "quarters": {
     "2026-Q4": [
+      "https://www.mdpi.com/2227-7390/14/22/4258",
       "https://github.com/IFoA-ADSWP/tabular-foundation-model/blob/2b2bf573e65faea7bf6b930e84192762b4d6b29f/docs/experiments/zero-inflation/ZERO_INFLATION_HURDLE_RESULT.md",
       "https://github.com/IFoA-ADSWP/tabular-foundation-model",
       "https://github.com/Society-of-actuaries-research-institute/ML281-AI-and-Individual-Life-Insurance-Challenge",
@@ -498,6 +546,9 @@
     ],
     "2026-Q2": [
       "https://actuary.eu/iaa-ai-task-force-github-repositories-on-case-studies-and-tools"
+    ],
+    "2026-Q1": [
+      "https://arxiv.org/abs/2602.15385"
     ]
   }
 }

@@ -226,11 +226,28 @@
       "region": "Asia-Pacific",
       "topic": "Education",
       "country": "AU"
+    },
+    {
+      "id": "mdpi-mathematics",
+      "name": "Mathematics (MDPI)",
+      "kind": "web",
+      "url": "https://www.mdpi.com/journal/mathematics",
+      "region": "Global",
+      "topic": "Research"
+    },
+    {
+      "id": "arxiv",
+      "name": "arXiv",
+      "kind": "web",
+      "url": "https://arxiv.org/",
+      "region": "Global",
+      "topic": "Research"
     }
   ],
   "quarters": [
     "2026-Q4",
     "2026-Q3",
-    "2026-Q2"
+    "2026-Q2",
+    "2026-Q1"
   ]
 }

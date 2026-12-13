@@ -1,0 +1,12 @@
+[
+  {
+    "source": "arxiv",
+    "title": "From Chain-Ladder to Individual Claims Reserving",
+    "url": "https://arxiv.org/abs/2602.15385",
+    "observed_on": "2026-12-12",
+    "published_on": "2026-02-17",
+    "topic": "Research",
+    "kind": "Editorial research review",
+    "summary": "Richman and Wüthrich adapt chain ladder to estimate ultimate amounts for reported claims. In two historical portfolios, neural networks came closer to the observed aggregate outstanding amounts than chain ladder did. Individual errors varied by accident year. Several printed errors do not reconcile with the totals, so the size of the improvement remains uncertain."
+  }
+]
