@@ -242,6 +242,15 @@
       "url": "https://arxiv.org/",
       "region": "Global",
       "topic": "Research"
+    },
+    {
+      "id": "pricing-near-miss-events",
+      "name": "Kangcheng Mei and Yile Wang",
+      "kind": "github",
+      "url": "https://github.com/KarlHeinrich-jpg/pricing-near-miss-events",
+      "region": "Asia-Pacific",
+      "topic": "Research",
+      "country": "CN"
     }
   ],
   "quarters": [

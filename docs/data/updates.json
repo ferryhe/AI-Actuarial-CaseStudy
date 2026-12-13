@@ -2,12 +2,12 @@
   "schema_version": 1,
   "timezone": "America/New_York",
   "last_run": {
-    "started_at": "2026-12-13T04:07:59.232000+00:00",
+    "started_at": "2026-12-13T13:01:48.316000+00:00",
     "checked": 25,
     "succeeded": 25
   },
   "last_attempt": {
-    "started_at": "2026-12-13T04:07:59.232000+00:00",
+    "started_at": "2026-12-13T13:01:48.316000+00:00",
     "checked": 25,
     "succeeded": 25
   },
@@ -273,6 +273,16 @@
       "region": "Global",
       "topic": "Research",
       "summary": "Selected preprints on actuarial methods and AI. Check the version history for revisions, follow-up papers and published results."
+    },
+    {
+      "id": "pricing-near-miss-events",
+      "name": "Kangcheng Mei and Yile Wang",
+      "kind": "github",
+      "url": "https://github.com/KarlHeinrich-jpg/pricing-near-miss-events",
+      "region": "Asia-Pacific",
+      "topic": "Research",
+      "summary": "Researchers at Beijing Technology and Business University share Python code, a manuscript and results on near-miss events, motor insurance pricing and fairness.",
+      "country": "CN"
     }
   ],
   "topics": [
@@ -283,6 +293,15 @@
     "Education"
   ],
   "events": [
+    {
+      "source": "pricing-near-miss-events",
+      "title": "Pricing Near-Miss Events: Actuarial Value, Behavioural Content, and Fairness in Usage-Based Insurance",
+      "url": "https://github.com/KarlHeinrich-jpg/pricing-near-miss-events/tree/22cc3fb944404f1b7fce01c652269ddadf4bdba9",
+      "observed_on": "2026-12-13",
+      "topic": "Research",
+      "kind": "Editorial research review",
+      "summary": "Mei and Wang study whether hard braking, acceleration and sharp turns help predict motor claims. On 100,000 synthetic Canadian policies, adding their near-miss index to a Poisson model with traditional factors and driving context raised test Gini from 0.537 to 0.565. On 1,177 real French policies, the available driving scores did not improve cross-validated AUC. Those scores could not reproduce the full index. The authors report submitting the manuscript. Journal publication remains unconfirmed."
+    },
     {
       "source": "mdpi-mathematics",
       "title": "Predicting Individual Ultimate Claim Amounts with Hybrid Neural Networks and Claim Segmentation: A Benchmark for Microlevel Loss Reserving",
@@ -531,6 +550,7 @@
   ],
   "quarters": {
     "2026-Q4": [
+      "https://github.com/KarlHeinrich-jpg/pricing-near-miss-events/tree/22cc3fb944404f1b7fce01c652269ddadf4bdba9",
       "https://www.mdpi.com/2227-7390/14/22/4258",
       "https://github.com/IFoA-ADSWP/tabular-foundation-model/blob/2b2bf573e65faea7bf6b930e84192762b4d6b29f/docs/experiments/zero-inflation/ZERO_INFLATION_HURDLE_RESULT.md",
       "https://github.com/IFoA-ADSWP/tabular-foundation-model",

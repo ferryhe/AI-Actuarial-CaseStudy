@@ -262,6 +262,16 @@
       "region": "Global",
       "topic": "Research",
       "summary": "Selected preprints on actuarial methods and AI. Check the version history for revisions, follow-up papers and published results."
+    },
+    {
+      "id": "pricing-near-miss-events",
+      "name": "Kangcheng Mei and Yile Wang",
+      "kind": "github",
+      "url": "https://github.com/KarlHeinrich-jpg/pricing-near-miss-events",
+      "region": "Asia-Pacific",
+      "topic": "Research",
+      "summary": "Researchers at Beijing Technology and Business University share Python code, a manuscript and results on near-miss events, motor insurance pricing and fairness.",
+      "country": "CN"
     }
   ],
   "topics": [
