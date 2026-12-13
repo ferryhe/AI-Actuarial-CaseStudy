@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A proposed IAA motor insurance case study on the predictive value and fairness of pricing with near-miss driving events.">
+  <meta name="theme-color" content="#f2f5f6">
+  <title>Pricing Near-Miss Events: Actuarial Value, Behavioural Content, and Fairness in Usage-Based Insurance · Actuarial AI Monitor</title>
+  <link rel="stylesheet" href="../site.css?v=proposal-list">
+</head>
+<body>
+  <a class="skip" href="#pricing-near-miss-events">Skip to the draft</a>
+  <header class="topbar">
+    <div class="shell topbar-content">
+      <a href="../" class="brand"><span class="brand-mark" aria-hidden="true">◉</span>Actuarial AI Monitor</a>
+      <nav class="top-links" aria-label="Site navigation">
+        <a href="../">Updates</a>
+        <a href="../sources/">Sources</a>
+        <a href="../radar/">Quarterly Radar</a>
+        <a href="./" aria-current="location">IAA Proposals</a>
+      </nav>
+      <a class="utility" href="https://github.com/ferryhe/AI-Actuarial-CaseStudy">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell contributions" aria-labelledby="title">
+    <header class="intro">
+      <div>
+        <a class="contribution-back" href="./">← Proposed IAA catalog entries</a>
+        <h1 id="title">Pricing Near-Miss Events: Actuarial Value, Behavioural Content, and Fairness in Usage-Based Insurance</h1>
+        <p>Reviewed <time datetime="2026-12-13">December 13, 2026</time></p>
+      </div>
+    </header>
+    <div class="monitor-layout">
+      <article class="panel contribution-draft" id="pricing-near-miss-events" aria-labelledby="draft-title">
+        <h2 id="draft-title">IAA-format English draft</h2>
+        <dl class="contribution-fields">
+          <div><dt>Author</dt><dd>Kangcheng Mei, Yile Wang</dd></div>
+          <div><dt>Date</dt><dd><time datetime="2026-12-13">2026-12-13</time></dd></div>
+          <div>
+            <dt>Resources</dt>
+            <dd><a href="https://github.com/KarlHeinrich-jpg/pricing-near-miss-events/tree/22cc3fb944404f1b7fce01c652269ddadf4bdba9">Research code and manuscript</a></dd>
+          </div>
+          <div><dt>Type</dt><dd>Case Study</dd></div>
+          <div><dt>Level</dt><dd><span aria-hidden="true">🟥🟥🟥</span> Expert</dd></div>
+          <div><dt>Field</dt><dd>P&amp;C</dd></div>
+          <div><dt>Primary Topics</dt><dd>Motor Insurance, Telematics, Ratemaking, Machine Learning</dd></div>
+          <div><dt>Secondary Topics</dt><dd>Fairness, Causal Inference, Generalized Linear Models, Gradient Boosting, Synthetic Data</dd></div>
+          <div><dt>Language(s)</dt><dd>English</dd></div>
+          <div><dt>Programming Language(s)</dt><dd>Python</dd></div>
+          <div>
+            <dt>Methods and/or Models</dt>
+            <dd>A near-miss index is compared with traditional and driving-context features in Poisson frequency models and gradient-boosting benchmarks. The study also explores simulated dynamic pricing, double machine learning and fairness diagnostics. A smaller French dataset provides a directional external check.</dd>
+          </div>
+          <div>
+            <dt>Notes</dt>
+            <dd>The date is the public repository creation date, not a confirmed journal publication date. The manuscript is described by its authors as submitted; peer review, acceptance and DOI are unconfirmed. The main Canadian portfolio is synthetic, the dynamic analysis is simulated, and the small real-data check does not improve cross-validated AUC. Code is MIT-licensed; dataset and manuscript reuse rights require separate checks. Results and code have not been independently reproduced.</dd>
+          </div>
+        </dl>
+        <h3>Abstract/Summary</h3>
+        <p class="contribution-abstract">This research package investigates whether a driving-behaviour near-miss index adds information to motor insurance claim-frequency models, and examines proxy discrimination and simulated pricing responses. On a synthetic Canadian portfolio, the authors report that adding the index to a Poisson model with conventional and driving-context features increases test Gini from 0.537 to 0.565. A small French real-data check does not show improved cross-validated AUC. The findings illustrate a benchmarking and fairness-audit workflow; the synthetic design and observational assumptions limit real-world and causal conclusions.</p>
+        <h3 id="evidence">Evidence and limitations</h3>
+        <p><strong>Driving behaviour.</strong> The authors combine counts of hard braking, rapid acceleration and sharp turns into one index, giving more weight to more intense events. They ask how much this index adds once a model already takes account of traditional rating factors and driving context. Their <a href="https://github.com/KarlHeinrich-jpg/pricing-near-miss-events/blob/22cc3fb944404f1b7fce01c652269ddadf4bdba9/manuscript/sections/03_methods.tex">methods</a> also examine whether driving variables can reveal protected characteristics and how loss ratios vary across groups.</p>
+        <p><strong>Canadian benchmark.</strong> The <a href="https://github.com/KarlHeinrich-jpg/pricing-near-miss-events/blob/22cc3fb944404f1b7fce01c652269ddadf4bdba9/code/01_prepare.py">preparation script</a> splits 100,000 synthetic policies into training, validation and test sets of 70%, 15% and 15%, stratified by claim count. The <a href="https://github.com/KarlHeinrich-jpg/pricing-near-miss-events/blob/22cc3fb944404f1b7fce01c652269ddadf4bdba9/results/tables/table03_frequency_metrics.csv">frequency results</a> show that adding the index raised test Gini from 0.5373 to 0.5654 and lowered Poisson deviance from 0.2410 to 0.2338. The random split leaves performance on future policy years untested.</p>
+        <p><strong>French comparison.</strong> The <a href="https://github.com/KarlHeinrich-jpg/pricing-near-miss-events/blob/22cc3fb944404f1b7fce01c652269ddadf4bdba9/manuscript/sections/02_data.tex">1,177 real policies</a> record whether a claim occurred. The aggregate driving scores lack the detail needed to reconstruct the full index. Adding the available telematics scores to traditional factors moved <a href="https://github.com/KarlHeinrich-jpg/pricing-near-miss-events/blob/22cc3fb944404f1b7fce01c652269ddadf4bdba9/results/tables/table22_external_auc.csv">cross-validated AUC</a> from 0.5727 to 0.5722. This comparison provides no evidence of improved discrimination in that sample.</p>
+        <p><strong>Pricing and fairness.</strong> The authors <a href="https://github.com/KarlHeinrich-jpg/pricing-near-miss-events/blob/22cc3fb944404f1b7fce01c652269ddadf4bdba9/manuscript/sections/05_discussion.tex">describe the limits</a> of the data. The premium changes come from simulations. The study cannot establish how drivers would respond to a real change in premiums or rule out unmeasured factors behind the observed associations.</p>
+        <p><strong>Reproduction and rights.</strong> The repository includes <a href="https://github.com/KarlHeinrich-jpg/pricing-near-miss-events/blob/22cc3fb944404f1b7fce01c652269ddadf4bdba9/requirements.txt">pinned dependencies</a>, scripts and result tables. The Monitor checked the tables without rerunning the models. Before reusing the material, verify the data sources and applicable permissions for each dataset and the manuscript separately from the <a href="https://github.com/KarlHeinrich-jpg/pricing-near-miss-events/blob/22cc3fb944404f1b7fce01c652269ddadf4bdba9/LICENSE.txt">MIT code license</a>.</p>
+      </article>
+      <aside class="sidebar" aria-label="Editorial recommendation and related material">
+        <section class="side-block contribution-recommendation" aria-labelledby="recommendation-title">
+          <h2 id="recommendation-title">Editorial recommendation</h2>
+          <p><strong>Propose the research code and submitted manuscript as a separate P&amp;C case study.</strong> The <a href="https://github.com/IAA-AITF/Actuarial-AI-Case-Studies/blob/e16bf130ef4ae10d7340a8c544dd867571ea2eb5/case-studies/README.md#multi-view-ensemble-learning-for-predictive-analytics-of-telematics-data-using-bayesian-model-averaging">existing entry by Gweon and Li</a> considers how to combine models when only some drivers share telematics data. Mei and Wang examine what individual driving events add to pricing and how the resulting premiums vary across groups.</p>
+          <p>The December 13 review found no matching entry or open proposal in the IAA repositories. Keep the synthetic benchmark and the limits of the French comparison explicit. Check for a journal decision and DOI before citing a publication date.</p>
+          <p><a href="#evidence">Review the evidence and limitations ↓</a></p>
+        </section>
+        <nav class="side-block" aria-labelledby="related-title">
+          <h3 id="related-title">Related material</h3>
+          <a href="https://github.com/KarlHeinrich-jpg/pricing-near-miss-events/tree/22cc3fb944404f1b7fce01c652269ddadf4bdba9">Research code and manuscript</a>
+          <a href="../?range=all&amp;q=Pricing+Near-Miss+Events#updates">View this study in Updates</a>
+          <a href="../data/iaa-brief.md">IAA contribution review</a>
+        </nav>
+      </aside>
+    </div>
+  </main>
+  <footer class="shell footer"><span>Actuarial AI Monitor</span><a href="./">Back to proposed entries</a></footer>
+</body>
+</html>
