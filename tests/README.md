@@ -145,3 +145,13 @@ The two commands produced the same ordered rows in all four SQLite tables, sourc
 A source failure preserved its prior success. A database failure rolled back the attempt. On exit 0 or 1, `run` invoked the existing builder once after the SQLite lock was released and returned the collection code when the build succeeded. On exit 2, it skipped the build. Collection alone and the all-failed run left the fixture site byte-identical.
 
 The existing local regression suites passed, and the public inventory confirmed complete evidence for all 52 historical acceptance IDs. This is an offline rehearsal for the local collector. Scheduling, production cutover and deployment verification are later stages.
+
+## Offline compatibility cutover rehearsal
+
+On Windows and Ubuntu with Node.js 22.18.0, separate temporary copies replayed the existing `collect`, `run`, `build`, `status`, `review`, discovery and daily commands against the same public revision `640d0ac1e35444c9e0eae0b5bfbb8f1b043913ac`. The fixtures fixed the clock and allowed only prearranged responses. The commands matched the reference exit codes, output and SQLite records for the paired cases.
+
+The daily runner passed all nine collection and discovery exit-code combinations. Each command ran once, discovery still ran after a collection failure, and two runs appended to the existing UTF-8 log without changing the site. A local stand-in captured the Windows task name, local time and quoted paths. Ubuntu returned the expected unsupported-platform error.
+
+On each platform, two full builds from the same inputs produced byte-identical copies of 58 files with 23 events and matched the Python reference. Each frozen Python reference resumed collection on a separate copy of the candidate-written SQLite journal. Both preserved the previous runs and signals, appended one run and recorded one new source link. The test restored all 59 original static files byte for byte.
+
+The clean public preview passed in Chromium using only the public checkout. The editorial check reported 27 files and zero stale, and the complete inventory verified all 52 historical IDs. All cutover and recovery tests used disposable copies.
