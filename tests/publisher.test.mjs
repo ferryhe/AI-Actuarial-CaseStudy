@@ -7,6 +7,7 @@ import { delimiter, dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const revision = "8a366bacd61673a6503f5efdddc5d7e2c0ed7c0b";
+const fragmentRevision = "126032494aedda870b05276e55c720143be2db51";
 const previousRevision = "2c2546c05f0ff4e9798a82ea991681a468bb7142";
 const editorialScript = "scripts/apply_editorial_reviews.py";
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -383,7 +384,9 @@ try {
   ], { input: archive });
   const pinnedDocs = join(legacy, "docs");
   const candidateDocs = join(candidate, "docs");
-  cpSync(join(root, "docs", fragmentPath), join(pinnedDocs, fragmentPath));
+  // The legacy snapshot predates the standalone fragment. Use its original four links.
+  writeFileSync(join(pinnedDocs, fragmentPath), execFileSync("git",
+    ["show", `${fragmentRevision}:docs/contributions/approved-brief.md`], { cwd: root }));
   cpSync(pinnedDocs, candidateDocs, { recursive: true });
   mkdirSync(dirname(command), { recursive: true });
   cpSync(join(root, editorialScript), command);
@@ -410,6 +413,8 @@ try {
 
   checkRadar(pinnedDocs);
   checkBrief(pinnedDocs);
+  const current = newRun(["--docs", join(root, "docs"), "--check"]);
+  assert.equal(current.status, 0, current.stderr || current.stdout);
 
   succeeds(oldRun(["--check"]), cleanCheck);
   succeeds(newRun(["--check"]), "Editorial snapshot: 27 files checked; 0 stale");
