@@ -2,12 +2,12 @@
   "schema_version": 1,
   "timezone": "America/New_York",
   "last_run": {
-    "started_at": "2026-12-13T04:07:59.232000+00:00",
+    "started_at": "2026-12-13T13:01:48.316000+00:00",
     "checked": 25,
     "succeeded": 25
   },
   "last_attempt": {
-    "started_at": "2026-12-13T04:07:59.232000+00:00",
+    "started_at": "2026-12-13T13:01:48.316000+00:00",
     "checked": 25,
     "succeeded": 25
   },
@@ -253,9 +253,24 @@
       "url": "https://arxiv.org/",
       "region": "Global",
       "topic": "Research"
+    },
+    {
+      "id": "pricing-near-miss-events",
+      "name": "Kangcheng Mei and Yile Wang",
+      "kind": "github",
+      "url": "https://github.com/KarlHeinrich-jpg/pricing-near-miss-events",
+      "region": "Asia-Pacific",
+      "topic": "Research",
+      "country": "CN"
     }
   ],
   "events": [
+    {
+      "source": "pricing-near-miss-events",
+      "topic": "Research",
+      "observed_on": "2026-12-13",
+      "id": "0439235ad4859297a0d37792165f46437733c4abdbacf1951ded8677ccece573"
+    },
     {
       "source": "mdpi-mathematics",
       "topic": "Research",
@@ -407,5 +422,5 @@
       "id": "5378f5f0f8c4758af3456387257a7d2a955150f080701b41cf0e9208b54c3a7e"
     }
   ],
-  "search_file": "search-6a0ba2a384e3ad37ea2da9155f64afb4e3463d60b49dd0fd804b1ff03421294b.json"
+  "search_file": "search-c15a695c4258cd89cee828c6a11e146e22462a7a1658b6d5246ebd2eb2df9983.json"
 }

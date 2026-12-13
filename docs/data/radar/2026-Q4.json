@@ -1,5 +1,14 @@
 [
   {
+    "source": "pricing-near-miss-events",
+    "title": "Pricing Near-Miss Events: Actuarial Value, Behavioural Content, and Fairness in Usage-Based Insurance",
+    "url": "https://github.com/KarlHeinrich-jpg/pricing-near-miss-events/tree/22cc3fb944404f1b7fce01c652269ddadf4bdba9",
+    "observed_on": "2026-12-13",
+    "topic": "Research",
+    "kind": "Editorial research review",
+    "summary": "Mei and Wang study whether hard braking, acceleration and sharp turns help predict motor claims. On 100,000 synthetic Canadian policies, adding their near-miss index to a Poisson model with traditional factors and driving context raised test Gini from 0.537 to 0.565. On 1,177 real French policies, the available driving scores did not improve cross-validated AUC. Those scores could not reproduce the full index. The authors report submitting the manuscript. Journal publication remains unconfirmed."
+  },
+  {
     "source": "mdpi-mathematics",
     "title": "Predicting Individual Ultimate Claim Amounts with Hybrid Neural Networks and Claim Segmentation: A Benchmark for Microlevel Loss Reserving",
     "url": "https://www.mdpi.com/2227-7390/14/22/4258",
