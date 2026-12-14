@@ -7,5 +7,5 @@
     "noEmit": false,
     "allowImportingTsExtensions": false
   },
-  "include": ["site.ts", "globe.ts", "contracts/v1.ts"]
+  "include": ["site.ts", "theme.ts", "globe.ts", "contracts/v1.ts"]
 }

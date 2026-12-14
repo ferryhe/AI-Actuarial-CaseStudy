@@ -16,7 +16,7 @@ try {
   execFileSync(process.execPath, [compiler, "-p", "tsconfig.browser.json", "--outDir", scratch], {
     cwd: root, stdio: "inherit",
   });
-  for (const file of ["site.js", "globe.js", "contracts/v1.js"]) {
+  for (const file of ["site.js", "theme.js", "globe.js", "contracts/v1.js"]) {
     const built = join(scratch, file);
     const published = join(root, "docs", file);
     if (args.length) {
