@@ -286,6 +286,13 @@ def check_updates(browser, base, docs, index, legacy):
         }
         page.keyboard.press("Tab")
         expect(page.get_by_role("link", name="Skip to results")).to_be_focused()
+        if not legacy:
+            expect(page.get_by_role("link", name="Open AI Climate Monitor")).to_have_attribute(
+                "href", "https://ferryhe.github.io/AI-climate-monitor/")
+            page.get_by_role("button", name="Switch to dark mode").click()
+            expect(page.locator("#ocean stop").first).to_have_css("stop-color", "rgb(40, 81, 106)")
+            page.get_by_role("button", name="Switch to light mode").click()
+            expect(page.locator("#ocean stop").first).to_have_css("stop-color", "rgb(244, 252, 255)")
 
         start = len(requests)
         page.get_by_role("button", name="Next", exact=True).press("Enter")
@@ -407,7 +414,7 @@ def check_standalone(browser, base, docs):
                 page.get_by_role("button", name="Next", exact=True).click()
             check_cards(page, [source["url"] for source in catalog[number * 12:(number + 1) * 12]])
         check_json_requests(requests, ["data/sources.json"])
-        assert requests_for(requests, ".js") in (["site.js"], ["site.js", "contracts/v1.js"])
+        assert [js for js in requests_for(requests, ".js") if js != "theme.js"] in (["site.js"], ["site.js", "contracts/v1.js"])
 
         for query, field, value, source_id in [
             ("q=IFoA+Tabular", "#search", "IFoA Tabular", "ifoa-actuarial-tabpfn"),
@@ -453,7 +460,7 @@ def check_standalone(browser, base, docs):
                     download_link.click()
                 assert downloaded.value.path().read_bytes() == (docs / markdown).read_bytes()
         check_json_requests(requests, ["data/radar/index.json", "data/radar/2026-Q4.json", "data/radar/2026-Q3.json", "data/radar/2026-Q2.json"])
-        assert requests_for(requests, ".js") in (["site.js"], ["site.js", "contracts/v1.js"])
+        assert [js for js in requests_for(requests, ".js") if js != "theme.js"] in (["site.js"], ["site.js", "contracts/v1.js"])
 
         start = len(requests)
         page.goto(base + "?view=radar&period=2026-Q2#updates")

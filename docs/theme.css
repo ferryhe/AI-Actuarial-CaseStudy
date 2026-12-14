@@ -1,0 +1,122 @@
+/* Keep the controls and globe scale consistent across the two monitors. */
+:root {
+  --paper: #f1f5f6;
+  --card: #fff;
+  --field: #f8fafb;
+  --edge: #b7cdd1;
+  --land-0: #e0ebe5;
+  --land-1: #a0dfc2;
+  --land-2: #45b798;
+  --land-3: #0b806b;
+  --sea-light: #f4fcff;
+  --sea-deep: #bddfe7;
+  --coast: #719b99;
+  --grid: #6397a4;
+  --selected: #044f45;
+  --selection: #d6f5da;
+  --dot: white;
+  --active-dot: #fff;
+  --dot-ring: #125143;
+  --sky: #e4f4f5;
+  --horizon: #fcfefe;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0c181f;
+  --card: #14262f;
+  --field: #0f2029;
+  --edge: #55737e;
+  --ink: #e7f3f3;
+  --muted: #b2c8d0;
+  --line: #344e59;
+  --accent: #79dfbe;
+  --soft: #1e403c;
+  --land-0: #38545e;
+  --land-1: #307e76;
+  --land-2: #4db699;
+  --land-3: #a1eec5;
+  --sea-light: #28516a;
+  --sea-deep: #102c40;
+  --coast: #759da3;
+  --grid: #92bccb;
+  --selected: #ffcf72;
+  --selection: #174b42;
+  --dot: #e9fff5;
+  --active-dot: var(--selected);
+  --dot-ring: #143c36;
+  --sky: #214457;
+  --horizon: #10212c;
+}
+[data-theme="dark"] :focus-visible { outline-color: #82e2cc; }
+::placeholder { color: var(--muted); opacity: 1; }
+.skip { background: var(--card); }
+.monitor-actions, .monitor-link, #theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.monitor-actions { flex: none; }
+.monitor-link, #theme-toggle {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.monitor-link {
+  white-space: nowrap;
+  font-size: .875rem;
+  font-weight: 650;
+  padding: 0 12px;
+  background: var(--soft);
+  color: var(--accent);
+  text-decoration: none;
+  border-color: transparent;
+}
+#theme-toggle { width: 40px; padding: 0; color: var(--ink); background: var(--card); }
+#theme-toggle:hover, .monitor-link:hover { border-color: var(--accent); background: var(--soft); text-decoration: none; }
+#theme-toggle .sun, [data-theme="dark"] #theme-toggle .moon { display: none; }
+[data-theme="dark"] #theme-toggle .sun { display: block; color: #ffcf72; }
+@media (max-width: 550px) {
+  .brand { min-width: 0; white-space: normal; font-size: clamp(1rem, 4.6vw, 1.25rem); line-height: 1.12; gap: 6px; }
+  .brand svg, .brand-mark { width: 30px; height: 30px; flex: none; }
+  .monitor-suffix { display: none; }
+  .monitor-actions { gap: 5px; }
+  .monitor-link { font-size: .8125rem; padding: 0 7px; gap: 3px; }
+}
+
+/* Changing SVG presentation values leaves the projection, zoom and filters intact. */
+.coverage, .coverage-header, .map-footer {
+  color: var(--ink);
+  background: var(--card);
+  border-color: var(--line);
+}
+.coverage-header p, .map-footer { color: var(--muted); }
+.map-legend > span:first-child, .map-error { color: var(--ink); }
+.swatch { border-color: var(--coast); }
+.map-stage { background: radial-gradient(ellipse at 49% 48%, var(--sky), var(--horizon)); }
+#ocean stop:first-child { stop-color: var(--sea-light); }
+#ocean stop:last-child { stop-color: var(--sea-deep); }
+.globe-orbit, .globe-ocean, .globe-grid { stroke: var(--grid); }
+.land, .land-0 { stroke: var(--coast); }
+.land.hovered-land { stroke: var(--ink); }
+.land.selected-land { stroke: var(--selected); stroke-width: 1.6; }
+.marker-dot { fill: var(--dot); stroke: var(--dot-ring); }
+.selected-marker .marker-hit { fill: var(--selected); fill-opacity: .38; }
+.selected-marker .marker-dot { stroke: var(--dot-ring); fill: var(--active-dot); }
+.country-tag rect { fill: var(--card); stroke: var(--coast); }
+.country-tag text { fill: var(--ink); }
+.country-tag .tag-count { fill: var(--accent); }
+.selected-tag rect { fill: var(--selection); stroke: var(--selected); stroke-width: 1.35; }
+.map-controls button { color: var(--accent); background: var(--card); border-color: var(--edge); }
+.map-controls button:hover:not(:disabled) { color: var(--card); background: var(--accent); }
+.map-tooltip { color: var(--card); background: var(--ink); border-color: var(--edge); }
+
+.field input, .field select, .pagination button { background: var(--field); border-color: var(--edge); }
+.brand-mark, .country-summary { background: var(--soft); color: var(--accent); border-color: var(--line); }
+.ranked button:hover, .ranked button[aria-pressed=true] { border-color: var(--edge); }
+.country-summary p { color: var(--ink); }
+.country-summary strong, .event-topic, .event .meta { color: var(--accent); }
+@media (max-width: 960px) {
+  .topbar .monitor-actions { grid-area: 1 / 2; }
+}
