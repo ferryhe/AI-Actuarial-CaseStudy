@@ -31,6 +31,7 @@ button:disabled { cursor: default; opacity: .42; }
 .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; background: #deeee9; color: #217461; border-radius: 10px; font-size: 1.18rem; }
 .top-links { display: flex; gap: 1.6rem; }
 .top-links a, .utility { color: var(--muted); font-size: .85rem; font-weight: 645; text-decoration: none; }
+.top-links a { font-size: 1.125rem; white-space: nowrap; }
 .top-links a[aria-current], .top-links a:hover, .utility:hover { color: var(--accent); }
 .utility { border: 1px solid var(--line); border-radius: 8px; padding: .42rem .7rem; white-space: nowrap; }
 .intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.35rem; padding: 30px 0 24px; }
@@ -166,6 +167,11 @@ button:disabled { cursor: default; opacity: .42; }
   .explorer { grid-template-columns: 184px minmax(0, 1fr) 225px; gap: 11px; }
   .map-stage { height: 380px; }
 }
+@media (max-width: 960px) {
+  .topbar-content { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .45rem .6rem; padding-top: .55rem; }
+  .top-links { grid-area: 2 / 1 / auto / -1; gap: .5rem 1.15rem; flex-wrap: wrap; padding-bottom: .55rem; }
+  .topbar .utility { grid-area: 1 / 2; }
+}
 @media (max-width: 860px) {
   .shell { width: calc(100% - 32px); }
   .explorer { grid-template-columns: 184px minmax(0, 1fr); }
@@ -176,10 +182,9 @@ button:disabled { cursor: default; opacity: .42; }
   .contributions .monitor-layout { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 580px) {
+  .top-links a { font-size: 1rem; padding-block: .35rem; }
+  .top-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .5rem; }
   .shell { width: calc(100% - 24px); }
-  .topbar-content { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .45rem .6rem; padding-top: .55rem; }
-  .top-links { grid-area: 2 / 1 / auto / -1; gap: 1.15rem; flex-wrap: wrap; padding-bottom: .55rem; }
-  .topbar .utility { grid-area: 1 / 2; }
   .intro { padding: 20px 0 15px; gap: .8rem; }
   .intro .updates-shortcut { display: inline-block; margin-top: .65rem; }
   .metrics { width: 100%; }
