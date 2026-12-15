@@ -251,6 +251,32 @@
       "region": "Asia-Pacific",
       "topic": "Research",
       "country": "CN"
+    },
+    {
+      "id": "cas-team-analyst",
+      "name": "CAS Reserves Working Group",
+      "kind": "github",
+      "url": "https://github.com/casact/team-analyst",
+      "region": "North America",
+      "topic": "Tooling",
+      "country": "US"
+    },
+    {
+      "id": "proteus-pal",
+      "name": "Proteus Consulting LLP",
+      "kind": "github",
+      "url": "https://github.com/ProteusLLP/proteusllp-actuarial-library",
+      "region": "Europe",
+      "topic": "Tooling",
+      "country": "GB"
+    },
+    {
+      "id": "actuarialbench",
+      "name": "Amine Manai",
+      "kind": "github",
+      "url": "https://github.com/aminemanai2003/ActuarialBench",
+      "region": "Global",
+      "topic": "Research"
     }
   ],
   "quarters": [

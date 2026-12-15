@@ -272,6 +272,35 @@
       "topic": "Research",
       "summary": "Researchers at Beijing Technology and Business University share Python code, a manuscript and results on near-miss events, motor insurance pricing and fairness.",
       "country": "CN"
+    },
+    {
+      "id": "cas-team-analyst",
+      "name": "CAS Reserves Working Group",
+      "kind": "github",
+      "url": "https://github.com/casact/team-analyst",
+      "region": "North America",
+      "topic": "Tooling",
+      "summary": "TeamAnalyst combines reserving calculations, AI-assisted selections and an advisory review of draft estimates.",
+      "country": "US"
+    },
+    {
+      "id": "proteus-pal",
+      "name": "Proteus Consulting LLP",
+      "kind": "github",
+      "url": "https://github.com/ProteusLLP/proteusllp-actuarial-library",
+      "region": "Europe",
+      "topic": "Tooling",
+      "summary": "The Proteus Actuarial Library provides Python simulation examples and tasks for evaluating AI coding assistants.",
+      "country": "GB"
+    },
+    {
+      "id": "actuarialbench",
+      "name": "Amine Manai",
+      "kind": "github",
+      "url": "https://github.com/aminemanai2003/ActuarialBench",
+      "region": "Global",
+      "topic": "Research",
+      "summary": "ActuarialBench provides generated actuarial tasks, recorded responses and scoring data for evaluating language model services."
     }
   ],
   "topics": [

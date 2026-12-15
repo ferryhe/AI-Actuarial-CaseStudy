@@ -1,5 +1,15 @@
 [
   {
+    "source": "actuarialbench",
+    "title": "ActuarialBench separates service failures from reserving code results",
+    "url": "https://github.com/aminemanai2003/ActuarialBench",
+    "observed_on": "2026-12-15",
+    "published_on": "2026-08-27",
+    "topic": "Research",
+    "kind": "Research review",
+    "summary": "A review of ActuarialBench’s published scores found 46 correct results in 72 calls across six chain-ladder coding tasks. The remaining calls included 14 API failures, 11 response-format errors and one execution error. Separating these outcomes helps distinguish service reliability from the ability to produce usable code."
+  },
+  {
     "source": "richman-ratemaking-scaling",
     "title": "Ratemaking benchmark compares scaling across model families",
     "url": "https://github.com/RonRichman/frmtpl-scaling-laws",

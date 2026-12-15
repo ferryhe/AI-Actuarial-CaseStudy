@@ -2,12 +2,12 @@
   "schema_version": 1,
   "timezone": "America/New_York",
   "last_run": {
-    "started_at": "2026-12-13T13:01:48.316000+00:00",
+    "started_at": "2026-12-15T12:59:18.279000+00:00",
     "checked": 25,
     "succeeded": 25
   },
   "last_attempt": {
-    "started_at": "2026-12-13T13:01:48.316000+00:00",
+    "started_at": "2026-12-15T12:59:18.279000+00:00",
     "checked": 25,
     "succeeded": 25
   },
@@ -262,9 +262,53 @@
       "region": "Asia-Pacific",
       "topic": "Research",
       "country": "CN"
+    },
+    {
+      "id": "cas-team-analyst",
+      "name": "CAS Reserves Working Group",
+      "kind": "github",
+      "url": "https://github.com/casact/team-analyst",
+      "region": "North America",
+      "topic": "Tooling",
+      "country": "US"
+    },
+    {
+      "id": "proteus-pal",
+      "name": "Proteus Consulting LLP",
+      "kind": "github",
+      "url": "https://github.com/ProteusLLP/proteusllp-actuarial-library",
+      "region": "Europe",
+      "topic": "Tooling",
+      "country": "GB"
+    },
+    {
+      "id": "actuarialbench",
+      "name": "Amine Manai",
+      "kind": "github",
+      "url": "https://github.com/aminemanai2003/ActuarialBench",
+      "region": "Global",
+      "topic": "Research"
     }
   ],
   "events": [
+    {
+      "source": "cas-team-analyst",
+      "topic": "Tooling",
+      "observed_on": "2026-12-15",
+      "id": "b66c833cffaaeaba1ac335db391f7ec7a4f42554b2519f39c3a4c9a309bd5621"
+    },
+    {
+      "source": "proteus-pal",
+      "topic": "Tooling",
+      "observed_on": "2026-12-15",
+      "id": "597970b5737de77e4d2e701aacb5763fe9ec70bc38c29a2e7bea42a12c1e82e4"
+    },
+    {
+      "source": "actuarialbench",
+      "topic": "Research",
+      "observed_on": "2026-12-15",
+      "id": "0377197eeafb6f8422889be2bee1e56d5795a7a9e3d288a32918c1aa1e54918e"
+    },
     {
       "source": "pricing-near-miss-events",
       "topic": "Research",
@@ -422,5 +466,5 @@
       "id": "5378f5f0f8c4758af3456387257a7d2a955150f080701b41cf0e9208b54c3a7e"
     }
   ],
-  "search_file": "search-c15a695c4258cd89cee828c6a11e146e22462a7a1658b6d5246ebd2eb2df9983.json"
+  "search_file": "search-e26b57f94cabd8bf6528247d7446775866d3ec31c08c2e816d3ab78d25423d7b.json"
 }
