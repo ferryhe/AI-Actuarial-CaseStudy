@@ -1,0 +1,9 @@
+{
+  "source": "cas-team-analyst",
+  "title": "CAS TeamAnalyst separates reserve estimates from AI review",
+  "url": "https://github.com/casact/team-analyst",
+  "observed_on": "2026-12-15",
+  "topic": "Tooling",
+  "kind": "Workflow review",
+  "summary": "The CAS Reserves Working Group’s TeamAnalyst prototype pairs Python reserving calculations with AI-assisted selections and a separate review step. In its workers’ compensation example, the reviewer flags a paid chain-ladder estimate below reported incurred losses and leaves the selection unchanged for an actuary to assess. The example illustrates how to document judgment calls. It does not establish reserve accuracy."
+}
