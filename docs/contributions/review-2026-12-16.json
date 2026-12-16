@@ -1,0 +1,56 @@
+{
+  "review_date": "2026-12-16",
+  "published_on_monitor": "2026-12-16",
+  "summary": "Two updates were added on December 16. The IFoA repository update retains its original inclusion date and source month and records the working party's December 15 correction.",
+  "events": [
+    {
+      "source": "soa-research",
+      "title": "SOA reviews fine-tuning and governance for insurance GenAI",
+      "url": "https://www.soa.org/resources/research-reports/2026/genai-finetuning-governance",
+      "observed_on": "2026-12-16",
+      "published_on": "2026-12-15",
+      "topic": "Research",
+      "kind": "Research review",
+      "summary": "The SOA Research Institute reviews how insurers can fine-tune and self-host language models and govern their use. A previously reported automotive warranty claims study illustrates the approach. The report covers factual accuracy, interpretability, fairness and human oversight."
+    },
+    {
+      "source": "anam-purification",
+      "title": "Insurance pricing study separates rating-factor effects in neural additive models",
+      "url": "https://github.com/kalai-arasan-g/anam-purification",
+      "observed_on": "2026-12-16",
+      "published_on": "2026-12-16",
+      "topic": "Research",
+      "kind": "Research review",
+      "summary": "Kalaiarasan G reports that exposure-weighted purification changes how a fitted neural additive model attributes effects to individual rating factors while preserving its predictions. The repository includes code and results for a simulation and three motor portfolios. The author reports that the manuscript has been submitted to Insurance: Mathematics and Economics."
+    },
+    {
+      "source": "ifoa-actuarial-tabpfn",
+      "title": "IFoA experiments benchmark TabPFN on actuarial tasks",
+      "url": "https://github.com/IFoA-ADSWP/tabular-foundation-model",
+      "observed_on": "2026-12-08",
+      "publication_label": "November 2026",
+      "topic": "Research",
+      "kind": "Research benchmark",
+      "summary": "The IFoA working party compares TabPFN with actuarial GLM and boosted-tree baselines across lapse and claims tasks. On December 15, 2026, the working party published corrected results using one-hot encoding to compare TabPFN and a logistic GLM on 2,000 motor lapse records. The models' ranking of feature groups had a Spearman correlation of 0.2, and the vehicle group's attribution had opposite signs. The reported result is specific to this sample and comparison."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "N01",
+      "url": "https://www.soa.org/globalassets/assets/files/resources/research-report/2026/genai-finetuning-governance.pdf",
+      "published_on": "2026-12-15",
+      "cited_study": "https://doi.org/10.48550/arXiv.2602.16836",
+      "source_url": "https://www.soa.org/resources/research-reports/2026/genai-finetuning-governance/"
+    },
+    {
+      "id": "N02",
+      "url": "https://github.com/kalai-arasan-g/anam-purification/commit/5a4f47e32f4e6b006b9d6ccb17c8b6d11a1299c2",
+      "published_on": "2026-12-16"
+    },
+    {
+      "id": "M01",
+      "url": "https://github.com/IFoA-ADSWP/tabular-foundation-model/blob/329bbb3f13419c98b7f45c0574cfbe6fab5bca78/results/20261215T191558Z/README.md",
+      "upstream_updated_at": "2026-12-15T19:48:19Z"
+    }
+  ]
+}

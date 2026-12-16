@@ -1,0 +1,10 @@
+{
+  "source": "anam-purification",
+  "title": "Insurance pricing study separates rating-factor effects in neural additive models",
+  "url": "https://github.com/kalai-arasan-g/anam-purification",
+  "observed_on": "2026-12-16",
+  "published_on": "2026-12-16",
+  "topic": "Research",
+  "kind": "Research review",
+  "summary": "Kalaiarasan G reports that exposure-weighted purification changes how a fitted neural additive model attributes effects to individual rating factors while preserving its predictions. The repository includes code and results for a simulation and three motor portfolios. The author reports that the manuscript has been submitted to Insurance: Mathematics and Economics."
+}

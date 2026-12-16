@@ -1,5 +1,25 @@
 [
   {
+    "source": "anam-purification",
+    "title": "Insurance pricing study separates rating-factor effects in neural additive models",
+    "url": "https://github.com/kalai-arasan-g/anam-purification",
+    "observed_on": "2026-12-16",
+    "published_on": "2026-12-16",
+    "topic": "Research",
+    "kind": "Research review",
+    "summary": "Kalaiarasan G reports that exposure-weighted purification changes how a fitted neural additive model attributes effects to individual rating factors while preserving its predictions. The repository includes code and results for a simulation and three motor portfolios. The author reports that the manuscript has been submitted to Insurance: Mathematics and Economics."
+  },
+  {
+    "source": "soa-research",
+    "title": "SOA reviews fine-tuning and governance for insurance GenAI",
+    "url": "https://www.soa.org/resources/research-reports/2026/genai-finetuning-governance",
+    "observed_on": "2026-12-16",
+    "published_on": "2026-12-15",
+    "topic": "Research",
+    "kind": "Research review",
+    "summary": "The SOA Research Institute reviews how insurers can fine-tune and self-host language models and govern their use. A previously reported automotive warranty claims study illustrates the approach. The report covers factual accuracy, interpretability, fairness and human oversight."
+  },
+  {
     "source": "cas-team-analyst",
     "title": "CAS TeamAnalyst separates reserve estimates from AI review",
     "url": "https://github.com/casact/team-analyst",
@@ -55,7 +75,7 @@
     "publication_label": "November 2026",
     "topic": "Research",
     "kind": "Research benchmark",
-    "summary": "The working party compares TabPFN with actuarial GLM and boosted-tree baselines across lapse and claims tasks. The repository distinguishes results by model version, target, and available data."
+    "summary": "The IFoA working party compares TabPFN with actuarial GLM and boosted-tree baselines across lapse and claims tasks. On December 15, 2026, the working party published corrected results using one-hot encoding to compare TabPFN and a logistic GLM on 2,000 motor lapse records. The models' ranking of feature groups had a Spearman correlation of 0.2, and the vehicle group's attribution had opposite signs. The reported result is specific to this sample and comparison."
   },
   {
     "source": "soa-life-ai-challenge",

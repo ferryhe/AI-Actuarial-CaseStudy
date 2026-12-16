@@ -1,0 +1,10 @@
+{
+  "source": "soa-research",
+  "title": "SOA reviews fine-tuning and governance for insurance GenAI",
+  "url": "https://www.soa.org/resources/research-reports/2026/genai-finetuning-governance",
+  "observed_on": "2026-12-16",
+  "published_on": "2026-12-15",
+  "topic": "Research",
+  "kind": "Research review",
+  "summary": "The SOA Research Institute reviews how insurers can fine-tune and self-host language models and govern their use. A previously reported automotive warranty claims study illustrates the approach. The report covers factual accuracy, interpretability, fairness and human oversight."
+}

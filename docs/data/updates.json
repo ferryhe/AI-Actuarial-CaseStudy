@@ -312,6 +312,16 @@
       "region": "Global",
       "topic": "Research",
       "summary": "ActuarialBench provides generated actuarial tasks, recorded responses and scoring data for evaluating language model services."
+    },
+    {
+      "id": "anam-purification",
+      "name": "Kalaiarasan G",
+      "kind": "github",
+      "url": "https://github.com/kalai-arasan-g/anam-purification",
+      "region": "Asia-Pacific",
+      "topic": "Research",
+      "summary": "Research code and results on exposure-weighted purification of rating-factor effects in neural additive models for insurance pricing.",
+      "country": "IN"
     }
   ],
   "topics": [
@@ -322,6 +332,26 @@
     "Education"
   ],
   "events": [
+    {
+      "source": "soa-research",
+      "title": "SOA reviews fine-tuning and governance for insurance GenAI",
+      "url": "https://www.soa.org/resources/research-reports/2026/genai-finetuning-governance",
+      "observed_on": "2026-12-16",
+      "published_on": "2026-12-15",
+      "topic": "Research",
+      "kind": "Research review",
+      "summary": "The SOA Research Institute reviews how insurers can fine-tune and self-host language models and govern their use. A previously reported automotive warranty claims study illustrates the approach. The report covers factual accuracy, interpretability, fairness and human oversight."
+    },
+    {
+      "source": "anam-purification",
+      "title": "Insurance pricing study separates rating-factor effects in neural additive models",
+      "url": "https://github.com/kalai-arasan-g/anam-purification",
+      "observed_on": "2026-12-16",
+      "published_on": "2026-12-16",
+      "topic": "Research",
+      "kind": "Research review",
+      "summary": "Kalaiarasan G reports that exposure-weighted purification changes how a fitted neural additive model attributes effects to individual rating factors while preserving its predictions. The repository includes code and results for a simulation and three motor portfolios. The author reports that the manuscript has been submitted to Insurance: Mathematics and Economics."
+    },
     {
       "source": "cas-team-analyst",
       "title": "CAS TeamAnalyst separates reserve estimates from AI review",
@@ -451,6 +481,16 @@
       "summary": "The IFoA working party tested a two-stage hurdle model using hosted TabPFN v3.5_default on synthetic counts. With at least 50% structural zeros, held-out negative log-likelihood was 0.030 to 0.034 nats lower than for single-stage TabPFN across three dispersion settings. The largest improvement came from estimating the probability of zero. The comparison was reproduced from committed result tables. Real insurance portfolio performance remains untested in this experiment."
     },
     {
+      "source": "ifoa-actuarial-tabpfn",
+      "title": "IFoA experiments benchmark TabPFN on actuarial tasks",
+      "url": "https://github.com/IFoA-ADSWP/tabular-foundation-model",
+      "observed_on": "2026-12-08",
+      "publication_label": "November 2026",
+      "topic": "Research",
+      "kind": "Research benchmark",
+      "summary": "The IFoA working party compares TabPFN with actuarial GLM and boosted-tree baselines across lapse and claims tasks. On December 15, 2026, the working party published corrected results using one-hot encoding to compare TabPFN and a logistic GLM on 2,000 motor lapse records. The models' ranking of feature groups had a Spearman correlation of 0.2, and the vehicle group's attribution had opposite signs. The reported result is specific to this sample and comparison."
+    },
+    {
       "source": "nonlife-pricing-agent",
       "title": "Non-life pricing prototype keeps actuary approvals in the modeling workflow",
       "url": "https://github.com/fischerdm/nonlife-pricing-agent",
@@ -486,16 +526,6 @@
       "topic": "Tooling",
       "kind": "Catalog highlight",
       "summary": "The official CAS organization contains research and reusable P&C tools, including Tryangle, Bayesian individual claims code, ActSim, and the chainladder-python baseline."
-    },
-    {
-      "source": "ifoa-actuarial-tabpfn",
-      "title": "IFoA experiments benchmark TabPFN on actuarial tasks",
-      "url": "https://github.com/IFoA-ADSWP/tabular-foundation-model",
-      "observed_on": "2026-12-08",
-      "publication_label": "November 2026",
-      "topic": "Research",
-      "kind": "Research benchmark",
-      "summary": "The working party compares TabPFN with actuarial GLM and boosted-tree baselines across lapse and claims tasks. The repository distinguishes results by model version, target, and available data."
     },
     {
       "source": "soa-life-ai-challenge",
@@ -608,6 +638,8 @@
   ],
   "quarters": {
     "2026-Q4": [
+      "https://github.com/kalai-arasan-g/anam-purification",
+      "https://www.soa.org/resources/research-reports/2026/genai-finetuning-governance",
       "https://github.com/casact/team-analyst",
       "https://github.com/ProteusLLP/proteusllp-actuarial-library",
       "https://github.com/KarlHeinrich-jpg/pricing-near-miss-events/tree/22cc3fb944404f1b7fce01c652269ddadf4bdba9",
