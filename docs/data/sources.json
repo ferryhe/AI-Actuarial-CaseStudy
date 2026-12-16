@@ -301,6 +301,16 @@
       "region": "Global",
       "topic": "Research",
       "summary": "ActuarialBench provides generated actuarial tasks, recorded responses and scoring data for evaluating language model services."
+    },
+    {
+      "id": "anam-purification",
+      "name": "Kalaiarasan G",
+      "kind": "github",
+      "url": "https://github.com/kalai-arasan-g/anam-purification",
+      "region": "Asia-Pacific",
+      "topic": "Research",
+      "summary": "Research code and results on exposure-weighted purification of rating-factor effects in neural additive models for insurance pricing.",
+      "country": "IN"
     }
   ],
   "topics": [

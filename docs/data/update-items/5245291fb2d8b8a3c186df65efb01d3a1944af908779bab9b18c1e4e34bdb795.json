@@ -1,0 +1,10 @@
+{
+  "source": "ifoa-actuarial-tabpfn",
+  "title": "IFoA experiments benchmark TabPFN on actuarial tasks",
+  "url": "https://github.com/IFoA-ADSWP/tabular-foundation-model",
+  "observed_on": "2026-12-08",
+  "publication_label": "November 2026",
+  "topic": "Research",
+  "kind": "Research benchmark",
+  "summary": "The IFoA working party compares TabPFN with actuarial GLM and boosted-tree baselines across lapse and claims tasks. On December 15, 2026, the working party published corrected results using one-hot encoding to compare TabPFN and a logistic GLM on 2,000 motor lapse records. The models' ranking of feature groups had a Spearman correlation of 0.2, and the vehicle group's attribution had opposite signs. The reported result is specific to this sample and comparison."
+}

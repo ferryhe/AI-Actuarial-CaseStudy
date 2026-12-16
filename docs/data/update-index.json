@@ -288,9 +288,30 @@
       "url": "https://github.com/aminemanai2003/ActuarialBench",
       "region": "Global",
       "topic": "Research"
+    },
+    {
+      "id": "anam-purification",
+      "name": "Kalaiarasan G",
+      "kind": "github",
+      "url": "https://github.com/kalai-arasan-g/anam-purification",
+      "region": "Asia-Pacific",
+      "topic": "Research",
+      "country": "IN"
     }
   ],
   "events": [
+    {
+      "source": "soa-research",
+      "topic": "Research",
+      "observed_on": "2026-12-16",
+      "id": "e2ba62c2ec6063b118a5e8f1508f2c6009a0c7b6efda96ffe5f2520e1499cc9c"
+    },
+    {
+      "source": "anam-purification",
+      "topic": "Research",
+      "observed_on": "2026-12-16",
+      "id": "671dec8f61b6f3e770a41a0eecd40e11c6745fdd86c8d48575619aeb74dca3c5"
+    },
     {
       "source": "cas-team-analyst",
       "topic": "Tooling",
@@ -370,6 +391,12 @@
       "id": "f44b578d1523f2c437e05c1734562c0a93e4fddcc24efc47162dae799b9ea1d7"
     },
     {
+      "source": "ifoa-actuarial-tabpfn",
+      "topic": "Research",
+      "observed_on": "2026-12-08",
+      "id": "5245291fb2d8b8a3c186df65efb01d3a1944af908779bab9b18c1e4e34bdb795"
+    },
+    {
       "source": "nonlife-pricing-agent",
       "topic": "Case study",
       "observed_on": "2026-12-08",
@@ -392,12 +419,6 @@
       "topic": "Tooling",
       "observed_on": "2026-12-08",
       "id": "253593627268d462ee30637279cbd7d9f0dccbe6af19ec89dd2bf001404b74a0"
-    },
-    {
-      "source": "ifoa-actuarial-tabpfn",
-      "topic": "Research",
-      "observed_on": "2026-12-08",
-      "id": "89b2ab34d9bb1b68da1f3e108c7b586df9d1e46a4d04afa15a825802fe0b4f02"
     },
     {
       "source": "soa-life-ai-challenge",
@@ -466,5 +487,5 @@
       "id": "5378f5f0f8c4758af3456387257a7d2a955150f080701b41cf0e9208b54c3a7e"
     }
   ],
-  "search_file": "search-e26b57f94cabd8bf6528247d7446775866d3ec31c08c2e816d3ab78d25423d7b.json"
+  "search_file": "search-7cc99ba38be4548ed5b510bad3e385043ea29868b946ed04ea5a40ee0d18a8e2.json"
 }
