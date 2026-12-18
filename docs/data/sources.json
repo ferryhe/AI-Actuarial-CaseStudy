@@ -311,6 +311,15 @@
       "topic": "Research",
       "summary": "Research code and results on exposure-weighted purification of rating-factor effects in neural additive models for insurance pricing.",
       "country": "IN"
+    },
+    {
+      "id": "prism-17",
+      "name": "Prism-17",
+      "kind": "github",
+      "url": "https://github.com/fxcarttanneur/prism-17-ifrs17-expenses",
+      "region": "Global",
+      "topic": "Tooling",
+      "summary": "A synthetic-data prototype for life insurance IFRS 17 expense attribution and AI-assisted exception review."
     }
   ],
   "topics": [

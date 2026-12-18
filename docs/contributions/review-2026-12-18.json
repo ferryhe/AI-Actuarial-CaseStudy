@@ -1,0 +1,23 @@
+{
+  "review_date": "2026-12-18",
+  "published_on_monitor": "2026-12-18",
+  "summary": "Prism-17 was added to Updates following editorial review.",
+  "events": [
+    {
+      "source": "prism-17",
+      "title": "Prism-17 explores IFRS 17 expense attribution with AI-assisted review",
+      "url": "https://github.com/fxcarttanneur/prism-17-ifrs17-expenses",
+      "observed_on": "2026-12-18",
+      "topic": "Tooling",
+      "kind": "Case study",
+      "summary": "Prism-17 describes a prototype for allocating life-insurance expenses under IFRS 17 using synthetic data. Deterministic allocation and reconciliation are paired with an agent that proposes exception classifications and human sign-off. The repository describes a demonstration, and independent production validation has not been established."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "N01",
+      "url": "https://github.com/fxcarttanneur/prism-17-ifrs17-expenses/blob/c1003da5ab7307872efabee34ee5e6399b69e706/README.md",
+      "note": "Original publication date unverified; repository documentation reviewed at this commit."
+    }
+  ]
+}
