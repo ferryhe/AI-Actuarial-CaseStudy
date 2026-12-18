@@ -322,6 +322,15 @@
       "topic": "Research",
       "summary": "Research code and results on exposure-weighted purification of rating-factor effects in neural additive models for insurance pricing.",
       "country": "IN"
+    },
+    {
+      "id": "prism-17",
+      "name": "Prism-17",
+      "kind": "github",
+      "url": "https://github.com/fxcarttanneur/prism-17-ifrs17-expenses",
+      "region": "Global",
+      "topic": "Tooling",
+      "summary": "A synthetic-data prototype for life insurance IFRS 17 expense attribution and AI-assisted exception review."
     }
   ],
   "topics": [
@@ -332,6 +341,15 @@
     "Education"
   ],
   "events": [
+    {
+      "source": "prism-17",
+      "title": "Prism-17 explores IFRS 17 expense attribution with AI-assisted review",
+      "url": "https://github.com/fxcarttanneur/prism-17-ifrs17-expenses",
+      "observed_on": "2026-12-18",
+      "topic": "Tooling",
+      "kind": "Case study",
+      "summary": "Prism-17 describes a prototype for allocating life-insurance expenses under IFRS 17 using synthetic data. Deterministic allocation and reconciliation are paired with an agent that proposes exception classifications and human sign-off. The repository describes a demonstration, and independent production validation has not been established."
+    },
     {
       "source": "soa-research",
       "title": "SOA reviews fine-tuning and governance for insurance GenAI",

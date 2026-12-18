@@ -297,9 +297,23 @@
       "region": "Asia-Pacific",
       "topic": "Research",
       "country": "IN"
+    },
+    {
+      "id": "prism-17",
+      "name": "Prism-17",
+      "kind": "github",
+      "url": "https://github.com/fxcarttanneur/prism-17-ifrs17-expenses",
+      "region": "Global",
+      "topic": "Tooling"
     }
   ],
   "events": [
+    {
+      "source": "prism-17",
+      "topic": "Tooling",
+      "observed_on": "2026-12-18",
+      "id": "996c47712d048f3d68939f25a7f366482ae3666f1bb53ce7792910ffbd163bea"
+    },
     {
       "source": "soa-research",
       "topic": "Research",
@@ -487,5 +501,5 @@
       "id": "5378f5f0f8c4758af3456387257a7d2a955150f080701b41cf0e9208b54c3a7e"
     }
   ],
-  "search_file": "search-7cc99ba38be4548ed5b510bad3e385043ea29868b946ed04ea5a40ee0d18a8e2.json"
+  "search_file": "search-a27b916e8ba695014a9eb6989228e6ce298067de4f8bfdaa0ba70831cc202e0e.json"
 }
