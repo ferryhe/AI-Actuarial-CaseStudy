@@ -348,7 +348,7 @@
       "source": "pricing-near-miss-events",
       "topic": "Research",
       "observed_on": "2026-12-13",
-      "id": "0439235ad4859297a0d37792165f46437733c4abdbacf1951ded8677ccece573"
+      "id": "ee0fce95f78ee2f8d7ed582751a1a9f99c0b33121a532a3d08c5a28c00042069"
     },
     {
       "source": "mdpi-mathematics",
@@ -501,5 +501,5 @@
       "id": "5378f5f0f8c4758af3456387257a7d2a955150f080701b41cf0e9208b54c3a7e"
     }
   ],
-  "search_file": "search-a27b916e8ba695014a9eb6989228e6ce298067de4f8bfdaa0ba70831cc202e0e.json"
+  "search_file": "search-4fb01d6839a428b8c4ef7e2a2ee5d42daf2f3e7e007c01767a55cb461e695ff8.json"
 }
