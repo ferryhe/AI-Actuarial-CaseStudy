@@ -1,0 +1,9 @@
+{
+  "source": "prism-17",
+  "title": "Prism-17 explores IFRS 17 expense attribution with AI-assisted review",
+  "url": "https://github.com/fxcarttanneur/prism-17-ifrs17-expenses",
+  "observed_on": "2026-12-18",
+  "topic": "Tooling",
+  "kind": "Case study",
+  "summary": "GitHub update (2026-12-19 10:13 UTC) — Version 0.2.0 adds automated checks that recompute the synthetic case-study results and flag discrepancies in figures quoted by the white paper. The main branch now documents which reconciliation failures stop the close and when a controller must approve a proposed reclassification. Prism-17 describes a prototype for allocating life-insurance expenses under IFRS 17 using synthetic data. Deterministic allocation and reconciliation are paired with an agent that proposes exception classifications and human sign-off. The repository describes a demonstration, and independent production validation has not been established."
+}

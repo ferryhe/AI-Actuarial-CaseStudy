@@ -1,0 +1,10 @@
+{
+  "source": "proteus-pal",
+  "title": "Proteus offers 12 tasks for testing AI-generated actuarial code",
+  "url": "https://github.com/ProteusLLP/proteusllp-actuarial-library",
+  "observed_on": "2026-12-15",
+  "published_on": "2026-11-19",
+  "topic": "Tooling",
+  "kind": "Evaluation toolkit",
+  "summary": "GitHub update (2026-12-16 22:45 UTC) — On the main branch, the catastrophe examples now replicate whole simulated years, including years without losses, to correct overstated annual tail losses. The inflation examples now load scenario data from the installed package. The Proteus Actuarial Library provides 12 tasks for evaluating AI-generated Python models. One asks whether a reinsurance layer is applied to each loss before annual recoveries are aggregated. Reviewers assess whether the code runs, uses supported APIs, produces sound numbers, respects actuarial definitions and preserves the intended dependencies. The project supplies a test protocol without reporting assistant scores."
+}

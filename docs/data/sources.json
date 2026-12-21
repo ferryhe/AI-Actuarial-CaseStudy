@@ -320,6 +320,16 @@
       "region": "Global",
       "topic": "Tooling",
       "summary": "A synthetic-data prototype for life insurance IFRS 17 expense attribution and AI-assisted exception review."
+    },
+    {
+      "id": "gibson-neural-reserving",
+      "name": "William Francis Gibson",
+      "kind": "github",
+      "url": "https://github.com/WFrancisGibson/Neural-networks-as-refinements-not-replacements--of-classical-actuarial-reserving-models",
+      "region": "Africa",
+      "topic": "Research",
+      "summary": "Research at Stellenbosch University on how neural networks can refine classical claims reserving models using simulated portfolios.",
+      "country": "ZA"
     }
   ],
   "topics": [
