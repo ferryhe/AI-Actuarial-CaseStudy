@@ -36,7 +36,7 @@
     "published_on": "2026-11-19",
     "topic": "Tooling",
     "kind": "Evaluation toolkit",
-    "summary": "The Proteus Actuarial Library provides 12 tasks for evaluating AI-generated Python models. One asks whether a reinsurance layer is applied to each loss before annual recoveries are aggregated. Reviewers assess whether the code runs, uses supported APIs, produces sound numbers, respects actuarial definitions and preserves the intended dependencies. The project supplies a test protocol without reporting assistant scores."
+    "summary": "GitHub update (2026-12-16 22:45 UTC) — On the main branch, the catastrophe examples now replicate whole simulated years, including years without losses, to correct overstated annual tail losses. The inflation examples now load scenario data from the installed package. The Proteus Actuarial Library provides 12 tasks for evaluating AI-generated Python models. One asks whether a reinsurance layer is applied to each loss before annual recoveries are aggregated. Reviewers assess whether the code runs, uses supported APIs, produces sound numbers, respects actuarial definitions and preserves the intended dependencies. The project supplies a test protocol without reporting assistant scores."
   },
   {
     "source": "pricing-near-miss-events",
@@ -75,7 +75,7 @@
     "publication_label": "November 2026",
     "topic": "Research",
     "kind": "Research benchmark",
-    "summary": "The IFoA working party compares TabPFN with actuarial GLM and boosted-tree baselines across lapse and claims tasks. On December 15, 2026, the working party published corrected results using one-hot encoding to compare TabPFN and a logistic GLM on 2,000 motor lapse records. The models' ranking of feature groups had a Spearman correlation of 0.2, and the vehicle group's attribution had opposite signs. The reported result is specific to this sample and comparison."
+    "summary": "GitHub update (2026-12-21 13:27 UTC) — The working party added a dated research timeline across seven repositories. It links benchmark and reserving milestones to the underlying reports, commits or tags so readers can trace the evidence. GitHub update (2026-12-17 02:55 UTC) — The main branch now pins the private tfm-harness dependency to v0.1.3. Setting up the current benchmark environment requires access to that repository or an existing local checkout of the pinned version. The IFoA working party compares TabPFN with actuarial GLM and boosted-tree baselines across lapse and claims tasks. On December 15, 2026, the working party published corrected results using one-hot encoding to compare TabPFN and a logistic GLM on 2,000 motor lapse records. The models' ranking of feature groups had a Spearman correlation of 0.2, and the vehicle group's attribution had opposite signs. The reported result is specific to this sample and comparison."
   },
   {
     "source": "soa-life-ai-challenge",

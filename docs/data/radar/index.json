@@ -294,6 +294,15 @@
       "url": "https://github.com/fxcarttanneur/prism-17-ifrs17-expenses",
       "region": "Global",
       "topic": "Tooling"
+    },
+    {
+      "id": "gibson-neural-reserving",
+      "name": "William Francis Gibson",
+      "kind": "github",
+      "url": "https://github.com/WFrancisGibson/Neural-networks-as-refinements-not-replacements--of-classical-actuarial-reserving-models",
+      "region": "Africa",
+      "topic": "Research",
+      "country": "ZA"
     }
   ],
   "quarters": [
