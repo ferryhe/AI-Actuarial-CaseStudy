@@ -1,0 +1,9 @@
+{
+  "source": "gibson-neural-reserving",
+  "title": "Neural networks as refinements, not replacements, of classical actuarial reserving models",
+  "url": "https://github.com/WFrancisGibson/Neural-networks-as-refinements-not-replacements--of-classical-actuarial-reserving-models",
+  "observed_on": "2026-12-19",
+  "topic": "Research",
+  "kind": "Research review",
+  "summary": "GitHub update (2026-12-20 12:59 UTC) — The plotting script now uses momentum SGD for the 20–20–15 deep feedforward network in the superimposed-inflation comparison (Figure 12.2) and labels that exception in the figure note. The commit changes the plotting script only. William Francis Gibson compares a neural network initialized with chain-ladder estimates against a second network (bCCNN) and classical reserving models on three simulated claims portfolios. Gibson reports that the chain-ladder-initialized network outperformed chain ladder and bCCNN in these simulations. How well the approach works on real claims portfolios remains an open question."
+}
