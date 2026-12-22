@@ -303,6 +303,30 @@
       "region": "Africa",
       "topic": "Research",
       "country": "ZA"
+    },
+    {
+      "id": "osm-insurance-skills",
+      "name": "Open-Source Modelling · Insurance Skills",
+      "kind": "github",
+      "url": "https://github.com/open-source-modelling/insurance_skills",
+      "region": "Europe",
+      "topic": "Tooling"
+    },
+    {
+      "id": "osm-sfcr-2024",
+      "name": "Open-Source Modelling · SFCR 2024",
+      "kind": "github",
+      "url": "https://github.com/open-source-modelling/SFCR_using_Mistral_2024",
+      "region": "Europe",
+      "topic": "Case study"
+    },
+    {
+      "id": "osm-sfcr-2025",
+      "name": "Open-Source Modelling · SFCR 2025",
+      "kind": "github",
+      "url": "https://github.com/open-source-modelling/SFCR_using_Mistral_2025",
+      "region": "Europe",
+      "topic": "Case study"
     }
   ],
   "quarters": [

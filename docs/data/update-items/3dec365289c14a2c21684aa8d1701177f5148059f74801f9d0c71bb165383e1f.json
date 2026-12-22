@@ -1,0 +1,10 @@
+{
+  "source": "osm-sfcr-2024",
+  "title": "Extracting balance sheets from 2024 Italian insurer reports with Mistral AI",
+  "url": "https://github.com/open-source-modelling/SFCR_using_Mistral_2024/tree/main",
+  "observed_on": "2026-12-22",
+  "published_on": "2025-09-23",
+  "topic": "Case study",
+  "kind": "Case study",
+  "summary": "Three notebooks cover extraction, cleanup and consistency checks for balance sheets from 18 Italian life insurers’ Solvency and Financial Condition Reports (SFCRs). Reviewers identify the relevant PDF pages and inspect the final figures manually."
+}
