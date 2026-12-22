@@ -167,10 +167,10 @@ button:disabled { cursor: default; opacity: .42; }
   .explorer { grid-template-columns: 184px minmax(0, 1fr) 225px; gap: 11px; }
   .map-stage { height: 380px; }
 }
-@media (max-width: 960px) {
+@media (max-width: 1180px) {
   .topbar-content { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .45rem .6rem; padding-top: .55rem; }
   .top-links { grid-area: 2 / 1 / auto / -1; gap: .5rem 1.15rem; flex-wrap: wrap; padding-bottom: .55rem; }
-  .topbar .utility { grid-area: 1 / 2; }
+  .topbar .utility, .topbar .monitor-actions { grid-area: 1 / 2; }
 }
 @media (max-width: 860px) {
   .shell { width: calc(100% - 32px); }
@@ -183,7 +183,7 @@ button:disabled { cursor: default; opacity: .42; }
 }
 @media (max-width: 580px) {
   .top-links a { font-size: 1rem; padding-block: .35rem; }
-  .top-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .5rem; }
+  .top-links { gap: 0 1rem; }
   .shell { width: calc(100% - 24px); }
   .intro { padding: 20px 0 15px; gap: .8rem; }
   .intro .updates-shortcut { display: inline-block; margin-top: .65rem; }

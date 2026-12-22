@@ -1,0 +1,234 @@
+{
+  "checked": "2026-12-22",
+  "projects": [
+    {
+      "name": "portxlpy",
+      "area": "Life insurance",
+      "summary": "Compare manual and scripted migration of a German life insurance pricing workbook, including premium calculations and VBA.",
+      "repository": "DeutscheAktuarvereinigung/portxlpy",
+      "commit": "684220bad918e85857cb322e940663cae5eb630c",
+      "committed": "2025-07-01T16:01:39Z",
+      "headline": "Update README.md"
+    },
+    {
+      "name": "Excel Grapher",
+      "area": "Code generation",
+      "summary": "Trace a target cell to its inputs and export a Python package with links back to workbook coordinates.",
+      "repository": "Teal-Insights/excel-grapher",
+      "commit": "6b4baf5d96f46c8dd08b98281a51304867eea6e9",
+      "committed": "2026-12-18T20:56:57Z",
+      "headline": "chore: v25.3.0 [skip ci]",
+      "release": {
+        "tag": "v25.3.0",
+        "published": "2026-12-18T20:57:01Z"
+      }
+    },
+    {
+      "name": "FABLE Pyculator",
+      "area": "Validation",
+      "summary": "Inspect generated code and checksums for a large workbook, with separate counts for matched formulas and missing cached values.",
+      "repository": "UBC-FRESH/fable-pyculator",
+      "commit": "6bf31dce549f904874c38f7e7c6f95a0993e8b1e",
+      "committed": "2026-11-08T19:36:55Z",
+      "headline": "Close Phase 81 publish 0.1.0a6"
+    },
+    {
+      "name": "Codcel CLI",
+      "area": "Deployment",
+      "summary": "Follow installation packages and releases for a commercial Excel conversion tool. This repository covers distribution of the CLI.",
+      "repository": "codcel-io/codcel-cli",
+      "commit": "039594236bdac7613fe0a3847ca0637f48ed6567",
+      "committed": "2026-12-21T22:20:16Z",
+      "headline": "Releasing 0.2.1",
+      "release": {
+        "tag": "v0.2.1",
+        "published": "2026-12-22T08:09:50Z"
+      }
+    },
+    {
+      "name": "Modelwright",
+      "area": "Code generation",
+      "summary": "Follow a financial model from workbook extraction and dependency analysis to Python generation and reference checks.",
+      "repository": "UBC-FRESH/modelwright",
+      "commit": "01534c2e7842a420c08ccbbdf121f7fb49582988",
+      "committed": "2026-11-23T06:31:17Z",
+      "headline": "Close Phase 40 roadmap evidence"
+    },
+    {
+      "name": "py-lic-dsf",
+      "area": "Validation",
+      "summary": "Replay financial scenarios from recorded inputs and expected outputs, with template checksums and reference provenance.",
+      "repository": "Teal-Insights/py-lic-dsf",
+      "commit": "3df116fb18b14edfc2c6f59788e80684e5a98338",
+      "committed": "2026-12-09T03:55:58Z",
+      "headline": "Merge pull request #21 from Teal-Insights/tea-1569-naturefinance-terms"
+    },
+    {
+      "name": "lic-dsf-oracle",
+      "area": "Validation",
+      "summary": "Compare direct workbook edits with writes through a model interface. Both paths use Excel for calculation.",
+      "repository": "Teal-Insights/lic-dsf-oracle",
+      "commit": "fa934c4e0433b0d2eb6baf8aec32264a64accc28",
+      "committed": "2026-03-31T03:38:42Z",
+      "headline": "docs: update README.md and add getting_started notebook"
+    },
+    {
+      "name": "lifelib",
+      "area": "Actuarial projection",
+      "summary": "Explore life insurance projections across model points, scenarios and time periods in Python.",
+      "repository": "lifelib-dev/lifelib",
+      "commit": "5247f5d2fb4448065dccabcc5bdb8d2f23dcd613",
+      "committed": "2026-12-20T05:31:54Z",
+      "headline": "DIST: Release v0.17.7",
+      "release": {
+        "tag": "v0.17.7",
+        "published": "2026-12-20T09:30:34Z"
+      }
+    },
+    {
+      "name": "modelx",
+      "area": "Actuarial projection",
+      "summary": "Study dependencies and cached calculations in Python models used for actuarial projections.",
+      "repository": "fumitoh/modelx",
+      "commit": "2ea9cd2195c400e054b494c9646c0265cf11e9a7",
+      "committed": "2026-12-17T12:55:56Z",
+      "headline": "devnotes: ItemSpaceCapDesign, decision 44: a phase goes into main thr…",
+      "release": {
+        "tag": "v0.33.0",
+        "published": "2026-09-05T03:05:47Z"
+      }
+    },
+    {
+      "name": "Cashflower",
+      "area": "Actuarial projection",
+      "summary": "Organize cash flow calculations by model point and run plan, with parallel execution and configurable outputs.",
+      "repository": "acturtle/cashflower",
+      "commit": "5d75836caebff08a4306ae6927382bf3c4cbd30c",
+      "committed": "2026-10-12T12:44:35Z",
+      "headline": "Merge pull request #548 from acturtle/develop",
+      "release": {
+        "tag": "v0.10.9",
+        "published": "2026-10-12T12:45:42Z"
+      }
+    },
+    {
+      "name": "XL Marinade",
+      "area": "Dependency audit",
+      "summary": "Compare workbook versions through formula families, cross-sheet references and VBA writes recorded in SQLite.",
+      "repository": "gaspatchio/xl-marinade",
+      "commit": "c4c293966613abe8581c4a58b7ffca62a7ead729",
+      "committed": "2026-12-22T00:24:15Z",
+      "headline": "release: v0.9.1 — calc flags unread inputs and names the cell behind …",
+      "release": {
+        "tag": "v0.9.1",
+        "published": "2026-12-22T00:25:11Z"
+      }
+    },
+    {
+      "name": "SheetGraph",
+      "area": "Dependency audit",
+      "summary": "Group repeated formula patterns and locate breaks where a cell may contain a manual override.",
+      "repository": "asharma327/sheetgraph",
+      "commit": "c137e61727dbfd7057ce2718d332c4b1e364d30b",
+      "committed": "2026-12-21T06:53:18Z",
+      "headline": "Merge pull request #5 from asharma327/release-0.2.1",
+      "release": {
+        "tag": "v0.2.1",
+        "published": "2026-12-21T06:56:28Z"
+      }
+    },
+    {
+      "name": "formulas",
+      "area": "Formula engines",
+      "summary": "Parse Excel formulas into executable calculation graphs and inspect how individual functions behave.",
+      "repository": "vinci1it2000/formulas",
+      "commit": "0b14f8f61fcc42b3a3d9ec97ce36e87337e3498f",
+      "committed": "2026-08-07T20:43:41Z",
+      "headline": "feat(docs): Add `funding.json` to outline maintainer details, project…"
+    },
+    {
+      "name": "Pycel",
+      "area": "Formula engines",
+      "summary": "Evaluate workbook dependencies on demand and reuse a saved calculation graph.",
+      "repository": "dgorissen/pycel",
+      "commit": "fda2beada3718af412bd05a1a3a97cca94e5584e",
+      "committed": "2026-12-22T07:47:13Z",
+      "headline": "Merge pull request #241 from scar164/fix/atan2-zero-zero"
+    },
+    {
+      "name": "Formualizer / SheetPort",
+      "area": "Formula engines",
+      "summary": "Declare workbook inputs, outputs and constraints and bind them to a calculation session.",
+      "repository": "PSU3D0/formualizer",
+      "commit": "8acc18ce5fe973333daad9ff05ecac34b98c2b56",
+      "committed": "2026-12-17T19:48:09Z",
+      "headline": "Merge pull request #865 from PSU3D0/fix/product-registry-lock",
+      "release": {
+        "tag": "v0.18.0",
+        "published": "2026-12-17T20:16:23Z"
+      }
+    },
+    {
+      "name": "excel2py",
+      "area": "Code generation",
+      "summary": "Generate Python classes and inspect how unknown functions are handled through Excel probes and sample lookups.",
+      "repository": "mgrazebrook/excel2py",
+      "commit": "02a7022aff05f6529eaabdbada92b346e8b88421",
+      "committed": "2020-10-23T21:12:31Z",
+      "headline": "Merge pull request #16 from mgrazebrook/feature/deprecation-collectio…"
+    },
+    {
+      "name": "excel_to_code",
+      "area": "Code generation",
+      "summary": "Select the inputs and outputs to retain when compiling a workbook into Ruby or C.",
+      "repository": "tamc/excel_to_code",
+      "commit": "5ea16cac9b46ef4efac3a16cf5ccbddcbe003e49",
+      "committed": "2020-04-04T07:05:52Z",
+      "headline": "Implement basic version of Climact's INTERPOLATE function",
+      "release": {
+        "tag": "0.3.17",
+        "published": "2018-05-08T17:18:28Z"
+      }
+    },
+    {
+      "name": "Abacus Formula Compiler",
+      "area": "Code generation",
+      "summary": "Bind workbook cells to Java interfaces, compile to JVM classes and review workbook reference tests.",
+      "repository": "formulacompiler/formulacompiler",
+      "commit": "b5575752adfd09f026302476ec6ab847edcea427",
+      "committed": "2013-10-28T16:40:52Z",
+      "headline": "compiler: Allow accessing element index when compiling array scan."
+    },
+    {
+      "name": "xl_translator",
+      "area": "Code generation",
+      "summary": "Generate Python from a workbook graph and compare the results with cached Excel values. Empty cells are skipped.",
+      "repository": "bdcbqa314159/xl_translator",
+      "commit": "617ba1ea6b1867213939d8e52ce4fc450cad15d5",
+      "committed": "2026-03-13T13:19:51Z",
+      "headline": "Tier 3 code review: fix 16 findings across language idioms, portabili…"
+    },
+    {
+      "name": "excel-twin",
+      "area": "Validation",
+      "summary": "Reconcile Python results against live spreadsheet formulas and identify formulas outside the checked paths.",
+      "repository": "D0M3N1C0X/excel-twin",
+      "commit": "6e964f5d9fd7f438e8747e1bed0f07e41dfe049a",
+      "committed": "2026-12-22T13:56:15Z",
+      "headline": "Merge pull request #22 from D0M3N1C0X/claude/project-thread-do5sit",
+      "release": {
+        "tag": "v0.1.2",
+        "published": "2026-10-23T17:17:49Z"
+      }
+    },
+    {
+      "name": "LifeMetrics",
+      "area": "Life insurance",
+      "summary": "Explore an educational Excel and VBA model for life insurance premiums, policy cash flows and reserves with Python validation.",
+      "repository": "JanudiEthmini/LifeMetrics",
+      "commit": "bab9385c7c3d8d16c321d1e9451b7fec47bca935",
+      "committed": "2026-12-16T19:49:38Z",
+      "headline": "Initial release of LifeMetrics actuarial modelling system"
+    }
+  ]
+}

@@ -99,3 +99,10 @@ export const isFilterIndex = object({
 }, runOptions);
 export const isSourceCatalog = object({ ...header, sources: array(isSourceProfile) });
 export const isRadarIndex = object({ ...header, sources: array(isSourceMetadata), quarters: array(quarter) });
+export const isExcelSnapshot = object({
+    checked: date,
+    projects: array(object({
+        repository: matches(/^[\w.-]+\/[\w.-]+$/), name: nonblank, area: nonblank, summary: nonblank,
+        committed: timestamp, commit: matches(/^[0-9a-f]{40}$/), headline: text,
+    }, { release: object({ tag: nonblank, published: timestamp }) })),
+});
