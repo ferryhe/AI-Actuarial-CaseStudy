@@ -321,13 +321,13 @@
       "source": "gibson-neural-reserving",
       "topic": "Research",
       "observed_on": "2026-12-19",
-      "id": "375abe2182ff468b890c496f8048d0c9ec209132966a156ee645b0f9d28db363"
+      "id": "632299d78cdf0d7bdc5ef55eb8f2e76f7ffb50cfd42edc220088aced0f7aafb7"
     },
     {
       "source": "prism-17",
       "topic": "Tooling",
       "observed_on": "2026-12-18",
-      "id": "40bead53b7ae413d07b9bb95ff745902c4787b27f1f24020b32d7dede3840025"
+      "id": "c666d94364c09e12e275b8e4e76841c6e2339b36821428df66600e3aefd05724"
     },
     {
       "source": "soa-research",
@@ -516,5 +516,5 @@
       "id": "5378f5f0f8c4758af3456387257a7d2a955150f080701b41cf0e9208b54c3a7e"
     }
   ],
-  "search_file": "search-4a097e1384cfeb379d34adc8b21f366d2326898b2e920483bae3519feb5e40f2.json"
+  "search_file": "search-fea7c998cb0114555eaf31a12b6e9618cc93953be7014fc440805af00cf2e2cc.json"
 }
