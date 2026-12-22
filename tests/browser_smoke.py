@@ -474,6 +474,39 @@ def check_standalone(browser, base, docs):
     print("R13.2–3 and R22.3 browser subsets: independent Sources/Radar requests and selected Q2/Q3/Q4 counts of 1/2/7.")
 
 
+def check_excel(browser, base, docs):
+    projects = read_json(docs, "excel/projects.json")["projects"]
+    feed = read_json(docs, "data/updates.json")
+    with fresh_page(browser, base, 390, 844, touch=True) as (page, requests):
+        page.goto(base + "excel/")
+        cards = page.locator("#projects article")
+        expect(cards).to_have_count(len(projects))
+        check_no_overflow(page)
+        page.locator("#area").select_option("Validation")
+        page.locator("#search").fill("excel-TWIN")
+        expect(cards).to_have_count(1)
+        check_json_requests(requests, ["excel/projects.json"])
+        review = {**feed["events"][0], "url": "https://github.com/d0m3n1c0x/excel-twin/pull/7",
+                  "title": "Reconciliation checks"}
+        page.route(base + "data/updates.json", lambda route: route.fulfill(json={**feed, "events": [review]}))
+        page.locator("#activity").click()
+        expect(cards.filter(has_text="Monitor review")).to_have_count(1)
+        expect(cards.get_by_text("Release", exact=True)).to_have_count(1)
+        expect(cards.locator("a[href*='/commit/']")).to_have_count(1)
+        check_no_overflow(page)
+        page.locator("#directory").click()
+        page.locator("#search").fill("unmatched-project")
+        expect(page.locator("#projects")).to_contain_text("No matches")
+        page.locator("#reset").click()
+        expect(cards).to_have_count(len(projects))
+        check_json_requests(requests, ["excel/projects.json", "data/updates.json"])
+        page.route(base + "data/updates.json", lambda route: route.abort())
+        cards.filter(has_text="LifeMetrics").get_by_text("Updates", exact=True).click()
+        expect(page.locator("#warning")).to_contain_text("could not be loaded")
+        expect(cards.locator("a[href*='/commit/']")).to_have_count(1)
+    print("Excel directory, search, filters, releases, linked reviews and partial failure passed.")
+
+
 def check_proposals(browser, base):
     with fresh_page(browser, base) as (page, requests):
         page.goto(base + "contributions/")
@@ -805,6 +838,7 @@ def smoke(docs, channel, legacy):
                 check_updates(browser, base, docs, index, legacy)
                 if not legacy:
                     check_updates_jump(browser, base, docs, index["events"])
+                    check_excel(browser, base, docs)
                 check_standalone(browser, base, docs)
                 check_proposals(browser, base)
                 check_detail_failures(browser, base, docs, index, legacy)

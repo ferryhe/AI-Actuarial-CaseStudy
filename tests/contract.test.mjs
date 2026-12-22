@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
   isEvent, isFeed, isFilterIndex, isFilterRow, isQuarter, isRadarIndex, isRun, isSearchIndex,
-  isSourceCatalog, isSourceMetadata, isSourceProfile,
+  isExcelSnapshot, isSourceCatalog, isSourceMetadata, isSourceProfile,
 } from "../contracts/v1.ts";
 
 const id = "a".repeat(64);
@@ -22,6 +23,19 @@ const feed = {
 const index = { ...header, timezone: feed.timezone, sources: [source], events: [row], search_file: "search-" + id + ".json" };
 const catalog = { ...header, sources: [profile] };
 const radar = { ...header, sources: [source], quarters: ["2026-Q4"] };
+
+test("Excel watch has unique public projects and dated revisions", () => {
+  const snapshot = JSON.parse(readFileSync(new URL("../docs/excel/projects.json", import.meta.url), "utf8"));
+  assert.ok(isExcelSnapshot(snapshot));
+  const names = new Set(snapshot.projects.map(p => p.repository.toLowerCase()));
+  assert.equal(names.size, snapshot.projects.length);
+  for (const name of ["bdcbqa314159/xl_translator", "d0m3n1c0x/excel-twin", "janudiethmini/lifemetrics"]) {
+    assert.ok(names.has(name));
+  }
+  for (const invalid of [{commit: "HEAD"}, {committed: "today"}, {release: {tag: "v1"}}, {repository: url}]) {
+    assert.equal(isExcelSnapshot({...snapshot, projects: [{...snapshot.projects[0], ...invalid}]}), false);
+  }
+});
 
 const cases = [
   ["source metadata", isSourceMetadata, source, { ...source, country: 7 }, { ...source, kind: "unknown" }],
