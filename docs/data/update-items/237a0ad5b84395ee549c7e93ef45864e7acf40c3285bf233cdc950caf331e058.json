@@ -1,0 +1,10 @@
+{
+  "source": "osm-insurance-skills",
+  "title": "How accurately do AI assistants rank Australian super funds by fees?",
+  "url": "https://github.com/open-source-modelling/insurance_skills/tree/main/llm-rankings/australia-super",
+  "observed_on": "2026-12-22",
+  "published_on": "2026-10-26",
+  "topic": "Research",
+  "kind": "Research review",
+  "summary": "Three language models each ranked 30 Australian superannuation products five times for one member profile without web search. Their average rankings correlated more closely with one another (0.73–0.83) than with the ranking based on published fees (0.15–0.42). The repository includes fee sources, saved responses and scoring code."
+}

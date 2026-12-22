@@ -1,0 +1,10 @@
+{
+  "source": "osm-insurance-skills",
+  "title": "Querying historical EIOPA risk-free curves with a Claude skill",
+  "url": "https://github.com/open-source-modelling/insurance_skills/tree/main/historic-eiopa-yield-curve/historic-eiopa-yield-curve",
+  "observed_on": "2026-12-22",
+  "published_on": "2026-09-03",
+  "topic": "Tooling",
+  "kind": "Case study",
+  "summary": "The assistant translates questions about historical discount rates into calls to an offline Python tool. The bundled EIOPA data support comparisons across dates and currencies, forward rates and Solvency II shocks. Coverage depends on the installed data snapshot."
+}

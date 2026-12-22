@@ -1,0 +1,10 @@
+{
+  "source": "osm-insurance-skills",
+  "title": "Testing Excel workbooks with plain-language instructions",
+  "url": "https://github.com/open-source-modelling/insurance_skills/tree/main/spontaneous-testing-for-excel/spontaneous-testing-for-excel",
+  "observed_on": "2026-12-22",
+  "published_on": "2026-09-05",
+  "topic": "Tooling",
+  "kind": "Case study",
+  "summary": "Workbook owners write tests on a TEST sheet. A Claude skill records the evidence and verdict for each test. A Python checker compares workbook snapshots to flag edits outside the result columns and passing verdicts with no cell references."
+}

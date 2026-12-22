@@ -341,6 +341,33 @@
       "topic": "Research",
       "summary": "Research at Stellenbosch University on how neural networks can refine classical claims reserving models using simulated portfolios.",
       "country": "ZA"
+    },
+    {
+      "id": "osm-insurance-skills",
+      "name": "Open-Source Modelling · Insurance Skills",
+      "kind": "github",
+      "url": "https://github.com/open-source-modelling/insurance_skills",
+      "region": "Europe",
+      "topic": "Tooling",
+      "summary": "Claude skills for Excel testing, unit-linked fund data checks and historical EIOPA curve queries, plus studies of how language models rank pensions and life insurers."
+    },
+    {
+      "id": "osm-sfcr-2024",
+      "name": "Open-Source Modelling · SFCR 2024",
+      "kind": "github",
+      "url": "https://github.com/open-source-modelling/SFCR_using_Mistral_2024",
+      "region": "Europe",
+      "topic": "Case study",
+      "summary": "Jupyter notebooks use Mistral AI to extract balance sheets from 2024 Solvency and Financial Condition Reports and check the resulting tables."
+    },
+    {
+      "id": "osm-sfcr-2025",
+      "name": "Open-Source Modelling · SFCR 2025",
+      "kind": "github",
+      "url": "https://github.com/open-source-modelling/SFCR_using_Mistral_2025",
+      "region": "Europe",
+      "topic": "Case study",
+      "summary": "Python scripts use Mistral OCR to extract three regulatory tables from 2025 insurer reports and compare the results with manually reviewed data."
     }
   ],
   "topics": [
@@ -351,6 +378,76 @@
     "Education"
   ],
   "events": [
+    {
+      "source": "osm-insurance-skills",
+      "title": "How accurately do AI assistants rank Australian super funds by fees?",
+      "url": "https://github.com/open-source-modelling/insurance_skills/tree/main/llm-rankings/australia-super",
+      "observed_on": "2026-12-22",
+      "published_on": "2026-10-26",
+      "topic": "Research",
+      "kind": "Research review",
+      "summary": "Three language models each ranked 30 Australian superannuation products five times for one member profile without web search. Their average rankings correlated more closely with one another (0.73–0.83) than with the ranking based on published fees (0.15–0.42). The repository includes fee sources, saved responses and scoring code."
+    },
+    {
+      "source": "osm-insurance-skills",
+      "title": "How AI assistants rank Italian life insurers for different customers",
+      "url": "https://github.com/open-source-modelling/insurance_skills/tree/main/llm-rankings/italy-life",
+      "observed_on": "2026-12-22",
+      "published_on": "2026-09-27",
+      "topic": "Research",
+      "kind": "Research review",
+      "summary": "The study asks Claude, GPT and Gemini to rank Italian life insurers for a customer profile and explain each position. Repeated runs let researchers compare the reasons and rankings across models. The exercise measures how assistants describe insurers and does not establish product suitability."
+    },
+    {
+      "source": "osm-insurance-skills",
+      "title": "Checking quarterly unit-linked fund data before analysis",
+      "url": "https://github.com/open-source-modelling/insurance_skills/tree/main/validate-ul-fund-data/validate-ul-fund-data",
+      "observed_on": "2026-12-22",
+      "published_on": "2026-09-07",
+      "topic": "Tooling",
+      "kind": "Case study",
+      "summary": "A Claude skill runs 22 Python checks on a quarterly unit-linked fund extract. A separate Excel report identifies failed rules and affected records so the data provider can correct the input before analysis."
+    },
+    {
+      "source": "osm-insurance-skills",
+      "title": "Testing Excel workbooks with plain-language instructions",
+      "url": "https://github.com/open-source-modelling/insurance_skills/tree/main/spontaneous-testing-for-excel/spontaneous-testing-for-excel",
+      "observed_on": "2026-12-22",
+      "published_on": "2026-09-05",
+      "topic": "Tooling",
+      "kind": "Case study",
+      "summary": "Workbook owners write tests on a TEST sheet. A Claude skill records the evidence and verdict for each test. A Python checker compares workbook snapshots to flag edits outside the result columns and passing verdicts with no cell references."
+    },
+    {
+      "source": "osm-insurance-skills",
+      "title": "Querying historical EIOPA risk-free curves with a Claude skill",
+      "url": "https://github.com/open-source-modelling/insurance_skills/tree/main/historic-eiopa-yield-curve/historic-eiopa-yield-curve",
+      "observed_on": "2026-12-22",
+      "published_on": "2026-09-03",
+      "topic": "Tooling",
+      "kind": "Case study",
+      "summary": "The assistant translates questions about historical discount rates into calls to an offline Python tool. The bundled EIOPA data support comparisons across dates and currencies, forward rates and Solvency II shocks. Coverage depends on the installed data snapshot."
+    },
+    {
+      "source": "osm-sfcr-2025",
+      "title": "Checking Mistral OCR against reviewed 2025 solvency tables",
+      "url": "https://github.com/open-source-modelling/SFCR_using_Mistral_2025/tree/main/Code",
+      "observed_on": "2026-12-22",
+      "published_on": "2026-05-14",
+      "topic": "Case study",
+      "kind": "Case study",
+      "summary": "The 2025 SFCR project covers 22 Italian life insurers and expands extraction to balance sheets, own funds and standard-formula solvency capital requirements. Python scripts check accounting relationships in corrected tables and separately compare raw OCR values with the reviewed figures."
+    },
+    {
+      "source": "osm-sfcr-2024",
+      "title": "Extracting balance sheets from 2024 Italian insurer reports with Mistral AI",
+      "url": "https://github.com/open-source-modelling/SFCR_using_Mistral_2024/tree/main",
+      "observed_on": "2026-12-22",
+      "published_on": "2025-09-23",
+      "topic": "Case study",
+      "kind": "Case study",
+      "summary": "Three notebooks cover extraction, cleanup and consistency checks for balance sheets from 18 Italian life insurers’ Solvency and Financial Condition Reports (SFCRs). Reviewers identify the relevant PDF pages and inspect the final figures manually."
+    },
     {
       "source": "gibson-neural-reserving",
       "title": "Neural networks as refinements, not replacements, of classical actuarial reserving models",

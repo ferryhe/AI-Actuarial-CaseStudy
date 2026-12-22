@@ -1,0 +1,10 @@
+{
+  "source": "osm-insurance-skills",
+  "title": "How AI assistants rank Italian life insurers for different customers",
+  "url": "https://github.com/open-source-modelling/insurance_skills/tree/main/llm-rankings/italy-life",
+  "observed_on": "2026-12-22",
+  "published_on": "2026-09-27",
+  "topic": "Research",
+  "kind": "Research review",
+  "summary": "The study asks Claude, GPT and Gemini to rank Italian life insurers for a customer profile and explain each position. Repeated runs let researchers compare the reasons and rankings across models. The exercise measures how assistants describe insurers and does not establish product suitability."
+}

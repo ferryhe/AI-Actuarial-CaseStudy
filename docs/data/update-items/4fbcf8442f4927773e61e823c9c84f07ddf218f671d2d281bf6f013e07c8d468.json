@@ -1,0 +1,10 @@
+{
+  "source": "osm-sfcr-2025",
+  "title": "Checking Mistral OCR against reviewed 2025 solvency tables",
+  "url": "https://github.com/open-source-modelling/SFCR_using_Mistral_2025/tree/main/Code",
+  "observed_on": "2026-12-22",
+  "published_on": "2026-05-14",
+  "topic": "Case study",
+  "kind": "Case study",
+  "summary": "The 2025 SFCR project covers 22 Italian life insurers and expands extraction to balance sheets, own funds and standard-formula solvency capital requirements. Python scripts check accounting relationships in corrected tables and separately compare raw OCR values with the reviewed figures."
+}

@@ -1,0 +1,10 @@
+{
+  "source": "osm-insurance-skills",
+  "title": "Checking quarterly unit-linked fund data before analysis",
+  "url": "https://github.com/open-source-modelling/insurance_skills/tree/main/validate-ul-fund-data/validate-ul-fund-data",
+  "observed_on": "2026-12-22",
+  "published_on": "2026-09-07",
+  "topic": "Tooling",
+  "kind": "Case study",
+  "summary": "A Claude skill runs 22 Python checks on a quarterly unit-linked fund extract. A separate Excel report identifies failed rules and affected records so the data provider can correct the input before analysis."
+}
