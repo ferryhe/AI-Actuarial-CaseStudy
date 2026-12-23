@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "projects": [
     {
       "name": "portxlpy",
@@ -151,9 +151,9 @@
       "area": "Formula engines",
       "summary": "Evaluate workbook dependencies on demand and reuse a saved calculation graph.",
       "repository": "dgorissen/pycel",
-      "commit": "fda2beada3718af412bd05a1a3a97cca94e5584e",
-      "committed": "2026-12-22T07:47:13Z",
-      "headline": "Merge pull request #241 from scar164/fix/atan2-zero-zero"
+      "commit": "b5b1565e28b4d83dd09de8c59cad2c9b592e3292",
+      "committed": "2026-12-22T22:35:28Z",
+      "headline": "Merge pull request #245 from JonathaCosta10/fix/power-zero-zero"
     },
     {
       "name": "Formualizer / SheetPort",
@@ -213,12 +213,12 @@
       "area": "Validation",
       "summary": "Reconcile Python results against live spreadsheet formulas and identify formulas outside the checked paths.",
       "repository": "D0M3N1C0X/excel-twin",
-      "commit": "6e964f5d9fd7f438e8747e1bed0f07e41dfe049a",
-      "committed": "2026-12-22T13:56:15Z",
-      "headline": "Merge pull request #22 from D0M3N1C0X/claude/project-thread-do5sit",
+      "commit": "015e8304e7afb4b24a09f6e8e75412f387ff468f",
+      "committed": "2026-12-23T09:41:11Z",
+      "headline": "Merge pull request #24 from D0M3N1C0X/claude/project-thread-3l9s1d",
       "release": {
-        "tag": "v0.1.2",
-        "published": "2026-10-23T17:17:49Z"
+        "tag": "v0.4.2",
+        "published": "2026-12-23T09:50:14Z"
       }
     },
     {
