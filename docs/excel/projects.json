@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "projects": [
     {
       "name": "portxlpy",
@@ -15,12 +15,12 @@
       "area": "Code generation",
       "summary": "Trace a target cell to its inputs and export a Python package with links back to workbook coordinates.",
       "repository": "Teal-Insights/excel-grapher",
-      "commit": "6b4baf5d96f46c8dd08b98281a51304867eea6e9",
-      "committed": "2026-12-18T20:56:57Z",
-      "headline": "chore: v25.3.0 [skip ci]",
+      "commit": "19450d5338362cdab1a1afc9dd9ff36a450095ea",
+      "committed": "2026-12-24T03:10:00Z",
+      "headline": "chore: v25.3.2 [skip ci]",
       "release": {
-        "tag": "v25.3.0",
-        "published": "2026-12-18T20:57:01Z"
+        "tag": "v25.3.2",
+        "published": "2026-12-24T03:10:06Z"
       }
     },
     {
@@ -213,9 +213,9 @@
       "area": "Validation",
       "summary": "Reconcile Python results against live spreadsheet formulas and identify formulas outside the checked paths.",
       "repository": "D0M3N1C0X/excel-twin",
-      "commit": "015e8304e7afb4b24a09f6e8e75412f387ff468f",
-      "committed": "2026-12-23T09:41:11Z",
-      "headline": "Merge pull request #24 from D0M3N1C0X/claude/project-thread-3l9s1d",
+      "commit": "1aa4259db45d7b5947a00ef8f8b06906f6908d6f",
+      "committed": "2026-12-24T12:05:32Z",
+      "headline": "Merge pull request #27 from D0M3N1C0X/claude/project-thread-do5sit",
       "release": {
         "tag": "v0.4.2",
         "published": "2026-12-23T09:50:14Z"

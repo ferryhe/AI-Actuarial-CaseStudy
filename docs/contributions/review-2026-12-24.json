@@ -1,0 +1,69 @@
+{
+  "review_date": "2026-12-24",
+  "published_on_monitor": "2026-12-24",
+  "summary": "Two new Updates cover Excel dependency tracing and formula checks. The Lumen-17 Update covers configuring the expense close for an insurer’s ledger and limiting ledger text in routine review.",
+  "events": [
+    {
+      "source": "excel-grapher",
+      "title": "Excel Grapher skips quoted text when tracing formula dependencies",
+      "url": "https://github.com/Teal-Insights/excel-grapher/commit/9919d2d0d330ac4fe3a85ab71042652045d4b3d3",
+      "observed_on": "2026-12-24",
+      "published_on": "2026-12-24",
+      "topic": "Tooling",
+      "kind": "Tool update",
+      "summary": "Excel Grapher v25.3.2 stops treating cell-like text inside quoted strings as a dependency. The upstream regression test also checks that the parser still follows the reference in `INDIRECT(\"B1\")`. Reviewers can use this example to spot extra edges in a workbook dependency graph."
+    },
+    {
+      "source": "excel-twin",
+      "title": "excel-twin flags likely workbook formula mistakes and suggests fixes",
+      "url": "https://github.com/D0M3N1C0X/excel-twin/tree/1aa4259db45d7b5947a00ef8f8b06906f6908d6f",
+      "observed_on": "2026-12-24",
+      "published_on": "2026-12-24",
+      "topic": "Tooling",
+      "kind": "Tool update",
+      "summary": "The project’s main branch checks for inconsistent formulas, overwritten formulas and totals that stop short. It suggests fixes where neighboring formulas establish a pattern and can export an offline HTML report. The checks help reviewers decide which cells to inspect before recalculating the workbook."
+    },
+    {
+      "source": "prism-17",
+      "title": "Lumen-17 explores IFRS 17 expense attribution with AI-assisted review",
+      "url": "https://github.com/fxcarttanneur/prism-17-ifrs17-expenses",
+      "observed_on": "2026-12-18",
+      "topic": "Tooling",
+      "kind": "Case study",
+      "summary": "GitHub update (2026-12-24 10:48 UTC) — The main branch lets insurers configure the expense close for their own ledgers using cost-centre tables, policy settings and mappings for source extracts. The Claude skill’s routine review omits vendor names and ledger descriptions, which controllers can inspect in a separate local report. Lumen-17, formerly Prism-17, is a prototype for allocating life-insurance expenses under IFRS 17. The original GitHub URL redirects to the renamed repository, and the current Python package is `lumen17`. The workflow combines deterministic allocation and reconciliation with local exception review and human sign-off. The Claude skill can run the synthetic monthly close and review exceptions without an API key. If an input file changes after review, the close must be rerun and reviewed before it can be locked. Version 0.2.0 adds automated checks that recompute the synthetic case-study results and flag discrepancies in figures quoted by the white paper. The main branch documents which reconciliation failures stop the close and when a controller must approve a proposed reclassification. The published case study and upstream tests use synthetic data."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "2026-12-24 N01",
+      "url": "https://github.com/Teal-Insights/excel-grapher/commit/9919d2d0d330ac4fe3a85ab71042652045d4b3d3",
+      "version_url": "https://github.com/Teal-Insights/excel-grapher/commit/19450d5338362cdab1a1afc9dd9ff36a450095ea",
+      "release_url": "https://github.com/Teal-Insights/excel-grapher/releases/tag/v25.3.2",
+      "upstream_updated_at": "2026-12-24T03:10:06Z"
+    },
+    {
+      "id": "2026-12-24 N02",
+      "url": "https://github.com/D0M3N1C0X/excel-twin/tree/1aa4259db45d7b5947a00ef8f8b06906f6908d6f",
+      "version_url": "https://github.com/D0M3N1C0X/excel-twin/commit/1aa4259db45d7b5947a00ef8f8b06906f6908d6f",
+      "upstream_updated_at": "2026-12-24T12:05:32Z"
+    },
+    {
+      "id": "2026-12-24 M01 #43",
+      "url": "https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/pull/43",
+      "version_url": "https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/commit/3f75396319e9ec1aad1ca376db8dd5ad333a7901",
+      "upstream_updated_at": "2026-12-24T08:27:06Z"
+    },
+    {
+      "id": "2026-12-24 M01 #48",
+      "url": "https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/pull/48",
+      "version_url": "https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/commit/90f07f36894dbf52ecae9bf73b766fc7dd5a5d40",
+      "upstream_updated_at": "2026-12-24T10:28:27Z"
+    },
+    {
+      "id": "2026-12-24 M01 #52",
+      "url": "https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/pull/52",
+      "version_url": "https://github.com/fxcarttanneur/lumen-17-ifrs17-expenses/commit/1a8d55c8f8d7a651a094dd605a42fe19cf53aca9",
+      "upstream_updated_at": "2026-12-24T10:48:57Z"
+    }
+  ]
+}

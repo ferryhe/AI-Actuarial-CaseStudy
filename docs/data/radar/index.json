@@ -327,6 +327,22 @@
       "url": "https://github.com/open-source-modelling/SFCR_using_Mistral_2025",
       "region": "Europe",
       "topic": "Case study"
+    },
+    {
+      "id": "excel-grapher",
+      "name": "Excel Grapher",
+      "kind": "github",
+      "url": "https://github.com/Teal-Insights/excel-grapher",
+      "region": "Global",
+      "topic": "Tooling"
+    },
+    {
+      "id": "excel-twin",
+      "name": "excel-twin",
+      "kind": "github",
+      "url": "https://github.com/D0M3N1C0X/excel-twin",
+      "region": "Global",
+      "topic": "Tooling"
     }
   ],
   "quarters": [

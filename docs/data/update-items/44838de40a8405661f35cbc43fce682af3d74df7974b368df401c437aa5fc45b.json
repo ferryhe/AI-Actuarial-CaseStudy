@@ -1,0 +1,10 @@
+{
+  "source": "excel-grapher",
+  "title": "Excel Grapher skips quoted text when tracing formula dependencies",
+  "url": "https://github.com/Teal-Insights/excel-grapher/commit/9919d2d0d330ac4fe3a85ab71042652045d4b3d3",
+  "observed_on": "2026-12-24",
+  "published_on": "2026-12-24",
+  "topic": "Tooling",
+  "kind": "Tool update",
+  "summary": "Excel Grapher v25.3.2 stops treating cell-like text inside quoted strings as a dependency. The upstream regression test also checks that the parser still follows the reference in `INDIRECT(\"B1\")`. Reviewers can use this example to spot extra edges in a workbook dependency graph."
+}

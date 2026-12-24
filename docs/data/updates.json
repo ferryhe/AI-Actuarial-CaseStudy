@@ -368,6 +368,24 @@
       "region": "Europe",
       "topic": "Case study",
       "summary": "Python scripts use Mistral OCR to extract three regulatory tables from 2025 insurer reports and compare the results with manually reviewed data."
+    },
+    {
+      "id": "excel-grapher",
+      "name": "Excel Grapher",
+      "kind": "github",
+      "url": "https://github.com/Teal-Insights/excel-grapher",
+      "region": "Global",
+      "topic": "Tooling",
+      "summary": "Trace formula dependencies to workbook coordinates and export a Python package."
+    },
+    {
+      "id": "excel-twin",
+      "name": "excel-twin",
+      "kind": "github",
+      "url": "https://github.com/D0M3N1C0X/excel-twin",
+      "region": "Global",
+      "topic": "Tooling",
+      "summary": "Review workbook formulas and reconcile calculated results across spreadsheet and Python workflows."
     }
   ],
   "topics": [
@@ -378,6 +396,26 @@
     "Education"
   ],
   "events": [
+    {
+      "source": "excel-grapher",
+      "title": "Excel Grapher skips quoted text when tracing formula dependencies",
+      "url": "https://github.com/Teal-Insights/excel-grapher/commit/9919d2d0d330ac4fe3a85ab71042652045d4b3d3",
+      "observed_on": "2026-12-24",
+      "published_on": "2026-12-24",
+      "topic": "Tooling",
+      "kind": "Tool update",
+      "summary": "Excel Grapher v25.3.2 stops treating cell-like text inside quoted strings as a dependency. The upstream regression test also checks that the parser still follows the reference in `INDIRECT(\"B1\")`. Reviewers can use this example to spot extra edges in a workbook dependency graph."
+    },
+    {
+      "source": "excel-twin",
+      "title": "excel-twin flags likely workbook formula mistakes and suggests fixes",
+      "url": "https://github.com/D0M3N1C0X/excel-twin/tree/1aa4259db45d7b5947a00ef8f8b06906f6908d6f",
+      "observed_on": "2026-12-24",
+      "published_on": "2026-12-24",
+      "topic": "Tooling",
+      "kind": "Tool update",
+      "summary": "The project’s main branch checks for inconsistent formulas, overwritten formulas and totals that stop short. It suggests fixes where neighboring formulas establish a pattern and can export an offline HTML report. The checks help reviewers decide which cells to inspect before recalculating the workbook."
+    },
     {
       "source": "osm-insurance-skills",
       "title": "How accurately do AI assistants rank Australian super funds by fees?",
@@ -464,7 +502,7 @@
       "observed_on": "2026-12-18",
       "topic": "Tooling",
       "kind": "Case study",
-      "summary": "GitHub update (2026-12-23 05:40 UTC) — The main branch adds a Claude skill that runs a synthetic monthly expense close and reviews exceptions locally without an API key. The close now refuses to lock if an input file has changed since review, so the controller must review a fresh close before finalizing it. Lumen-17, formerly Prism-17, is a prototype for allocating life-insurance expenses under IFRS 17 using synthetic data. The original GitHub URL redirects to the renamed repository, and the current Python package is `lumen17`. Deterministic allocation and reconciliation are paired with an agent that proposes exception classifications and human sign-off. Version 0.2.0 adds automated checks that recompute the synthetic case-study results and flag discrepancies in figures quoted by the white paper. The main branch documents which reconciliation failures stop the close and when a controller must approve a proposed reclassification. The repository describes a demonstration, and independent production validation has not been established."
+      "summary": "GitHub update (2026-12-24 10:48 UTC) — The main branch lets insurers configure the expense close for their own ledgers using cost-centre tables, policy settings and mappings for source extracts. The Claude skill’s routine review omits vendor names and ledger descriptions, which controllers can inspect in a separate local report. Lumen-17, formerly Prism-17, is a prototype for allocating life-insurance expenses under IFRS 17. The original GitHub URL redirects to the renamed repository, and the current Python package is `lumen17`. The workflow combines deterministic allocation and reconciliation with local exception review and human sign-off. The Claude skill can run the synthetic monthly close and review exceptions without an API key. If an input file changes after review, the close must be rerun and reviewed before it can be locked. Version 0.2.0 adds automated checks that recompute the synthetic case-study results and flag discrepancies in figures quoted by the white paper. The main branch documents which reconciliation failures stop the close and when a controller must approve a proposed reclassification. The published case study and upstream tests use synthetic data."
     },
     {
       "source": "soa-research",

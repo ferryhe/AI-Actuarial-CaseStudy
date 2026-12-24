@@ -338,9 +338,37 @@
       "url": "https://github.com/open-source-modelling/SFCR_using_Mistral_2025",
       "region": "Europe",
       "topic": "Case study"
+    },
+    {
+      "id": "excel-grapher",
+      "name": "Excel Grapher",
+      "kind": "github",
+      "url": "https://github.com/Teal-Insights/excel-grapher",
+      "region": "Global",
+      "topic": "Tooling"
+    },
+    {
+      "id": "excel-twin",
+      "name": "excel-twin",
+      "kind": "github",
+      "url": "https://github.com/D0M3N1C0X/excel-twin",
+      "region": "Global",
+      "topic": "Tooling"
     }
   ],
   "events": [
+    {
+      "source": "excel-grapher",
+      "topic": "Tooling",
+      "observed_on": "2026-12-24",
+      "id": "44838de40a8405661f35cbc43fce682af3d74df7974b368df401c437aa5fc45b"
+    },
+    {
+      "source": "excel-twin",
+      "topic": "Tooling",
+      "observed_on": "2026-12-24",
+      "id": "35a2ac40a415f984ddce5d2cb41aa5fb19f465d2f3366244e19da0a69179fe76"
+    },
     {
       "source": "osm-insurance-skills",
       "topic": "Research",
@@ -393,7 +421,7 @@
       "source": "prism-17",
       "topic": "Tooling",
       "observed_on": "2026-12-18",
-      "id": "3f6ac90746365d15a55bda8e4cf95f6869651527e6cbde1199954a6861f34b4d"
+      "id": "b7e8058b507fb7f009a7bb11c89cdddd8bd0bd2004b5ef01af1192b3a8a1eaab"
     },
     {
       "source": "soa-research",
@@ -582,5 +610,5 @@
       "id": "5378f5f0f8c4758af3456387257a7d2a955150f080701b41cf0e9208b54c3a7e"
     }
   ],
-  "search_file": "search-d67b791fbfb04626a992edc1853c67b2cdbd1272e1b46b8afa2e321ec5c4b13d.json"
+  "search_file": "search-9776113484232d581620cbae85062f3f5531b0e829aa50f9024ca9ba7bf4c30b.json"
 }
