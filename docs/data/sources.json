@@ -357,6 +357,24 @@
       "region": "Europe",
       "topic": "Case study",
       "summary": "Python scripts use Mistral OCR to extract three regulatory tables from 2025 insurer reports and compare the results with manually reviewed data."
+    },
+    {
+      "id": "excel-grapher",
+      "name": "Excel Grapher",
+      "kind": "github",
+      "url": "https://github.com/Teal-Insights/excel-grapher",
+      "region": "Global",
+      "topic": "Tooling",
+      "summary": "Trace formula dependencies to workbook coordinates and export a Python package."
+    },
+    {
+      "id": "excel-twin",
+      "name": "excel-twin",
+      "kind": "github",
+      "url": "https://github.com/D0M3N1C0X/excel-twin",
+      "region": "Global",
+      "topic": "Tooling",
+      "summary": "Review workbook formulas and reconcile calculated results across spreadsheet and Python workflows."
     }
   ],
   "topics": [
