@@ -361,13 +361,13 @@
       "source": "excel-grapher",
       "topic": "Tooling",
       "observed_on": "2026-12-24",
-      "id": "44838de40a8405661f35cbc43fce682af3d74df7974b368df401c437aa5fc45b"
+      "id": "f051f956a89066f1de0c45a3a21749d8f836acccf552b39d4898dfb3275dd095"
     },
     {
       "source": "excel-twin",
       "topic": "Tooling",
       "observed_on": "2026-12-24",
-      "id": "35a2ac40a415f984ddce5d2cb41aa5fb19f465d2f3366244e19da0a69179fe76"
+      "id": "0b167c0819255d09e7593740bcfdb62f8002fba992f4c370730c1368efa87389"
     },
     {
       "source": "osm-insurance-skills",
@@ -421,7 +421,7 @@
       "source": "prism-17",
       "topic": "Tooling",
       "observed_on": "2026-12-18",
-      "id": "b7e8058b507fb7f009a7bb11c89cdddd8bd0bd2004b5ef01af1192b3a8a1eaab"
+      "id": "229ffd2836a7e04ebf685a3265467e1b9216abb9cdf5cf4c28fcd5fb678cbbe9"
     },
     {
       "source": "soa-research",
@@ -610,5 +610,5 @@
       "id": "5378f5f0f8c4758af3456387257a7d2a955150f080701b41cf0e9208b54c3a7e"
     }
   ],
-  "search_file": "search-9776113484232d581620cbae85062f3f5531b0e829aa50f9024ca9ba7bf4c30b.json"
+  "search_file": "search-814694f14723379c506b44d70e1fe866ca99bda082b243735c77ffb7d73bb8a5.json"
 }

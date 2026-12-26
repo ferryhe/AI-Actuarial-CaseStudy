@@ -1,0 +1,10 @@
+{
+  "source": "excel-twin",
+  "title": "excel-twin flags likely workbook formula mistakes and suggests fixes",
+  "url": "https://github.com/D0M3N1C0X/excel-twin/tree/1aa4259db45d7b5947a00ef8f8b06906f6908d6f",
+  "observed_on": "2026-12-24",
+  "published_on": "2026-12-24",
+  "topic": "Tooling",
+  "kind": "Tool update",
+  "summary": "GitHub update (2026-12-24 18:26 UTC) — excel-twin v0.7.0 adds a GitHub Action mode that flags likely formula problems in pull requests without requiring LibreOffice. After examining 1,154 public workbooks, the project refined its rules to allow intentional patterns, such as restarted date sequences, and grouped repeated formula errors to make reports easier to review. The tool checks for inconsistent formulas, overwritten formulas and totals that stop short. It suggests fixes where neighboring formulas establish a pattern and can export an offline HTML report. The checks help reviewers decide which cells to inspect before recalculating the workbook."
+}
