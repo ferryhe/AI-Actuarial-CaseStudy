@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-24",
+  "checked": "2026-12-26",
   "projects": [
     {
       "name": "portxlpy",
@@ -15,12 +15,12 @@
       "area": "Code generation",
       "summary": "Trace a target cell to its inputs and export a Python package with links back to workbook coordinates.",
       "repository": "Teal-Insights/excel-grapher",
-      "commit": "19450d5338362cdab1a1afc9dd9ff36a450095ea",
-      "committed": "2026-12-24T03:10:00Z",
-      "headline": "chore: v25.3.2 [skip ci]",
+      "commit": "a454ced8bcae37436e1ff47f84ec1f82f0f93842",
+      "committed": "2026-12-26T03:26:56Z",
+      "headline": "Merge pull request #1119 from Teal-Insights/cursor/binding-identifier…",
       "release": {
-        "tag": "v25.3.2",
-        "published": "2026-12-24T03:10:06Z"
+        "tag": "v25.4.0",
+        "published": "2026-12-24T16:44:21Z"
       }
     },
     {
@@ -77,9 +77,9 @@
       "area": "Actuarial projection",
       "summary": "Explore life insurance projections across model points, scenarios and time periods in Python.",
       "repository": "lifelib-dev/lifelib",
-      "commit": "5247f5d2fb4448065dccabcc5bdb8d2f23dcd613",
-      "committed": "2026-12-20T05:31:54Z",
-      "headline": "DIST: Release v0.17.7",
+      "commit": "7d6bedb9303d727bc4deb33d6c131ed768a46474",
+      "committed": "2026-12-26T15:23:02Z",
+      "headline": "DIST: Release v0.17.8",
       "release": {
         "tag": "v0.17.7",
         "published": "2026-12-20T09:30:34Z"
@@ -151,9 +151,9 @@
       "area": "Formula engines",
       "summary": "Evaluate workbook dependencies on demand and reuse a saved calculation graph.",
       "repository": "dgorissen/pycel",
-      "commit": "b5b1565e28b4d83dd09de8c59cad2c9b592e3292",
-      "committed": "2026-12-22T22:35:28Z",
-      "headline": "Merge pull request #245 from JonathaCosta10/fix/power-zero-zero"
+      "commit": "e3e7e7fd597f5c6b1cec52d033ad23379b7f35c7",
+      "committed": "2026-12-25T22:02:02Z",
+      "headline": "Merge pull request #247 from Kelpy2004/fix/text-percent-rounding"
     },
     {
       "name": "Formualizer / SheetPort",
@@ -213,12 +213,12 @@
       "area": "Validation",
       "summary": "Reconcile Python results against live spreadsheet formulas and identify formulas outside the checked paths.",
       "repository": "D0M3N1C0X/excel-twin",
-      "commit": "1aa4259db45d7b5947a00ef8f8b06906f6908d6f",
-      "committed": "2026-12-24T12:05:32Z",
-      "headline": "Merge pull request #27 from D0M3N1C0X/claude/project-thread-do5sit",
+      "commit": "e26e46f5563dd54a15d325dfb499aaf9e39a4bf9",
+      "committed": "2026-12-24T14:39:27Z",
+      "headline": "Merge pull request #28 from D0M3N1C0X/claude/project-thread-do5sit",
       "release": {
-        "tag": "v0.4.2",
-        "published": "2026-12-23T09:50:14Z"
+        "tag": "v0.7.0",
+        "published": "2026-12-24T18:26:42Z"
       }
     },
     {
