@@ -20,14 +20,26 @@ The globe uses [Natural Earth](https://www.naturalearthdata.com/) land data, inc
 
 ## Preview and verification
 
-A clean public clone can preview the static snapshot without a token, local database or collector. Run these commands from the repository root.
+A clean public clone needs Node.js 22.18 or newer for local verification and preview. Both commands run directly from the repository root without installing packages, building the site, or accessing a token, database or collector.
 
 ```sh
-python -B scripts/apply_editorial_reviews.py --check
-python -m http.server 8765 --bind 127.0.0.1 --directory docs
+node scripts/apply_editorial_reviews.ts --check
+node scripts/preview.ts
 ```
 
-Open http://127.0.0.1:8765/ for the preview. The check is read-only and requires Python and Node.js 22.18 or newer on `PATH`. It needs no npm install or build.
+Open http://127.0.0.1:8765/ for the preview. If that port is busy, run `node scripts/preview.ts 0` and open the printed URL. The check is read-only. GitHub Pages serves the static files under `docs/`. See the [test guide](tests/README.md) for the Node.js matrix, Playwright tests and index measurements.
+
+## Versions and dependencies
+
+| Tool | Version | Use |
+| --- | --- | --- |
+| Node.js | 26.15.1 in [`.nvmrc`](.nvmrc) | Development. CI also tests the minimum 22.18.0 and the 24.x line. |
+| npm | 12.2.3 on Node.js 26 | Install from [the lockfile](package-lock.json) with `npm ci`. Compatibility jobs use the npm bundled with Node.js. |
+| TypeScript / @types/node | 7.1.2 / 22.20.8 | Compile the site and check scripts against the oldest supported Node.js major. |
+| Playwright | 1.66.1 | Test in headless Chromium on CI or reuse installed Chrome with `npm run test:browser -- --channel chrome`. |
+| d3-array / d3-geo | 3.2.5 / 3.1.2 | Render the globe from local scripts. The browser build copies both scripts and their licenses to [`docs/vendor/`](docs/vendor/). |
+
+Use a full Git checkout and tar for the historical tests. Run `npm run build:browser` after changing browser sources or D3, then `npm run check:browser` to verify the published files. The site needs no package registry or CDN at runtime.
 
 ## Maintainer regeneration and editorial reviews
 
@@ -35,4 +47,4 @@ Publish a discovery in Updates before adding its IAA proposal. Confirm the origi
 
 The collector and snapshot generator are external to this public repository. Editorial review manifests and English IAA candidate drafts are stored independently under [`docs/contributions/`](docs/contributions/). The December 10 review adds six distinct editorial update records (including a provisional provenance lead) and five candidate entries. The records describe editorial review dates. Official IAA submissions follow the IAA process.
 
-The current local build runs the public editorial apply followed by the check. The standalone commands remain available: after other snapshot regeneration, run `python scripts/apply_editorial_reviews.py` before publishing, then `python -B scripts/apply_editorial_reviews.py --check`. The public Python bridge invokes the TypeScript publisher using Node.js 22.18 or newer. It reapplies reviewed events to the feed and filter index, rebuilds content-addressed details and search, and restores the approved brief section from the independently stored fragment. The check also verifies source and Radar consistency. Preserve `docs/contributions/` and homepage review links, and manually review generated output and links before publication. Quarterly Radar remains a selected source-date archive. Historical tutorial discoveries and governance reviews do not count as new quarterly publications.
+The local build runs the TypeScript publisher and checks its output. After regenerating a snapshot separately, run `node scripts/apply_editorial_reviews.ts` and then `node scripts/apply_editorial_reviews.ts --check`. The publisher reapplies reviewed events to the feed and filter index, rebuilds content-addressed details and search, and restores the approved brief section from the independently stored fragment. The check also verifies source and Radar consistency. Preserve `docs/contributions/` and homepage review links, and manually review generated output and links before publication. Quarterly Radar remains a selected source-date archive. Historical tutorial discoveries and governance reviews do not count as new quarterly publications.

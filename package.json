@@ -2,20 +2,25 @@
   "name": "actuarial-ai-monitor",
   "private": true,
   "type": "module",
+  "packageManager": "npm@12.2.3",
   "engines": {
     "node": ">=22.18.0"
   },
   "scripts": {
+    "preview": "node scripts/preview.ts",
     "check:types": "tsc --noEmit && tsc -p tsconfig.browser.json --noEmit",
-    "build:browser": "node scripts/build_browser.mjs",
-    "check:browser": "node scripts/build_browser.mjs --check",
-    "test:browser": "python -B tests/browser_smoke.py",
-    "test": "node tests/contract.test.mjs && node tests/baseline.test.mjs && npm run test:publisher && npm run check:inventory",
-    "test:publisher": "node tests/publisher.test.mjs",
-    "check:inventory": "node tests/inventory.test.mjs"
+    "build:browser": "node scripts/build_browser.ts",
+    "check:browser": "node scripts/build_browser.ts --check",
+    "test:browser": "node tests/browser_smoke.ts",
+    "test": "node tests/contract.test.ts && node tests/baseline.test.ts && npm run test:publisher && npm run check:inventory",
+    "test:publisher": "node tests/publisher.test.ts",
+    "check:inventory": "node tests/inventory.test.ts"
   },
   "devDependencies": {
     "@types/node": "22.20.8",
-    "typescript": "5.9.3"
+    "d3-array": "3.2.5",
+    "d3-geo": "3.1.2",
+    "playwright": "1.66.1",
+    "typescript": "7.1.2"
   }
 }

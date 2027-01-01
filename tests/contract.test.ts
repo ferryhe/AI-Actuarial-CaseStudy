@@ -37,7 +37,7 @@ test("Excel watch has unique public projects and dated revisions", () => {
   }
 });
 
-const cases = [
+const cases: [string, (input: unknown) => boolean, unknown, ...unknown[]][] = [
   ["source metadata", isSourceMetadata, source, { ...source, country: 7 }, { ...source, kind: "unknown" }],
   ["source profile", isSourceProfile, profile, source, { ...profile, summary: null }],
   ["event/detail", isEvent, event, {}, { ...event, url: "/relative" }, { ...event, published_on: "2026-02-30" }],
@@ -77,7 +77,7 @@ test("R15.1 run metadata shapes only", () => {
     { ...succeeded, checked: "25" }, { ...succeeded, succeeded: 26 }, { ...failed, succeeded: -1 },
     { ...failed, checked: 4.5 }, { ...failed, started_at: "2026-11-31T00:01:00Z" }, null,
   ]) assert.equal(isRun(invalid), false);
-  for (const [validate, snapshot] of [[isFeed, feed], [isFilterIndex, index]]) {
+  for (const [validate, snapshot] of [[isFeed, feed], [isFilterIndex, index]] as const) {
     for (const metadata of [
       {}, { last_run: null }, { last_run: null, last_attempt: null }, { last_run: succeeded },
       { last_run: null, last_attempt: failed }, { last_run: succeeded, last_attempt: failed },

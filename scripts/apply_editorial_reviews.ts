@@ -344,10 +344,17 @@ function isStale(path: string, content: string | Buffer): boolean {
 
 function main(args: string[]): void {
   const usage = "Usage: node scripts/apply_editorial_reviews.ts [--docs PATH] [--check]";
+  const longOptions = ["--docs", "--check", "--help"];
+  // Keep the public command's unambiguous long option abbreviations.
+  const expanded = args.map((arg) => {
+    const flag = arg.split("=", 1)[0] ?? arg;
+    const full = flag.startsWith("--") && flag.length > 2 && longOptions.find((option) => option.startsWith(flag));
+    return full ? full + arg.slice(flag.length) : arg;
+  });
   let options;
   try {
     options = parseArgs({
-      args,
+      args: expanded,
       options: { docs: { type: "string" }, check: { type: "boolean" }, help: { type: "boolean", short: "h" } },
     }).values;
   } catch (error) {
@@ -360,7 +367,14 @@ function main(args: string[]): void {
     console.log(usage);
     return;
   }
-  const docs = options.docs ?? join(dirname(realpathSync(import.meta.filename)), "..", "docs");
+  const [major = 0, minor = 0] = process.versions.node.split(".").map(Number);
+  if (major < 22 || (major === 22 && minor < 18)) throw new Error("Node.js 22.18 or newer is required.");
+  let docs = options.docs ?? join(dirname(realpathSync(import.meta.filename)), "..", "docs");
+  if (process.platform !== "win32" && docs.split("/").includes("..")) {
+    // Resolve native traversal before path.join can fold away the parent components.
+    statSync(`${docs}/`);
+    docs = realpathSync.native(docs);
+  }
   const { files, feed, index } = build(docs, options.check ?? false);
   const stale = [...files].filter(([path, content]) => isStale(path, content));
   if (options.check) {

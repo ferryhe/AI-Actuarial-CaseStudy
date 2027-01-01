@@ -1,10 +1,11 @@
 # Public v1 contract and baseline
 
-From a regular clone with the fixture commits available, use Node.js 22.18 or newer, Python 3.9 or newer, and Git. Set `PYTHON` to the interpreter executable if it is named `python3` on your system.
+Use a full Git clone with the fixture commits available, Git, tar and Node.js 22.18 or newer. CI runs the same tests on Node.js 22.18.0, 24.x and the [development version](../.nvmrc). See [versions and dependencies](../README.md#versions-and-dependencies). Run these commands from the repository root.
 
 ```sh
 npm ci
 npm run check:types
+npm run check:browser
 npm test
 ```
 
@@ -14,41 +15,31 @@ Source profiles used in the feed and catalog have a summary. Lightweight source 
 
 ## Replaying the baseline
 
-The fixture is the public revision `8a366bacd61673a6503f5efdddc5d7e2c0ed7c0b`. The tests export it into a temporary directory and compare Node serialization with the archived Python publisher output and raw public bytes. Equality covers the ordered feed and index, all 23 content-addressed details, and the named search file, including two-space indents, UTF-8 and the final LF. The replay also checks source and event identities, geography, ordered pagination, Radar membership, the contribution links and a clean HTTP preview under the project path. The expected fixture has 25 sources, 23 distinct updates, 18 assigned, 5 unclassified, US 7, GB 4, pages of 15 and 8, and Q2/Q3/Q4 with 1/2/7 members.
+The fixture is the public revision `8a366bacd61673a6503f5efdddc5d7e2c0ed7c0b`. The tests export it into a temporary directory and compare Node serialization with the original published bytes. Equality covers the ordered feed and index, all 23 content-addressed details, and the named search file, including two-space indents, UTF-8 and the final LF. The replay also checks source and event identities, geography, ordered pagination, Radar membership, the contribution links and a clean HTTP preview under the project path. The expected fixture has 25 sources, 23 distinct updates, 18 assigned, 5 unclassified, US 7, GB 4, pages of 15 and 8, and Q2/Q3/Q4 with 1/2/7 members.
 
-The pinned brief points to two proposal pages and two dated archives. Removing the approved block in the temporary copy reproduces the #10 baseline gap. The existing editorial check reports 26 files and 0 stale, and apply reports 0 updated. The block stays missing. The replay leaves the public checkout untouched.
+The pinned brief points to two proposal pages and two dated archives. The publisher tests check that removal of the approved block is detected and repaired in a temporary copy.
 
-The measurement uses the script from `87949d7e2c0bf844ecac4434c351a5222fdab771` against the pinned public fixture twice. Both runs are read-only and produce identical results. The original browser trace records the 15 and 8 detail requests, the named search index on first input, and independent Sources and Radar loading. [Measurement and browser trace from PR #24](https://github.com/ferryhe/AI-Actuarial-CaseStudy/pull/24)
+Run `node scripts/measure_indexes.ts` to measure the current snapshot. Tests compare repeated read-only measurements on the pinned snapshot with the original results. The original browser trace records the 15 and 8 detail requests, the named search index on first input, and independent Sources and Radar loading. [Measurement and browser trace from PR #24](https://github.com/ferryhe/AI-Actuarial-CaseStudy/pull/24)
 
 ## Running the public editorial publisher
 
-The public command is `python scripts/apply_editorial_reviews.py`. Apply and check run the TypeScript publisher using Node.js 22.18.0 or newer on `PATH`. The command needs no npm install or build. With no `--docs`, it uses the repository's `docs/` beside `scripts/`, regardless of the working directory. Relative `--docs` paths start from the working directory. Point `--docs` at a disposable copy when replaying publication.
+The public command is `node scripts/apply_editorial_reviews.ts`. Apply and check run the TypeScript publisher using Node.js 22.18.0 or newer on `PATH`. The command needs no npm install or build. With no `--docs`, it uses the repository's `docs/` beside `scripts/`, regardless of the working directory. Relative `--docs` paths start from the working directory. Point `--docs` at a disposable copy when replaying publication.
 
 ```sh
-python scripts/apply_editorial_reviews.py --docs "/path/to/docs copy" --check
-python scripts/apply_editorial_reviews.py --docs "/path/to/docs copy"
+node scripts/apply_editorial_reviews.ts --docs "/path/to/docs copy" --check
+node scripts/apply_editorial_reviews.ts --docs "/path/to/docs copy"
 ```
 
-`npm run test:publisher` compares the public command against the archived Python publisher for the pinned 26 outputs and exercises curated and new events with tied observation dates, Unicode, mixed input newlines, and optional and additive fields. It compares the repaired docs tree byte for byte and checks the canonical bytes against the detail and search filenames. Canonical JSON uses UTF-8, two-space indentation and a final LF for hashing. New JSON files use platform newlines. Current files keep their original newlines.
+`npm run test:publisher` checks the original 26 outputs against the archived snapshot and exercises curated and new events with tied observation dates, Unicode, mixed input newlines, and optional and additive fields. It compares the repaired tree against fixed SHA-256 digests from the original and rollback publishers and checks the canonical bytes against the detail and search filenames. Canonical JSON uses UTF-8, two-space indentation and a final LF for hashing. New JSON files use platform newlines. Current files keep their original newlines.
 
-The current publisher also checks and restores the approved section of `docs/data/iaa-brief.md` from [the versioned fragment](../docs/contributions/approved-brief.md). Make approved-section edits in the fragment and resolve its relative URLs from the brief's directory. The regression removes or changes the marked section in temporary copies. A missing or stale section now fails `--check` without writing. Apply restores the approved block, keeps either review-list heading and its surrounding content, and makes no further changes on reapply. The tests also check all four contribution targets and reject missing targets and malformed markers before writing. The pinned Python reference and rollback still cover the original outputs. See the closing PR linked from [Issue #10](https://github.com/ferryhe/AI-Actuarial-CaseStudy/issues/10) for the failing and passing public checks and the restored brief diff.
-
-To rehearse rollback in a disposable checkout, restore the previous Python implementation and run the same command. The test suite does this with a deleted detail, first checking that `--check` reports it without writing, then applying the repair and checking again. This restored command runs with Python alone.
-
-```sh
-git restore --source=2c2546c05f0ff4e9798a82ea991681a468bb7142 -- scripts/apply_editorial_reviews.py
-python scripts/apply_editorial_reviews.py --check
-python scripts/apply_editorial_reviews.py
-python scripts/apply_editorial_reviews.py --check
-```
+The current publisher also checks and restores the approved section of `docs/data/iaa-brief.md` from [the versioned fragment](../docs/contributions/approved-brief.md). Make approved-section edits in the fragment and resolve its relative URLs from the brief's directory. The regression removes or changes the marked section in temporary copies. A missing or stale section now fails `--check` without writing. Apply restores the approved block, keeps either review-list heading and its surrounding content, and makes no further changes on reapply. The tests also check all four contribution targets and reject missing targets and malformed markers before writing. See the closing PR linked from [Issue #10](https://github.com/ferryhe/AI-Actuarial-CaseStudy/issues/10) for the failing and passing public checks and the restored brief diff.
 
 ## Building and testing the browser
 
-After `npm ci`, run `npm run build:browser` to compile `site.ts`, `globe.ts` and the shared v1 guards into the checked-in JavaScript under `docs/`. Run `npm run check:browser` to compare a fresh build with those files byte for byte. The site serves these static modules on GitHub Pages.
+After `npm ci`, run `npm run build:browser` to compile the site, Excel directory, theme, globe and shared v1 guards and copy the locked D3 scripts and licenses into `docs/`. Run `npm run check:browser` to compare a fresh build with those files byte for byte. The site serves these static modules on GitHub Pages.
 
 ```sh
-python -m pip install playwright==1.59.0
-python -m playwright install chromium
+npx playwright install --only-shell chromium
 npm run test:browser
 ```
 
@@ -60,9 +51,9 @@ Run `npm run test:browser -- --channel chrome` if Chrome is already installed. T
 
 | Evidence key | Command or record |
 | --- | --- |
-| `baseline` | `node tests/baseline.test.mjs`. The output lists the IDs, replay observations, byte measurements and pinned revision. |
+| `baseline` | `node tests/baseline.test.ts`. The output lists the IDs, replay observations, byte measurements and pinned revision. |
 | `browser` | `npm run test:browser`. Includes the real Chromium project-subpath smoke and pinned browser behavior. |
-| `contract` | `node tests/contract.test.mjs` and `npm run check:types`. Includes positive and negative v1 inputs and the R15.1 metadata shapes. |
+| `contract` | `node tests/contract.test.ts` and `npm run check:types`. Includes positive and negative v1 inputs and the R15.1 metadata shapes. |
 | `issue11` | Offline build verification summarized below. |
 | `issue12` | Offline default-export verification summarized below. |
 | `issue14` | Offline commit collection verification summarized below. |
@@ -123,7 +114,7 @@ Offline assertions also passed for filtering, deduplication, rank and tie order,
 ## Public README verification for Issue 20
 
 - R20.1 followed the four rendered README links, the separate sample search and two-stage proposal, and the proposal return link. On the pinned preview the search returned one result with the original IFoA report as its title target. The two proposals and both dated archive targets remained discoverable.
-- R20.2 ran `python -B scripts/apply_editorial_reviews.py --check` in a clean public checkout. It exited 0 with 27 files checked and zero stale. `python -m http.server 8765 --bind 127.0.0.1 --directory docs` served the preview without a token, database or collector.
+- R20.2 verified a clean public preview without a token, database or collector. The corresponding commands today are `node scripts/apply_editorial_reviews.ts --check` and `node scripts/preview.ts`.
 - R20.3 verified the PR changed only the README and retained the independent editorial workflow and the distinction between publication on the Monitor and official IAA submission and acceptance.
 
 [Issue #20 verification in PR #40](https://github.com/ferryhe/AI-Actuarial-CaseStudy/pull/40)

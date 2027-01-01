@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node.js ${{ matrix.node || '26 (.nvmrc)' }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - node: "22.18.0"
+          - node: "24"
+          - file: .nvmrc
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The regression tests export pinned revisions with git archive.
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          node-version-file: ${{ matrix.file }}
+          cache: npm
+      - name: Use the pinned npm on the development runtime
+        if: matrix.file
+        run: npm install --global "$(node -p 'require("./package.json").packageManager')"
+      - run: node scripts/apply_editorial_reviews.ts --check
+      - run: npm ci
+      - run: npm run check:types
+      - run: npm run check:browser
+      - run: npm test
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:browser

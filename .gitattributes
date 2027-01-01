@@ -3,3 +3,4 @@ docs/excel.js text eol=lf
 docs/excel/projects.json text eol=lf
 docs/globe.js text eol=lf
 docs/contracts/v1.js text eol=lf
+docs/vendor/* text eol=lf
