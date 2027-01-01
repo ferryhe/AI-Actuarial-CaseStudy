@@ -2,14 +2,14 @@
   "schema_version": 1,
   "timezone": "America/New_York",
   "last_run": {
-    "started_at": "2026-12-15T12:59:18.279000+00:00",
-    "checked": 25,
-    "succeeded": 25
+    "started_at": "2026-12-31T13:03:31.545000+00:00",
+    "checked": 29,
+    "succeeded": 29
   },
   "last_attempt": {
-    "started_at": "2026-12-15T12:59:18.279000+00:00",
-    "checked": 25,
-    "succeeded": 25
+    "started_at": "2026-12-31T13:03:31.545000+00:00",
+    "checked": 29,
+    "succeeded": 29
   },
   "topics": [
     "Case study",
@@ -354,20 +354,62 @@
       "url": "https://github.com/D0M3N1C0X/excel-twin",
       "region": "Global",
       "topic": "Tooling"
+    },
+    {
+      "id": "mdpi-risks",
+      "name": "Risks (MDPI)",
+      "kind": "web",
+      "url": "https://www.mdpi.com/journal/risks",
+      "region": "Global",
+      "topic": "Research"
+    },
+    {
+      "id": "lifelib",
+      "name": "lifelib",
+      "kind": "github",
+      "url": "https://github.com/lifelib-dev/lifelib",
+      "region": "Global",
+      "topic": "Tooling"
+    },
+    {
+      "id": "pycel",
+      "name": "Pycel",
+      "kind": "github",
+      "url": "https://github.com/dgorissen/pycel",
+      "region": "Global",
+      "topic": "Tooling"
     }
   ],
   "events": [
     {
+      "source": "mdpi-risks",
+      "topic": "Research",
+      "observed_on": "2026-12-31",
+      "id": "b5700629d4e60b42ecc50250ddab34d7d6fa2e4914d104e90890e0b05f00b2b3"
+    },
+    {
+      "source": "lifelib",
+      "topic": "Tooling",
+      "observed_on": "2026-12-27",
+      "id": "bd68180263d7c6b6e46c2bc5e8bfc94a0342596acad47f4d736b07d0bca7513e"
+    },
+    {
+      "source": "pycel",
+      "topic": "Tooling",
+      "observed_on": "2026-12-27",
+      "id": "a941554f030a0dba64b020a3972b8b0999b568433880e671e1a90aeba3b918c4"
+    },
+    {
       "source": "excel-grapher",
       "topic": "Tooling",
       "observed_on": "2026-12-24",
-      "id": "f051f956a89066f1de0c45a3a21749d8f836acccf552b39d4898dfb3275dd095"
+      "id": "a012716556ba23a4b4d296d330b63912d18851a0eb5966db3a43831239accc9f"
     },
     {
       "source": "excel-twin",
       "topic": "Tooling",
       "observed_on": "2026-12-24",
-      "id": "0b167c0819255d09e7593740bcfdb62f8002fba992f4c370730c1368efa87389"
+      "id": "358aa26213d5e79bde8799cea438dc99796cce00c0eff8188859966f203c1aa1"
     },
     {
       "source": "osm-insurance-skills",
@@ -421,7 +463,7 @@
       "source": "prism-17",
       "topic": "Tooling",
       "observed_on": "2026-12-18",
-      "id": "229ffd2836a7e04ebf685a3265467e1b9216abb9cdf5cf4c28fcd5fb678cbbe9"
+      "id": "5fd4e7a4dc761cbef1d054b5b52a8ef572d7f8a845b691720bafb27d08438b27"
     },
     {
       "source": "soa-research",
@@ -445,7 +487,7 @@
       "source": "proteus-pal",
       "topic": "Tooling",
       "observed_on": "2026-12-15",
-      "id": "f250c98ac81c34870fa9fa2f9d388153480edc2b313962d90db3bd6fa4cf3ca8"
+      "id": "afcafbf212f1ef7cd981a11e93be777c0f170d607204b0cf19bf8d0e9aa3bdff"
     },
     {
       "source": "actuarialbench",
@@ -610,5 +652,5 @@
       "id": "5378f5f0f8c4758af3456387257a7d2a955150f080701b41cf0e9208b54c3a7e"
     }
   ],
-  "search_file": "search-814694f14723379c506b44d70e1fe866ca99bda082b243735c77ffb7d73bb8a5.json"
+  "search_file": "search-fc849a800cb0dea48410540cd5f2a3fc5c0d98aa31c1afe7e6c3ac405d9d413f.json"
 }

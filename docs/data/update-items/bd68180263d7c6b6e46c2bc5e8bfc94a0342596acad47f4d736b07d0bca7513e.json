@@ -1,0 +1,10 @@
+{
+  "source": "lifelib",
+  "title": "lifelib adds projection models for Korean policies already in force",
+  "url": "https://github.com/lifelib-dev/lifelib/releases/tag/v0.17.8",
+  "observed_on": "2026-12-27",
+  "published_on": "2026-12-27",
+  "topic": "Tooling",
+  "kind": "Tool update",
+  "summary": "Version 0.17.8 includes Korean in-force models and their tests. A team moving a life insurance model out of Excel can use these examples to compare projected cash flows for individual policies in each period and locate the first point where the projections diverge."
+}

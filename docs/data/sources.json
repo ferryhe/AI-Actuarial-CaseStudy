@@ -375,6 +375,33 @@
       "region": "Global",
       "topic": "Tooling",
       "summary": "Review workbook formulas and reconcile calculated results across spreadsheet and Python workflows."
+    },
+    {
+      "id": "mdpi-risks",
+      "name": "Risks (MDPI)",
+      "kind": "web",
+      "url": "https://www.mdpi.com/journal/risks",
+      "region": "Global",
+      "topic": "Research",
+      "summary": "Selected papers on insurance pricing, actuarial modelling and risk measurement."
+    },
+    {
+      "id": "lifelib",
+      "name": "lifelib",
+      "kind": "github",
+      "url": "https://github.com/lifelib-dev/lifelib",
+      "region": "Global",
+      "topic": "Tooling",
+      "summary": "Actuarial model libraries with life insurance cash-flow projections and country-specific examples."
+    },
+    {
+      "id": "pycel",
+      "name": "Pycel",
+      "kind": "github",
+      "url": "https://github.com/dgorissen/pycel",
+      "region": "Global",
+      "topic": "Tooling",
+      "summary": "Compile Excel formulas into a dependency graph and evaluate workbook calculations in Python."
     }
   ],
   "topics": [

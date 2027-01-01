@@ -1,0 +1,10 @@
+{
+  "source": "mdpi-risks",
+  "title": "How large claims affect the stability of motor pricing models",
+  "url": "https://doi.org/10.3390/risks14120291",
+  "observed_on": "2026-12-31",
+  "published_on": "2026-12-03",
+  "topic": "Research",
+  "kind": "Research review",
+  "summary": "Danlei Zhu and Donglin Wang compared eight pure premium models across 50 splits of one French motor insurance portfolio. When the researchers capped claims and used repeated subsamples to select pairs of rating factors, the pairs chosen by the neural model were more consistent across splits. The revised model had lower test deviance than its predecessor in 82% of splits. The authors found that a few very large claims accounted for much of the difference."
+}

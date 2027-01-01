@@ -1,0 +1,10 @@
+{
+  "source": "pycel",
+  "title": "Pycel fixes totals that silently omitted SUMPRODUCT results",
+  "url": "https://github.com/dgorissen/pycel/pull/259",
+  "observed_on": "2026-12-27",
+  "published_on": "2026-12-26",
+  "topic": "Tooling",
+  "kind": "Tool update",
+  "summary": "In the upstream example, SUMPRODUCT returned 80, but adding that cell and a cell containing 5 gave a total of 5. After the fix, SUM includes both cells and returns 85. A separate change on December 29 lets callers set inputs and read results by workbook-level defined name. Both changes are available in the source repository."
+}
