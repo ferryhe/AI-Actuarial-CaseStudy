@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const args = process.argv.slice(2);
 if (args.length && !(args.length === 1 && args[0] === "--check")) {
-  throw new Error("Usage: node scripts/build_browser.mjs [--check]");
+  throw new Error("Usage: node scripts/build_browser.ts [--check]");
 }
 
 const root = fileURLToPath(new URL("../", import.meta.url));

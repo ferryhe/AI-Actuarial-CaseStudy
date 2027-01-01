@@ -633,7 +633,7 @@
     {
       "id": "R20.2",
       "mode": "A",
-      "expected": "In a clean public clone run `python -B scripts/apply_editorial_reviews.py --check` and `python -m http.server 8765 --bind 127.0.0.1 --directory docs`. Preview works without a token, local database or collector. The check exits 0.",
+      "expected": "In a clean public clone run `node scripts/apply_editorial_reviews.ts --check` and `node scripts/preview.ts`. Preview works without a token, local database or collector. The check exits 0.",
       "stage": "Public documentation",
       "automated": {
         "status": "pass",

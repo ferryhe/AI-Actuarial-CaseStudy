@@ -20,16 +20,14 @@ The globe uses [Natural Earth](https://www.naturalearthdata.com/) land data, inc
 
 ## Preview and verification
 
-A clean public clone can preview the static snapshot without a token, local database or collector. Use [uv](https://docs.astral.sh/uv/) and Node.js 22.18 or newer. Python 3.13 is the minimum supported version. The repository pins Python 3.14 for development and for the publication tools once both CI jobs pass. GitHub Pages serves static files and needs no Python runtime.
-
-Run these commands from the repository root.
+A clean public clone needs Node.js 22.18 or newer for local verification and preview. Both commands run directly from the repository root without installing packages, building the site, or accessing a token, database or collector.
 
 ```sh
-uv run --locked --no-dev python -B scripts/apply_editorial_reviews.py --check
-uv run --locked --no-dev python -m http.server 8765 --bind 127.0.0.1 --directory docs
+node scripts/apply_editorial_reviews.ts --check
+node scripts/preview.ts
 ```
 
-Open http://127.0.0.1:8765/ for the preview. The check is read-only and needs no npm install or build. With a supported Python already on `PATH`, both commands also work without the `uv run --locked --no-dev` prefix. See the [test guide](tests/README.md) for Ruff, Playwright and the CI matrix.
+Open http://127.0.0.1:8765/ for the preview. If that port is busy, run `node scripts/preview.ts 0` and open the printed URL. The check is read-only. GitHub Pages serves the static files under `docs/`. See the [test guide](tests/README.md) for the Node.js matrix, Playwright tests and index measurements.
 
 ## Maintainer regeneration and editorial reviews
 
@@ -37,4 +35,4 @@ Publish a discovery in Updates before adding its IAA proposal. Confirm the origi
 
 The collector and snapshot generator are external to this public repository. Editorial review manifests and English IAA candidate drafts are stored independently under [`docs/contributions/`](docs/contributions/). The December 10 review adds six distinct editorial update records (including a provisional provenance lead) and five candidate entries. The records describe editorial review dates. Official IAA submissions follow the IAA process.
 
-The current local build runs the public editorial apply followed by the check. The standalone commands remain available: after other snapshot regeneration, run `python scripts/apply_editorial_reviews.py` before publishing, then `python -B scripts/apply_editorial_reviews.py --check`. The public Python bridge invokes the TypeScript publisher using Node.js 22.18 or newer. It reapplies reviewed events to the feed and filter index, rebuilds content-addressed details and search, and restores the approved brief section from the independently stored fragment. The check also verifies source and Radar consistency. Preserve `docs/contributions/` and homepage review links, and manually review generated output and links before publication. Quarterly Radar remains a selected source-date archive. Historical tutorial discoveries and governance reviews do not count as new quarterly publications.
+The local build runs the TypeScript publisher and checks its output. After regenerating a snapshot separately, run `node scripts/apply_editorial_reviews.ts` and then `node scripts/apply_editorial_reviews.ts --check`. The publisher reapplies reviewed events to the feed and filter index, rebuilds content-addressed details and search, and restores the approved brief section from the independently stored fragment. The check also verifies source and Radar consistency. Preserve `docs/contributions/` and homepage review links, and manually review generated output and links before publication. Quarterly Radar remains a selected source-date archive. Historical tutorial discoveries and governance reviews do not count as new quarterly publications.
