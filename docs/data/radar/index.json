@@ -343,6 +343,30 @@
       "url": "https://github.com/D0M3N1C0X/excel-twin",
       "region": "Global",
       "topic": "Tooling"
+    },
+    {
+      "id": "mdpi-risks",
+      "name": "Risks (MDPI)",
+      "kind": "web",
+      "url": "https://www.mdpi.com/journal/risks",
+      "region": "Global",
+      "topic": "Research"
+    },
+    {
+      "id": "lifelib",
+      "name": "lifelib",
+      "kind": "github",
+      "url": "https://github.com/lifelib-dev/lifelib",
+      "region": "Global",
+      "topic": "Tooling"
+    },
+    {
+      "id": "pycel",
+      "name": "Pycel",
+      "kind": "github",
+      "url": "https://github.com/dgorissen/pycel",
+      "region": "Global",
+      "topic": "Tooling"
     }
   ],
   "quarters": [
