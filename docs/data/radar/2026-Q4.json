@@ -1,5 +1,15 @@
 [
   {
+    "source": "annals-of-actuarial-science",
+    "title": "How hedging limits affect the valuation of equity-linked life insurance",
+    "url": "https://doi.org/10.1017/S1748499526100487",
+    "observed_on": "2027-01-01",
+    "published_on": "2026-12-29",
+    "topic": "Research",
+    "kind": "Research review",
+    "summary": "Betty Guo and Alexander Melnikov study a policy that pays the higher of a guarantee and the equity value if the insured survives to maturity. In their example, the chance of a hedging shortfall stays at 1%. Cutting the allowed shortfall from 30% to 10% of the strike price raises the minimum survival probability required for fair pricing from 51.96% to 98.13%. In a separate test on one GameStop call, a neural network selects a narrower price range within the market completion model’s no-arbitrage bounds."
+  },
+  {
     "source": "anam-purification",
     "title": "Insurance pricing study separates rating-factor effects in neural additive models",
     "url": "https://github.com/kalai-arasan-g/anam-purification",
@@ -36,7 +46,7 @@
     "published_on": "2026-11-19",
     "topic": "Tooling",
     "kind": "Evaluation toolkit",
-    "summary": "GitHub update (2026-12-30 23:29 UTC) — The underwriting example now subtracts reinsurance recoveries from gross losses adjusted for inflation. Previously it combined unadjusted gross losses with recoveries on inflated claims, distorting net losses and tail estimates. On the main branch, the catastrophe examples now replicate whole simulated years, including years without losses, to correct overstated annual tail losses. The inflation examples now load scenario data from the installed package. The Proteus Actuarial Library provides 12 tasks for evaluating AI-generated Python models. One asks whether a reinsurance layer is applied to each loss before annual recoveries are aggregated. Reviewers assess whether the code runs, uses supported APIs, produces sound numbers, respects actuarial definitions and preserves the intended dependencies. The project supplies a test protocol without reporting assistant scores."
+    "summary": "GitHub update (2027-01-01 13:09 UTC) — Main keeps events aligned with their simulation draws through copying and calculation, randomizes tied copula ranks so row order cannot introduce dependence, and fixes Frank copula sampling under randomized quasi-Monte Carlo. Fixed-seed outputs can change for affected simulations. The underwriting example now subtracts reinsurance recoveries from gross losses adjusted for inflation. Previously it combined unadjusted gross losses with recoveries on inflated claims, distorting net losses and tail estimates. On the main branch, the catastrophe examples now replicate whole simulated years, including years without losses, to correct overstated annual tail losses. The inflation examples now load scenario data from the installed package. The Proteus Actuarial Library provides 12 tasks for evaluating AI-generated Python models. One asks whether a reinsurance layer is applied to each loss before annual recoveries are aggregated. Reviewers assess whether the code runs, uses supported APIs, produces sound numbers, respects actuarial definitions and preserves the intended dependencies. The project supplies a test protocol without reporting assistant scores."
   },
   {
     "source": "pricing-near-miss-events",
@@ -45,7 +55,7 @@
     "observed_on": "2026-12-13",
     "topic": "Research",
     "kind": "Editorial research review",
-    "summary": "GitHub update (2026-12-20 11:05:48 UTC) — The repository now lists the manuscript as “Near-Miss Telematics in Usage-Based Insurance: Risk Prediction, Pricing, and Fairness.” The new title appears in the citation files, and the repository's code, data and reported results are unchanged. Mei and Wang study whether hard braking, acceleration and sharp turns help predict motor claims. On 100,000 synthetic Canadian policies, adding their near-miss index to a Poisson model with traditional factors and driving context raised test Gini from 0.537 to 0.565. On 1,177 real French policies, the available driving scores did not improve cross-validated AUC. Those scores could not reproduce the full index. The authors report submitting the manuscript. Journal publication remains unconfirmed."
+    "summary": "GitHub update (2027-01-01 12:44 UTC) — The revised manuscript adds a fairness-constrained pricing experiment. On the synthetic portfolio, reweighting the near-miss index reduced the largest group loss-ratio gap from 0.357 to 0.197 with other coefficients held fixed. After refitting the frequency model, the gap returned to 0.360. The repository now lists the manuscript as “Near-Miss Telematics in Usage-Based Insurance: Risk Prediction, Pricing, and Fairness.” The new title appears in the citation files. Mei and Wang study whether hard braking, acceleration and sharp turns help predict motor claims. On 100,000 synthetic Canadian policies, adding their near-miss index to a Poisson model with traditional factors and driving context raised test Gini from 0.537 to 0.565. On 1,177 real French policies, the available driving scores did not improve cross-validated AUC. Those scores could not reproduce the full index. The authors report submitting the manuscript. Journal publication remains unconfirmed."
   },
   {
     "source": "mdpi-mathematics",

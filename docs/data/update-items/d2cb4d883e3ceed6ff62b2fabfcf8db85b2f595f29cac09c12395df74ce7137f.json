@@ -1,0 +1,10 @@
+{
+  "source": "pycel",
+  "title": "Pycel fixes totals that silently omitted SUMPRODUCT results",
+  "url": "https://github.com/dgorissen/pycel/pull/259",
+  "observed_on": "2026-12-27",
+  "published_on": "2026-12-26",
+  "topic": "Tooling",
+  "kind": "Tool update",
+  "summary": "GitHub update (2026-12-30 20:56 UTC) — Pycel’s source version fixes integer overflow in SUMPRODUCT across ranges, which could make a weighted average of positive values turn negative or zero. In the upstream example, SUMPRODUCT returned 80, but adding that cell and a cell containing 5 gave a total of 5. After the fix, SUM includes both cells and returns 85. A separate change on December 29 lets callers set inputs and read results by workbook-level defined name. Both changes are available in the source repository."
+}

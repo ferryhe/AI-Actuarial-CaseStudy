@@ -481,13 +481,15 @@ async function checkStandalone(browser: Browser, base: string, docs: string) {
 
 async function checkExcel(browser: Browser, base: string, docs: string) {
   const { projects } = readJson<{ projects: ExcelProject[] }>(docs, "excel/projects.json");
+  const newest = projects.sort((a, b) => Date.parse(b.committed) - Date.parse(a.committed));
   const feed = readJson<Feed>(docs, "data/updates.json");
   await freshPage(browser, base, async (page, requests) => {
     await page.goto(base + "excel/");
     const cards = page.locator("#projects article");
-    await expect(cards).toHaveCount(projects.length);
+    await expect(cards.locator(".owner")).toHaveText(newest.map(p => p.repository));
     await checkNoOverflow(page);
     await page.locator("#area").selectOption("Validation");
+    await expect(cards.locator(".owner")).toHaveText(newest.filter(p => p.area === "Validation").map(p => p.repository));
     await page.locator("#search").fill("excel-TWIN");
     await expect(cards).toHaveCount(1);
     checkJsonRequests(requests, ["excel/projects.json"]);

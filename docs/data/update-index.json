@@ -378,9 +378,23 @@
       "url": "https://github.com/dgorissen/pycel",
       "region": "Global",
       "topic": "Tooling"
+    },
+    {
+      "id": "annals-of-actuarial-science",
+      "name": "Annals of Actuarial Science",
+      "kind": "web",
+      "url": "https://www.cambridge.org/core/journals/annals-of-actuarial-science",
+      "region": "Global",
+      "topic": "Research"
     }
   ],
   "events": [
+    {
+      "source": "annals-of-actuarial-science",
+      "topic": "Research",
+      "observed_on": "2027-01-01",
+      "id": "6cb77fa8c0641f5c7a404135080bb403a323730b0ea24bf1ca6f4779156450d5"
+    },
     {
       "source": "mdpi-risks",
       "topic": "Research",
@@ -397,13 +411,13 @@
       "source": "pycel",
       "topic": "Tooling",
       "observed_on": "2026-12-27",
-      "id": "a941554f030a0dba64b020a3972b8b0999b568433880e671e1a90aeba3b918c4"
+      "id": "d2cb4d883e3ceed6ff62b2fabfcf8db85b2f595f29cac09c12395df74ce7137f"
     },
     {
       "source": "excel-grapher",
       "topic": "Tooling",
       "observed_on": "2026-12-24",
-      "id": "a012716556ba23a4b4d296d330b63912d18851a0eb5966db3a43831239accc9f"
+      "id": "cb65b419f6b39ad14caa949286ca3f8cdfe2c3d1b20440cc9be5923a2545a3ac"
     },
     {
       "source": "excel-twin",
@@ -463,7 +477,7 @@
       "source": "prism-17",
       "topic": "Tooling",
       "observed_on": "2026-12-18",
-      "id": "5fd4e7a4dc761cbef1d054b5b52a8ef572d7f8a845b691720bafb27d08438b27"
+      "id": "9f48a7f74fc24280035ba32788a41bbeee6076107807f08b8fadd67875ab9f72"
     },
     {
       "source": "soa-research",
@@ -487,7 +501,7 @@
       "source": "proteus-pal",
       "topic": "Tooling",
       "observed_on": "2026-12-15",
-      "id": "afcafbf212f1ef7cd981a11e93be777c0f170d607204b0cf19bf8d0e9aa3bdff"
+      "id": "6f83335ecaa75c84c222e9c4207e2eac1c06eb1e1f96d40a3d4abfd4a79a14ad"
     },
     {
       "source": "actuarialbench",
@@ -499,7 +513,7 @@
       "source": "pricing-near-miss-events",
       "topic": "Research",
       "observed_on": "2026-12-13",
-      "id": "ee0fce95f78ee2f8d7ed582751a1a9f99c0b33121a532a3d08c5a28c00042069"
+      "id": "42e395e414d68f25a4cbbb65dad8466359b33bd3f6e9ce0414dece66d4800a48"
     },
     {
       "source": "mdpi-mathematics",
@@ -652,5 +666,5 @@
       "id": "5378f5f0f8c4758af3456387257a7d2a955150f080701b41cf0e9208b54c3a7e"
     }
   ],
-  "search_file": "search-fc849a800cb0dea48410540cd5f2a3fc5c0d98aa31c1afe7e6c3ac405d9d413f.json"
+  "search_file": "search-f1601246b33576872c819838d906a36b05d3b5d94e854281bea18df97d1637c1.json"
 }

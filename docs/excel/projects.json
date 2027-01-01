@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "projects": [
     {
       "name": "portxlpy",
@@ -15,12 +15,12 @@
       "area": "Code generation",
       "summary": "Trace a target cell to its inputs and export a Python package with links back to workbook coordinates.",
       "repository": "Teal-Insights/excel-grapher",
-      "commit": "46152b703aca953d87bd819029f93f818308007b",
-      "committed": "2026-12-31T04:38:56Z",
-      "headline": "chore: v25.11.2 [skip ci]",
+      "commit": "9c2ed8de4281096d1976994f2b36246f72792995",
+      "committed": "2027-01-01T02:24:43Z",
+      "headline": "chore: v26.1.1 [skip ci]",
       "release": {
-        "tag": "v25.11.2",
-        "published": "2026-12-31T04:39:00Z"
+        "tag": "v26.1.1",
+        "published": "2027-01-01T02:24:47Z"
       }
     },
     {
@@ -90,9 +90,9 @@
       "area": "Actuarial projection",
       "summary": "Study dependencies and cached calculations in Python models used for actuarial projections.",
       "repository": "fumitoh/modelx",
-      "commit": "40036ad1181ce7a8d3883fc58d617c466a9567be",
-      "committed": "2026-12-31T11:58:17Z",
-      "headline": "devnotes: E1 of the ItemSpace cap is done, on the intermediate branch…",
+      "commit": "c52b07dd430ed9cf414be60c66ebd2972f8deb14",
+      "committed": "2027-01-01T10:20:21Z",
+      "headline": "devnotes: F3 of the ItemSpace cap is done, and phase F but for the re…",
       "release": {
         "tag": "v0.33.0",
         "published": "2026-09-05T03:05:47Z"
@@ -160,9 +160,9 @@
       "area": "Formula engines",
       "summary": "Declare workbook inputs, outputs and constraints and bind them to a calculation session.",
       "repository": "PSU3D0/formualizer",
-      "commit": "c1afc8a16bfbd3c96b673743bff6d1c1945d923c",
-      "committed": "2026-12-31T00:58:40Z",
-      "headline": "Merge pull request #903 from PSU3D0/integrate/dec30-next",
+      "commit": "e8e6f102fe833a2ad9665ddfa4da483581c1b112",
+      "committed": "2027-01-01T01:24:52Z",
+      "headline": "Merge pull request #912 from PSU3D0/fix/spill-correctness",
       "release": {
         "tag": "v0.18.0",
         "published": "2026-12-17T20:16:23Z"
