@@ -402,6 +402,15 @@
       "region": "Global",
       "topic": "Tooling",
       "summary": "Compile Excel formulas into a dependency graph and evaluate workbook calculations in Python."
+    },
+    {
+      "id": "annals-of-actuarial-science",
+      "name": "Annals of Actuarial Science",
+      "kind": "web",
+      "url": "https://www.cambridge.org/core/journals/annals-of-actuarial-science",
+      "region": "Global",
+      "topic": "Research",
+      "summary": "Actuarial research on insurance, pensions, finance and risk management, published by Cambridge University Press for the Institute and Faculty of Actuaries."
     }
   ],
   "topics": [

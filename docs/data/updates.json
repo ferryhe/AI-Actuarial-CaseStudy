@@ -413,6 +413,15 @@
       "region": "Global",
       "topic": "Tooling",
       "summary": "Compile Excel formulas into a dependency graph and evaluate workbook calculations in Python."
+    },
+    {
+      "id": "annals-of-actuarial-science",
+      "name": "Annals of Actuarial Science",
+      "kind": "web",
+      "url": "https://www.cambridge.org/core/journals/annals-of-actuarial-science",
+      "region": "Global",
+      "topic": "Research",
+      "summary": "Actuarial research on insurance, pensions, finance and risk management, published by Cambridge University Press for the Institute and Faculty of Actuaries."
     }
   ],
   "topics": [
@@ -423,6 +432,16 @@
     "Education"
   ],
   "events": [
+    {
+      "source": "annals-of-actuarial-science",
+      "title": "How hedging limits affect the valuation of equity-linked life insurance",
+      "url": "https://doi.org/10.1017/S1748499526100487",
+      "observed_on": "2027-01-01",
+      "published_on": "2026-12-29",
+      "topic": "Research",
+      "kind": "Research review",
+      "summary": "Betty Guo and Alexander Melnikov study a policy that pays the higher of a guarantee and the equity value if the insured survives to maturity. In their example, the chance of a hedging shortfall stays at 1%. Cutting the allowed shortfall from 30% to 10% of the strike price raises the minimum survival probability required for fair pricing from 51.96% to 98.13%. In a separate test on one GameStop call, a neural network selects a narrower price range within the market completion model’s no-arbitrage bounds."
+    },
     {
       "source": "mdpi-risks",
       "title": "How large claims affect the stability of motor pricing models",
@@ -451,7 +470,7 @@
       "published_on": "2026-12-26",
       "topic": "Tooling",
       "kind": "Tool update",
-      "summary": "In the upstream example, SUMPRODUCT returned 80, but adding that cell and a cell containing 5 gave a total of 5. After the fix, SUM includes both cells and returns 85. A separate change on December 29 lets callers set inputs and read results by workbook-level defined name. Both changes are available in the source repository."
+      "summary": "GitHub update (2026-12-30 20:56 UTC) — Pycel’s source version fixes integer overflow in SUMPRODUCT across ranges, which could make a weighted average of positive values turn negative or zero. In the upstream example, SUMPRODUCT returned 80, but adding that cell and a cell containing 5 gave a total of 5. After the fix, SUM includes both cells and returns 85. A separate change on December 29 lets callers set inputs and read results by workbook-level defined name. Both changes are available in the source repository."
     },
     {
       "source": "excel-grapher",
@@ -461,7 +480,7 @@
       "published_on": "2026-12-24",
       "topic": "Tooling",
       "kind": "Tool update",
-      "summary": "GitHub update (2026-12-31 04:39 UTC) — Excel Grapher v25.11.2 counts stored dependencies when applying the graph size limit. A range can take one stored edge even when it spans many cells. Reviewers can still see the expanded count. A new main-branch glossary shows how to trace original formula dependencies in the cell graph and explains how a graph projection and a range-pattern lookup index represent those dependencies. Reviewers can use it to choose which view to inspect when checking why two cells appear connected. The Dec 24 v25.4.0 release adds temporary input overrides for a single what-if calculation. Subsequent evaluations use the original dependency graph values. Excel Grapher v25.3.2 stops treating cell-like text inside quoted strings as a dependency. The upstream regression test also checks that the parser still follows the reference in `INDIRECT(\"B1\")`. Reviewers can use this example to spot extra edges in a workbook dependency graph."
+      "summary": "GitHub update (2027-01-01 02:24 UTC) — Excel Grapher v26.1.1 preserves cell-level errors in array calculations and exported Python. It includes AVERAGEA support from v26.1.0. Workflows that cache dependency graphs need to migrate to the cache API introduced in v26.0.0, which also preserves defined-name scope in JSON. Excel Grapher v25.11.2 counts stored dependencies when applying the graph size limit. A range can take one stored edge even when it spans many cells. Reviewers can still see the expanded count. A new main-branch glossary shows how to trace original formula dependencies in the cell graph and explains how a graph projection and a range-pattern lookup index represent those dependencies. Reviewers can use it to choose which view to inspect when checking why two cells appear connected. The Dec 24 v25.4.0 release adds temporary input overrides for a single what-if calculation. Subsequent evaluations use the original dependency graph values. Excel Grapher v25.3.2 stops treating cell-like text inside quoted strings as a dependency. The upstream regression test also checks that the parser still follows the reference in `INDIRECT(\"B1\")`. Reviewers can use this example to spot extra edges in a workbook dependency graph."
     },
     {
       "source": "excel-twin",
@@ -559,7 +578,7 @@
       "observed_on": "2026-12-18",
       "topic": "Tooling",
       "kind": "Case study",
-      "summary": "GitHub update (2026-12-28 15:30 UTC) — Lumen-17 now inserts calculated figures into AI-drafted expense commentary and records which model responded. Controllers can block model calls in strict mode and export an evidence pack for review. The main-branch guide explains how to run the expense-close skill with Codex’s bundled Python on Windows when the Microsoft Store installation is unavailable in the sandbox. Lumen-17, formerly Prism-17, is a prototype for allocating life-insurance expenses under IFRS 17. The original GitHub URL redirects to the renamed repository, and the current Python package is `lumen17`. The workflow combines deterministic allocation and reconciliation with local exception review and human sign-off. Insurers can configure the expense close for their own ledgers using cost-centre tables, policy settings and mappings for source extracts. The Claude skill’s routine review omits vendor names and ledger descriptions, which controllers can inspect in a separate local report. The Claude skill can run the synthetic monthly close and review exceptions without an API key. If an input file changes after review, the close must be rerun and reviewed before it can be locked. Version 0.2.0 adds automated checks that recompute the synthetic case-study results and flag discrepancies in figures quoted by the white paper. The main branch documents which reconciliation failures stop the close and when a controller must approve a proposed reclassification. The published case study and upstream tests use synthetic data."
+      "summary": "GitHub update (2026-12-31 15:18 UTC) — The main-branch review report now labels figures in an insurer’s own review-rule explanations so controllers can distinguish them from calculated close figures. Lumen-17 now inserts calculated figures into AI-drafted expense commentary and records which model responded. Controllers can block model calls in strict mode and export an evidence pack for review. The main-branch guide explains how to run the expense-close skill with Codex’s bundled Python on Windows when the Microsoft Store installation is unavailable in the sandbox. Lumen-17, formerly Prism-17, is a prototype for allocating life-insurance expenses under IFRS 17. The original GitHub URL redirects to the renamed repository, and the current Python package is `lumen17`. The workflow combines deterministic allocation and reconciliation with local exception review and human sign-off. Insurers can configure the expense close for their own ledgers using cost-centre tables, policy settings and mappings for source extracts. The Claude skill’s routine review omits vendor names and ledger descriptions, which controllers can inspect in a separate local report. The Claude skill can run the synthetic monthly close and review exceptions without an API key. If an input file changes after review, the close must be rerun and reviewed before it can be locked. Version 0.2.0 adds automated checks that recompute the synthetic case-study results and flag discrepancies in figures quoted by the white paper. The main branch documents which reconciliation failures stop the close and when a controller must approve a proposed reclassification. The published case study and upstream tests use synthetic data."
     },
     {
       "source": "soa-research",
@@ -598,7 +617,7 @@
       "published_on": "2026-11-19",
       "topic": "Tooling",
       "kind": "Evaluation toolkit",
-      "summary": "GitHub update (2026-12-30 23:29 UTC) — The underwriting example now subtracts reinsurance recoveries from gross losses adjusted for inflation. Previously it combined unadjusted gross losses with recoveries on inflated claims, distorting net losses and tail estimates. On the main branch, the catastrophe examples now replicate whole simulated years, including years without losses, to correct overstated annual tail losses. The inflation examples now load scenario data from the installed package. The Proteus Actuarial Library provides 12 tasks for evaluating AI-generated Python models. One asks whether a reinsurance layer is applied to each loss before annual recoveries are aggregated. Reviewers assess whether the code runs, uses supported APIs, produces sound numbers, respects actuarial definitions and preserves the intended dependencies. The project supplies a test protocol without reporting assistant scores."
+      "summary": "GitHub update (2027-01-01 13:09 UTC) — Main keeps events aligned with their simulation draws through copying and calculation, randomizes tied copula ranks so row order cannot introduce dependence, and fixes Frank copula sampling under randomized quasi-Monte Carlo. Fixed-seed outputs can change for affected simulations. The underwriting example now subtracts reinsurance recoveries from gross losses adjusted for inflation. Previously it combined unadjusted gross losses with recoveries on inflated claims, distorting net losses and tail estimates. On the main branch, the catastrophe examples now replicate whole simulated years, including years without losses, to correct overstated annual tail losses. The inflation examples now load scenario data from the installed package. The Proteus Actuarial Library provides 12 tasks for evaluating AI-generated Python models. One asks whether a reinsurance layer is applied to each loss before annual recoveries are aggregated. Reviewers assess whether the code runs, uses supported APIs, produces sound numbers, respects actuarial definitions and preserves the intended dependencies. The project supplies a test protocol without reporting assistant scores."
     },
     {
       "source": "actuarialbench",
@@ -617,7 +636,7 @@
       "observed_on": "2026-12-13",
       "topic": "Research",
       "kind": "Editorial research review",
-      "summary": "GitHub update (2026-12-20 11:05:48 UTC) — The repository now lists the manuscript as “Near-Miss Telematics in Usage-Based Insurance: Risk Prediction, Pricing, and Fairness.” The new title appears in the citation files, and the repository's code, data and reported results are unchanged. Mei and Wang study whether hard braking, acceleration and sharp turns help predict motor claims. On 100,000 synthetic Canadian policies, adding their near-miss index to a Poisson model with traditional factors and driving context raised test Gini from 0.537 to 0.565. On 1,177 real French policies, the available driving scores did not improve cross-validated AUC. Those scores could not reproduce the full index. The authors report submitting the manuscript. Journal publication remains unconfirmed."
+      "summary": "GitHub update (2027-01-01 12:44 UTC) — The revised manuscript adds a fairness-constrained pricing experiment. On the synthetic portfolio, reweighting the near-miss index reduced the largest group loss-ratio gap from 0.357 to 0.197 with other coefficients held fixed. After refitting the frequency model, the gap returned to 0.360. The repository now lists the manuscript as “Near-Miss Telematics in Usage-Based Insurance: Risk Prediction, Pricing, and Fairness.” The new title appears in the citation files. Mei and Wang study whether hard braking, acceleration and sharp turns help predict motor claims. On 100,000 synthetic Canadian policies, adding their near-miss index to a Poisson model with traditional factors and driving context raised test Gini from 0.537 to 0.565. On 1,177 real French policies, the available driving scores did not improve cross-validated AUC. Those scores could not reproduce the full index. The authors report submitting the manuscript. Journal publication remains unconfirmed."
     },
     {
       "source": "mdpi-mathematics",
@@ -867,6 +886,7 @@
   ],
   "quarters": {
     "2026-Q4": [
+      "https://doi.org/10.1017/S1748499526100487",
       "https://github.com/kalai-arasan-g/anam-purification",
       "https://www.soa.org/resources/research-reports/2026/genai-finetuning-governance",
       "https://github.com/casact/team-analyst",

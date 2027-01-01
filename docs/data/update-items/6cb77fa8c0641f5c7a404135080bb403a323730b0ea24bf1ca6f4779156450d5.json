@@ -1,0 +1,10 @@
+{
+  "source": "annals-of-actuarial-science",
+  "title": "How hedging limits affect the valuation of equity-linked life insurance",
+  "url": "https://doi.org/10.1017/S1748499526100487",
+  "observed_on": "2027-01-01",
+  "published_on": "2026-12-29",
+  "topic": "Research",
+  "kind": "Research review",
+  "summary": "Betty Guo and Alexander Melnikov study a policy that pays the higher of a guarantee and the equity value if the insured survives to maturity. In their example, the chance of a hedging shortfall stays at 1%. Cutting the allowed shortfall from 30% to 10% of the strike price raises the minimum survival probability required for fair pricing from 51.96% to 98.13%. In a separate test on one GameStop call, a neural network selects a narrower price range within the market completion model’s no-arbitrage bounds."
+}

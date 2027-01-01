@@ -75,7 +75,7 @@ async function start() {
   const response = await fetch("projects.json", {cache: "no-cache"});
   const data: unknown = await response.json();
   if (!response.ok || !isExcelSnapshot(data) || !data.projects.length) throw new Error("Invalid Excel snapshot");
-  const projects = data.projects;
+  const projects = data.projects.sort((a, b) => Date.parse(b.committed) - Date.parse(a.committed));
   const areas = [...new Set(projects.map(project => project.area))].sort();
   for (const label of areas) area.add(new Option(label, label));
   get("total").textContent = String(projects.length);

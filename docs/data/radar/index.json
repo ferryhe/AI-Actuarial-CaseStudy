@@ -367,6 +367,14 @@
       "url": "https://github.com/dgorissen/pycel",
       "region": "Global",
       "topic": "Tooling"
+    },
+    {
+      "id": "annals-of-actuarial-science",
+      "name": "Annals of Actuarial Science",
+      "kind": "web",
+      "url": "https://www.cambridge.org/core/journals/annals-of-actuarial-science",
+      "region": "Global",
+      "topic": "Research"
     }
   ],
   "quarters": [

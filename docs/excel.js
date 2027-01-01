@@ -63,7 +63,7 @@ async function start() {
     const data = await response.json();
     if (!response.ok || !isExcelSnapshot(data) || !data.projects.length)
         throw new Error("Invalid Excel snapshot");
-    const projects = data.projects;
+    const projects = data.projects.sort((a, b) => Date.parse(b.committed) - Date.parse(a.committed));
     const areas = [...new Set(projects.map(project => project.area))].sort();
     for (const label of areas)
         area.add(new Option(label, label));
