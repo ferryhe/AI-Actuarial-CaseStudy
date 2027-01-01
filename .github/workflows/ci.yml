@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.13", "3.14"]
+    env:
+      UV_PYTHON: ${{ matrix.python }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # The regression tests export pinned revisions with git archive.
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.14.0"
+      - run: uv run --locked --no-dev python -B scripts/apply_editorial_reviews.py --check
+      - run: uv sync --locked
+      - run: uv run --locked python -c "import sys; print(sys.version); assert sys.version.startswith('${{ matrix.python }}.')"
+      - run: uv run --locked ruff check
+      - run: uv run --locked ruff format --check
+      - run: npm ci
+      - run: npm run check:types
+      - run: npm run check:browser
+      - run: uv run --locked npm test
+      - run: uv run --locked playwright install --with-deps chromium
+      - run: uv run --locked npm run test:browser

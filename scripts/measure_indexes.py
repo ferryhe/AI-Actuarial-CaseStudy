@@ -17,15 +17,18 @@ def main():
     search = read(search_path)
     rows = index["events"]
 
-    print(f"Filter {filter_path.name}: {filter_path.stat().st_size:,} bytes, "
-          f"{len(rows):,} rows, {len(index['sources']):,} sources")
-    print(f"Search {search_path.name}: {search_path.stat().st_size:,} bytes, "
-          f"{len(search):,} rows")
+    print(
+        f"Filter {filter_path.name}: {filter_path.stat().st_size:,} bytes, "
+        f"{len(rows):,} rows, {len(index['sources']):,} sources"
+    )
+    print(f"Search {search_path.name}: {search_path.stat().st_size:,} bytes, {len(search):,} rows")
     if not rows:
         raise SystemExit("Cannot simulate growth without at least one filter row.")
 
-    print("Sample: cycle the active filter rows in order, replace each ID with "
-          "SHA-256 of its zero-based decimal position in UTF-8, and copy its search value.")
+    print(
+        "Sample: cycle the active filter rows in order, replace each ID with "
+        "SHA-256 of its zero-based decimal position in UTF-8, and copy its search value."
+    )
     print("Keep the filter metadata, including search_file. Measure uncompressed UTF-8 with final LF.")
     for size in (10_000, 50_000, 100_000):
         filter_rows = []

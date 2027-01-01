@@ -1,12 +1,20 @@
 # Public v1 contract and baseline
 
-From a regular clone with the fixture commits available, use Node.js 22.18 or newer, Python 3.9 or newer, and Git. Set `PYTHON` to the interpreter executable if it is named `python3` on your system.
+Use a full Git clone with the fixture commits available, Node.js 22.18 or newer and uv. Run these commands from the repository root. The default Python is 3.14. CI runs the same tests with Python 3.13 and 3.14.
 
 ```sh
+uv sync --locked
+uv run --locked ruff check
+uv run --locked ruff format --check
 npm ci
 npm run check:types
-npm test
+npm run check:browser
+uv run --locked npm test
 ```
+
+On Windows, use `npm.cmd` in place of `npm` after `uv run --locked`. To test the minimum version, set `UV_PYTHON=3.13` for the commands above and the browser tests, then unset it and run `uv sync --locked` to restore 3.14. Leave `PYTHON` unset unless deliberately overriding the interpreter for the Node tests.
+
+Run `uv run --locked ruff format` to format Python files. Manage development dependencies with `uv add --dev` and commit both `pyproject.toml` and `uv.lock`.
 
 `contracts/v1.ts` exports runtime type guards for unknown JSON and the TypeScript types inferred from those guards. The full feed, filter index, Sources catalog and Radar index require `schema_version: 1`. Individual update details, search maps and quarter arrays inherit v1 from their parent artifact. Their existing file bodies have no version field. Each detail uses its content-addressed filename and each search map uses the filename from the filter index.
 
@@ -47,12 +55,11 @@ python scripts/apply_editorial_reviews.py --check
 After `npm ci`, run `npm run build:browser` to compile `site.ts`, `globe.ts` and the shared v1 guards into the checked-in JavaScript under `docs/`. Run `npm run check:browser` to compare a fresh build with those files byte for byte. The site serves these static modules on GitHub Pages.
 
 ```sh
-python -m pip install playwright==1.59.0
-python -m playwright install chromium
-npm run test:browser
+uv run --locked playwright install chromium
+uv run --locked npm run test:browser
 ```
 
-Run `npm run test:browser -- --channel chrome` if Chrome is already installed. The smoke serves the current static browser assets and pinned public data under `/AI-Actuarial-CaseStudy/`. To replay the original reader, pass `--docs` with the path to the pinned revision's extracted `docs/`. The test covers the four public views, representative legacy links, the globe and filters, and the exact JSON requests for initial Updates, pagination and first search.
+Run `uv run --locked npm run test:browser -- --channel chrome` if Chrome is already installed. The smoke serves the current static browser assets and pinned public data under `/AI-Actuarial-CaseStudy/`. To replay the original reader, pass `--docs` with the path to the pinned revision's extracted `docs/`. The test covers the four public views, representative legacy links, the globe and filters, and the exact JSON requests for initial Updates, pagination and first search.
 
 ## Acceptance inventory
 

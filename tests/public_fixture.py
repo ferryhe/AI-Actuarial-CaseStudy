@@ -10,7 +10,6 @@ import urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-
 REPO = Path(__file__).resolve().parents[1]
 MEASUREMENT_REV = "87949d7e2c0bf844ecac4434c351a5222fdab771"
 
@@ -62,11 +61,19 @@ def main(revision, checkout):
     site = checkout.parent / "AI-Actuarial-CaseStudy"
     docs.rename(site)
     try:
-        preview(site, [
-            "?range=all", "sources/", "radar/", "contributions/",
-            "contributions/two-stage-tabpfn.html", "contributions/non-life-pricing-agent.html",
-            "contributions/review-2026-12-10.md", "contributions/iaa-candidate-entries-2026-12-10.md",
-        ])
+        preview(
+            site,
+            [
+                "?range=all",
+                "sources/",
+                "radar/",
+                "contributions/",
+                "contributions/two-stage-tabpfn.html",
+                "contributions/non-life-pricing-agent.html",
+                "contributions/review-2026-12-10.md",
+                "contributions/iaa-candidate-entries-2026-12-10.md",
+            ],
+        )
     finally:
         site.rename(docs)
     print("R20.2: clean public preview HTTP 200; Python editorial check 26 files, 0 stale.")

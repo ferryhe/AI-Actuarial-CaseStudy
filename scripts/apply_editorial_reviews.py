@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reapply independently reviewed editorial events after the local snapshot build."""
+
 import argparse
 import hashlib
 import json
@@ -42,11 +43,11 @@ def main():
         command.append("--check")
     node_required = "Node.js 22.18 or newer is required. Install it and make sure node is on PATH."
     try:
-        version = subprocess.run(["node", "--version"], capture_output=True, text=True)
+        version = subprocess.run(["node", "--version"], check=False, capture_output=True, text=True)
         match = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", version.stdout.strip())
         if version.returncode or not match or tuple(map(int, match.groups())) < (22, 18, 0):
             raise SystemExit(node_required)
-        status = subprocess.run(command).returncode
+        status = subprocess.run(command, check=False).returncode
     except OSError as error:
         raise SystemExit(f"{node_required} {error}") from None
     return 128 - status if status < 0 else status

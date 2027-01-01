@@ -1,17 +1,17 @@
 """Exercise the public snapshot in Chromium at the GitHub Pages project path."""
 
 import argparse
+import json
+import re
+import tarfile
 from collections import Counter
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
-import json
 from pathlib import Path
-import re
 from shutil import copytree, ignore_patterns
-import tarfile
 from tempfile import TemporaryDirectory
 from threading import Thread
 from urllib.parse import parse_qs, urlsplit
@@ -19,14 +19,13 @@ from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import expect, sync_playwright
 from public_fixture import git
 
-
 PROJECT = "/AI-Actuarial-CaseStudy/"
 FIXTURE = "8a366bacd61673a6503f5efdddc5d7e2c0ed7c0b"
 CAPTION = "#period-caption"
 RESULTS = "#results"
 PAGE_ERROR = "This page could not be loaded. Reload the site to try again."
 UNAVAILABLE_STATUS = "Collection status unavailable in this snapshot."
-FIXED_TIME = datetime(2026, 12, 12, 15, tzinfo=timezone.utc)
+FIXED_TIME = datetime(2026, 12, 12, 15, tzinfo=UTC)
 
 
 class ProjectServer(ThreadingHTTPServer):
@@ -42,7 +41,7 @@ class ProjectHandler(SimpleHTTPRequestHandler):
         return super().send_head()
 
     def translate_path(self, path):
-        return super().translate_path(path[len(PROJECT) - 1:])
+        return super().translate_path(path[len(PROJECT) - 1 :])
 
     def copyfile(self, source, outputfile):
         try:
@@ -74,8 +73,9 @@ def preview_docs(explicit):
 
 @contextmanager
 def fresh_page(browser, base, width=1440, height=940, touch=False, javascript=True):
-    page = browser.new_page(viewport={"width": width, "height": height},
-                            is_mobile=touch, has_touch=touch, java_script_enabled=javascript)
+    page = browser.new_page(
+        viewport={"width": width, "height": height}, is_mobile=touch, has_touch=touch, java_script_enabled=javascript
+    )
     page.set_default_timeout(8000)
     page.clock.set_fixed_time(FIXED_TIME)
     requests, errors = [], []
@@ -102,7 +102,7 @@ def details(rows):
 
 
 def requests_for(requests, suffix):
-    return [path[len(PROJECT):] for url in requests if (path := urlsplit(url).path).endswith(suffix)]
+    return [path[len(PROJECT) :] for url in requests if (path := urlsplit(url).path).endswith(suffix)]
 
 
 def check_json_requests(requests, expected):
@@ -123,7 +123,9 @@ def check_updates_jump(browser, base, docs, rows):
     all_dates = base + "?range=all"
     matching_url = all_dates + "&q=zero-inflated+counts"
     empty_url = all_dates + "&q=no+matches+for+these+words"
-    matches = [row for row in rows if read_json(docs, detail(row))["title"] == "Two-Stage TabPFN for Zero-Inflated Counts"]
+    matches = [
+        row for row in rows if read_json(docs, detail(row))["title"] == "Two-Stage TabPFN for Zero-Inflated Counts"
+    ]
     assert len(matches) == 1
 
     for width, height in [(1440, 940), (390, 844), (360, 800)]:
@@ -202,7 +204,9 @@ def check_updates_jump(browser, base, docs, rows):
         assert page.url == matching_url + "#updates"
         expect(page.locator("#stream-title")).to_be_in_viewport(ratio=1)
         expect(page.get_by_role("link", name="public feed")).to_be_in_viewport()
-    print("R21.1–R21.5: mobile and keyboard jumps, pinned pagination and filters, zero JSON on jumps, native links, and no overflow.")
+    print(
+        "R21.1–R21.5: mobile and keyboard jumps, pinned pagination and filters, zero JSON on jumps, native links, and no overflow."
+    )
 
 
 def check_no_overflow(page):
@@ -236,7 +240,9 @@ def check_calendar(browser, base, docs, rows):
         page.locator("#topic").select_option("Research")
         check_update_cards(page, docs, [row for row in rows if row["topic"] == "Research"])
         assert parse_qs(urlsplit(page.url).query) == {
-            "view": ["weekly"], "period": ["2026-12-07"], "topic": ["Research"],
+            "view": ["weekly"],
+            "period": ["2026-12-07"],
+            "topic": ["Research"],
         }
 
         start = len(requests)
@@ -261,7 +267,13 @@ def check_updates(browser, base, docs, index, legacy):
     rows = index["events"]
     sources = {source["id"]: source for source in index["sources"]}
     countries = [sources[row["source"]].get("country") for row in rows]
-    assert (len(sources), len(rows), countries.count(None), countries.count("US"), countries.count("GB")) == (25, 23, 5, 7, 4)
+    assert (len(sources), len(rows), countries.count(None), countries.count("US"), countries.count("GB")) == (
+        25,
+        23,
+        5,
+        7,
+        4,
+    )
     with fresh_page(browser, base) as (page, requests):
         page.goto(base + "?range=all")
         expect(page.locator(CAPTION)).to_have_text("All dates · 23 updates")
@@ -282,13 +294,17 @@ def check_updates(browser, base, docs, index, legacy):
         first = ["data/update-index.json", "data/country-boundaries.json", *details(rows[:15])]
         check_json_requests(requests, first)
         assert set(requests_for(requests, ".js")) >= {
-            "site.js", "globe.js", "vendor/d3-array.v3.min.js", "vendor/d3-geo.v3.min.js",
+            "site.js",
+            "globe.js",
+            "vendor/d3-array.v3.min.js",
+            "vendor/d3-geo.v3.min.js",
         }
         page.keyboard.press("Tab")
         expect(page.get_by_role("link", name="Skip to results")).to_be_focused()
         if not legacy:
             expect(page.get_by_role("link", name="Open AI Climate Monitor")).to_have_attribute(
-                "href", "https://ferryhe.github.io/AI-climate-monitor/")
+                "href", "https://ferryhe.github.io/AI-climate-monitor/"
+            )
             page.get_by_role("button", name="Switch to dark mode").click()
             expect(page.locator("#ocean stop").first).to_have_css("stop-color", "rgb(40, 81, 106)")
             page.get_by_role("button", name="Switch to light mode").click()
@@ -306,7 +322,9 @@ def check_updates(browser, base, docs, index, legacy):
         start = len(requests)
         search = page.get_by_role("searchbox", name="Search")
         search.fill("zero-inflated counts")
-        matches = [row for row in rows if read_json(docs, detail(row))["title"] == "Two-Stage TabPFN for Zero-Inflated Counts"]
+        matches = [
+            row for row in rows if read_json(docs, detail(row))["title"] == "Two-Stage TabPFN for Zero-Inflated Counts"
+        ]
         assert len(matches) == 1
         check_update_cards(page, docs, matches)
         expect(page.locator(RESULTS + " article .meta")).to_contain_text("Source date: Nov 23, 2026")
@@ -314,7 +332,9 @@ def check_updates(browser, base, docs, index, legacy):
 
         start = len(requests)
         page.get_by_role("link", name="Browse source directory").click()
-        expect(page.locator(CAPTION)).to_have_text("Public sources · 0 sources" if legacy else "Public sources · 25 sources")
+        expect(page.locator(CAPTION)).to_have_text(
+            "Public sources · 0 sources" if legacy else "Public sources · 25 sources"
+        )
         assert parse_qs(urlsplit(page.url).query) == ({"q": ["zero-inflated counts"]} if legacy else {})
         if not legacy:
             catalog = read_json(docs, "data/sources.json")["sources"]
@@ -377,7 +397,9 @@ def check_updates(browser, base, docs, index, legacy):
         expect(unclassified).to_have_attribute("aria-pressed", "true")
         expect(page.locator("#region")).to_have_value("Global")
         assert parse_qs(urlsplit(page.url).query) == {
-            "range": ["all"], "country": ["unclassified"], "region": ["Global"],
+            "range": ["all"],
+            "country": ["unclassified"],
+            "region": ["Global"],
         }
         check_update_cards(page, docs, [row for row in global_rows if not sources[row["source"]].get("country")])
         if not legacy:
@@ -400,7 +422,9 @@ def check_updates(browser, base, docs, index, legacy):
             page.get_by_role("link", name="Browse source directory").click()
             expect(page.locator(CAPTION)).to_have_text("Public sources · 25 sources")
             assert not urlsplit(page.url).query
-    print("R12.3, R18 and R21 desktop subsets: ordered cards, country counts, redirects, globe pointer and keyboard, and focus.")
+    print(
+        "R12.3, R18 and R21 desktop subsets: ordered cards, country counts, redirects, globe pointer and keyboard, and focus."
+    )
     print("R22.2: exact 15 + 8 detail URLs, one named search plus its matching detail, no other JSON.")
 
 
@@ -412,9 +436,12 @@ def check_standalone(browser, base, docs):
         for number in range(3):
             if number:
                 page.get_by_role("button", name="Next", exact=True).click()
-            check_cards(page, [source["url"] for source in catalog[number * 12:(number + 1) * 12]])
+            check_cards(page, [source["url"] for source in catalog[number * 12 : (number + 1) * 12]])
         check_json_requests(requests, ["data/sources.json"])
-        assert [js for js in requests_for(requests, ".js") if js != "theme.js"] in (["site.js"], ["site.js", "contracts/v1.js"])
+        assert [js for js in requests_for(requests, ".js") if js != "theme.js"] in (
+            ["site.js"],
+            ["site.js", "contracts/v1.js"],
+        )
 
         for query, field, value, source_id in [
             ("q=IFoA+Tabular", "#search", "IFoA Tabular", "ifoa-actuarial-tabpfn"),
@@ -435,7 +462,11 @@ def check_standalone(browser, base, docs):
         page.locator("#region").select_option("Europe")
         page.get_by_role("searchbox", name="Search").fill("IFoA Tabular")
         check_cards(page, [source["url"] for source in catalog if source.get("country") == "GB"])
-        assert parse_qs(urlsplit(page.url).query) == {"topic": ["Research"], "region": ["Europe"], "q": ["IFoA Tabular"]}
+        assert parse_qs(urlsplit(page.url).query) == {
+            "topic": ["Research"],
+            "region": ["Europe"],
+            "q": ["IFoA Tabular"],
+        }
         check_json_requests(requests[start:], ["data/sources.json"])
         start = len(requests)
         page.reload()
@@ -459,8 +490,14 @@ def check_standalone(browser, base, docs):
                 with page.expect_download() as downloaded:
                     download_link.click()
                 assert downloaded.value.path().read_bytes() == (docs / markdown).read_bytes()
-        check_json_requests(requests, ["data/radar/index.json", "data/radar/2026-Q4.json", "data/radar/2026-Q3.json", "data/radar/2026-Q2.json"])
-        assert [js for js in requests_for(requests, ".js") if js != "theme.js"] in (["site.js"], ["site.js", "contracts/v1.js"])
+        check_json_requests(
+            requests,
+            ["data/radar/index.json", "data/radar/2026-Q4.json", "data/radar/2026-Q3.json", "data/radar/2026-Q2.json"],
+        )
+        assert [js for js in requests_for(requests, ".js") if js != "theme.js"] in (
+            ["site.js"],
+            ["site.js", "contracts/v1.js"],
+        )
 
         start = len(requests)
         page.goto(base + "?view=radar&period=2026-Q2#updates")
@@ -471,7 +508,9 @@ def check_standalone(browser, base, docs):
         page.get_by_role("searchbox", name="Search").fill("No match for these words")
         expect(page.locator(RESULTS)).to_have_text("No matches for these filters.")
         check_json_requests(requests[start:], ["data/radar/index.json", "data/radar/2026-Q2.json"])
-    print("R13.2–3 and R22.3 browser subsets: independent Sources/Radar requests and selected Q2/Q3/Q4 counts of 1/2/7.")
+    print(
+        "R13.2–3 and R22.3 browser subsets: independent Sources/Radar requests and selected Q2/Q3/Q4 counts of 1/2/7."
+    )
 
 
 def check_excel(browser, base, docs):
@@ -486,8 +525,11 @@ def check_excel(browser, base, docs):
         page.locator("#search").fill("excel-TWIN")
         expect(cards).to_have_count(1)
         check_json_requests(requests, ["excel/projects.json"])
-        review = {**feed["events"][0], "url": "https://github.com/d0m3n1c0x/excel-twin/pull/7",
-                  "title": "Reconciliation checks"}
+        review = {
+            **feed["events"][0],
+            "url": "https://github.com/d0m3n1c0x/excel-twin/pull/7",
+            "title": "Reconciliation checks",
+        }
         page.route(base + "data/updates.json", lambda route: route.fulfill(json={**feed, "events": [review]}))
         page.locator("#activity").click()
         expect(cards.filter(has_text="Monitor review")).to_have_count(1)
@@ -511,11 +553,17 @@ def check_proposals(browser, base):
     with fresh_page(browser, base) as (page, requests):
         page.goto(base + "contributions/")
         nav = page.get_by_role("navigation", name="Site navigation")
-        for label, path in [("Updates", base), ("Sources", base + "sources/"),
-                            ("Quarterly Radar", base + "radar/"), ("IAA Proposals", base + "contributions/")]:
+        for label, path in [
+            ("Updates", base),
+            ("Sources", base + "sources/"),
+            ("Quarterly Radar", base + "radar/"),
+            ("IAA Proposals", base + "contributions/"),
+        ]:
             assert nav.get_by_role("link", name=label, exact=True).evaluate("(link) => link.href") == path
-        for title, slug in [("Two-Stage TabPFN for Zero-Inflated Counts", "two-stage-tabpfn"),
-                            ("Non-Life Pricing Agent", "non-life-pricing-agent")]:
+        for title, slug in [
+            ("Two-Stage TabPFN for Zero-Inflated Counts", "two-stage-tabpfn"),
+            ("Non-Life Pricing Agent", "non-life-pricing-agent"),
+        ]:
             page.get_by_role("link", name=re.compile(title)).click()
             expect(page).to_have_url(base + "contributions/" + slug + ".html")
             expect(page.get_by_role("heading", level=1)).to_contain_text(title)
@@ -529,13 +577,18 @@ def check_proposals(browser, base):
     print("R10.3 and R20.1 browser subsets: all four navigation links, two proposals, return links and Markdown.")
 
 
+def respond(**response):
+    # Playwright passes the request as a second argument to multi-parameter handlers.
+    return lambda route: route.fulfill(**response)
+
+
 def check_detail_failures(browser, base, docs, index, legacy):
     rows = index["events"]
     initial = ["data/update-index.json", "data/country-boundaries.json", *details(rows[:15])]
     if legacy:
         for status, body in [(404, ""), (200, "{"), (200, "{}")]:
             with fresh_page(browser, base) as (page, requests):
-                page.route(base + detail(rows[0]), lambda route: route.fulfill(status=status, body=body))
+                page.route(base + detail(rows[0]), respond(status=status, body=body))
                 page.goto(base + "?range=all")
                 expect(page.locator(RESULTS)).to_have_text(PAGE_ERROR)
                 check_cards(page, [])
@@ -546,24 +599,31 @@ def check_detail_failures(browser, base, docs, index, legacy):
         return
 
     for label, position, status, body in [
-        ("404", 0, 404, ""), ("malformed JSON", 5, 200, "{"), ("empty object", 5, 200, "{}"),
+        ("404", 0, 404, ""),
+        ("malformed JSON", 5, 200, "{"),
+        ("empty object", 5, 200, "{}"),
     ]:
         with fresh_page(browser, base) as (page, requests):
-            page.route(base + detail(rows[position]), lambda route: route.fulfill(status=status, body=body))
+            page.route(base + detail(rows[position]), respond(status=status, body=body))
             page.goto(base + "?range=all")
             check_failed_slot(page, docs, rows, position)
             check_json_requests(requests, initial)
-            print(f"R19.1/R19.4 {label}: 15 detail requests, 14 ordered cards, retry at slot {position + 1}, and Globe total 23.")
+            print(
+                f"R19.1/R19.4 {label}: 15 detail requests, 14 ordered cards, retry at slot {position + 1}, and Globe total 23."
+            )
 
     position = 5
     original = read_json(docs, detail(rows[position]))
     other_source = next(source["id"] for source in index["sources"] if source["id"] != original["source"])
     other_topic = next(topic for topic in index["topics"] if topic != original["topic"])
     for field, value in [
-        ("source", "missing-source"), ("source", other_source), ("topic", other_topic), ("observed_on", "2025-01-01"),
+        ("source", "missing-source"),
+        ("source", other_source),
+        ("topic", other_topic),
+        ("observed_on", "2025-01-01"),
     ]:
         with fresh_page(browser, base) as (page, requests):
-            page.route(base + detail(rows[position]), lambda route: route.fulfill(json={**original, field: value}))
+            page.route(base + detail(rows[position]), respond(json={**original, field: value}))
             page.goto(base + "?range=all")
             check_failed_slot(page, docs, rows, position)
             check_json_requests(requests, initial)
@@ -580,7 +640,9 @@ def check_detail_failures(browser, base, docs, index, legacy):
         page.goto(base + "?range=all")
         check_failed_slot(page, docs, rows, position)
         check_json_requests(requests, initial)
-    print("R19.1: unknown and different sources, mismatched topic and date, and a per-card DOM render error each isolated one slot.")
+    print(
+        "R19.1: unknown and different sources, mismatched topic and date, and a per-card DOM render error each isolated one slot."
+    )
 
     with fresh_page(browser, base) as (page, requests):
         target = base + detail(rows[position])
@@ -607,11 +669,15 @@ def check_detail_failures(browser, base, docs, index, legacy):
         expect(page.get_by_role("button", name=re.compile("^Retry update "))).to_have_count(0)
         check_json_requests(requests[start:], [detail(rows[position])])
         expect(page.locator("#location-count")).to_have_text("23")
-    print("R19.2/R19.4: two retry attempts each made one original-ID request; duplicate clicks made zero, and recovery restored all 15 links in order.")
+    print(
+        "R19.2/R19.4: two retry attempts each made one original-ID request; duplicate clicks made zero, and recovery restored all 15 links in order."
+    )
 
     with fresh_page(browser, base) as (page, requests):
-        page.route(re.compile(re.escape(base + "data/update-items/") + r"[a-f0-9]{64}\.json$"),
-                   lambda route: route.fulfill(status=404))
+        page.route(
+            re.compile(re.escape(base + "data/update-items/") + r"[a-f0-9]{64}\.json$"),
+            lambda route: route.fulfill(status=404),
+        )
         page.goto(base + "?range=all")
         expect(page.get_by_role("button", name=re.compile("^Retry update "))).to_have_count(15)
         expect(page.get_by_role("heading", name=re.compile(r"^Update \d+ could not be loaded\.$"))).to_have_count(15)
@@ -623,7 +689,9 @@ def check_detail_failures(browser, base, docs, index, legacy):
     print("R19.2: all 15 failures show their own explanation and retry; pagination and 23 matches remain visible.")
 
     with fresh_page(browser, base) as (page, requests):
-        matching = [row for row in rows if read_json(docs, detail(row))["title"] == "Two-Stage TabPFN for Zero-Inflated Counts"]
+        matching = [
+            row for row in rows if read_json(docs, detail(row))["title"] == "Two-Stage TabPFN for Zero-Inflated Counts"
+        ]
         assert len(matching) == 1
         page.route(base + detail(matching[0]), lambda route: route.fulfill(status=404))
         page.goto(base + "?range=all&q=zero-inflated+counts")
@@ -642,7 +710,7 @@ def check_failed_slot(page, docs, rows, position):
     retry = slot.get_by_role("button", name=f"Retry update {position + 1}")
     expect(retry).to_be_visible()
     expect(page.locator(RESULTS + " article")).to_have_count(15)
-    check_update_cards(page, docs, rows[:position] + rows[position + 1:15])
+    check_update_cards(page, docs, rows[:position] + rows[position + 1 : 15])
     expect(page.locator(CAPTION)).to_have_text("All dates · 23 updates")
     expect(page.locator("#location-count")).to_have_text("23")
     expect(page.locator("#coverage-caption")).to_have_text("18 of 23 updates assigned to a country or region")
@@ -672,7 +740,9 @@ def check_detail_identity(browser, base, docs, index):
         check_update_cards(page, docs, rows[:15])
         expect(page.get_by_role("button", name="Retry update 1")).to_have_count(0)
         check_json_requests(requests[start:], [detail(first)])
-    print("R19.1/R19.4: a different detail with identical index fields leaves one failed slot; one retry accepts the original CRLF body and restores 15 ordered links.")
+    print(
+        "R19.1/R19.4: a different detail with identical index fields leaves one failed slot; one retry accepts the original CRLF body and restores 15 ordered links."
+    )
 
 
 def hold_detail_response(page, target, attempt):
@@ -719,7 +789,9 @@ def check_detail_races(browser, base, docs, index):
         expect(page.locator("#page-status")).to_have_text("Page 2 of 2")
         expect(page.locator(RESULTS + " button")).to_have_count(0)
         check_json_requests(requests[start:], details(rows[15:]))
-    print("R19.3/R19.4: page 1's delayed 404 arrived after abort; page 2 kept 8 ordered cards and made exactly 8 detail requests.")
+    print(
+        "R19.3/R19.4: page 1's delayed 404 arrived after abort; page 2 kept 8 ordered cards and made exactly 8 detail requests."
+    )
 
     for response_status in (200, 404):
         with fresh_page(browser, base) as (page, requests):
@@ -736,7 +808,11 @@ def check_detail_races(browser, base, docs, index):
             start = len(requests)
             if response_status == 200:
                 page.get_by_role("searchbox", name="Search").fill("zero-inflated counts")
-                matching = [row for row in rows if read_json(docs, detail(row))["title"] == "Two-Stage TabPFN for Zero-Inflated Counts"]
+                matching = [
+                    row
+                    for row in rows
+                    if read_json(docs, detail(row))["title"] == "Two-Stage TabPFN for Zero-Inflated Counts"
+                ]
                 expected_requests = ["data/update-items/" + index["search_file"], *details(matching)]
             else:
                 topic = next(row["topic"] for row in rows if row["topic"] != rows[position]["topic"])
@@ -750,7 +826,9 @@ def check_detail_races(browser, base, docs, index):
             check_update_cards(page, docs, matching)
             expect(page.locator(RESULTS + " button")).to_have_count(0)
             check_json_requests(requests[start:], expected_requests)
-    print("R19.3/R19.4: delayed retry 200 and 404 arrived after abort; the current named-search and topic results and exact requests stayed intact.")
+    print(
+        "R19.3/R19.4: delayed retry 200 and 404 arrived after abort; the current named-search and topic results and exact requests stayed intact."
+    )
 
 
 def check_failures(browser, base, docs, index):
@@ -764,7 +842,10 @@ def check_failures(browser, base, docs, index):
         expect(page.locator(RESULTS)).to_have_text("Reload the page to try again.")
 
     with fresh_page(browser, base) as (page, _):
-        page.route(base + "data/country-boundaries.json", lambda route: route.fulfill(json={"type": "FeatureCollection", "features": []}))
+        page.route(
+            base + "data/country-boundaries.json",
+            lambda route: route.fulfill(json={"type": "FeatureCollection", "features": []}),
+        )
         page.goto(base + "?range=all")
         check_update_cards(page, docs, rows[:15])
         expect(page.locator("#map-error")).not_to_have_attribute("hidden", "")
@@ -807,19 +888,26 @@ def check_status(browser, base, index, legacy):
     for metadata, status in [
         ({}, UNAVAILABLE_STATUS),
         ({"last_run": None, "last_attempt": None}, UNAVAILABLE_STATUS),
-        ({"last_run": success}, f"Last recorded run with successful checks · {eastern_date} · 25 of 25 checks succeeded."),
+        (
+            {"last_run": success},
+            f"Last recorded run with successful checks · {eastern_date} · 25 of 25 checks succeeded.",
+        ),
         ({"last_run": None, "last_attempt": failed}, failed_status),
-        ({"last_run": success, "last_attempt": failed},
-         f"{failed_status} Previous recorded run with successful checks · {eastern_date} · 25 of 25 checks succeeded."),
+        (
+            {"last_run": success, "last_attempt": failed},
+            f"{failed_status} Previous recorded run with successful checks · {eastern_date} · 25 of 25 checks succeeded.",
+        ),
         ({"last_run": partial_run, "last_attempt": partial_run}, f"{attempt_status} · 20 of 25 checks succeeded."),
         ({"last_run": success, "last_attempt": success}, success_status),
         ({"last_run": success, "last_attempt": equivalent_success}, success_status),
     ]:
         with fresh_page(browser, base) as (page, _):
-            page.route(base + "data/update-index.json", lambda route: route.fulfill(json={**public_index, **metadata}))
+            page.route(base + "data/update-index.json", respond(json={**public_index, **metadata}))
             page.goto(base + "?range=today")
             expect(page.locator("#snapshot-status")).to_have_text(status)
-    print("R15.1–2 and R15.4 browser: original v1, omitted and null metadata, failed and partial attempts, equal instants and Eastern dates.")
+    print(
+        "R15.1–2 and R15.4 browser: original v1, omitted and null metadata, failed and partial attempts, equal instants and Eastern dates."
+    )
 
 
 def smoke(docs, channel, legacy):
@@ -861,7 +949,9 @@ def main():
     parser.add_argument("--docs", type=Path, help="Use an existing static tree of the same fixture for legacy parity.")
     args = parser.parse_args()
     with preview_docs(args.docs) as docs:
-        legacy = args.docs is not None and (docs / "site.js").read_bytes().replace(b"\r\n", b"\n") == git("show", f"{FIXTURE}:docs/site.js").replace(b"\r\n", b"\n")
+        legacy = args.docs is not None and (docs / "site.js").read_bytes().replace(b"\r\n", b"\n") == git(
+            "show", f"{FIXTURE}:docs/site.js"
+        ).replace(b"\r\n", b"\n")
         smoke(docs, args.channel, legacy)
 
 
