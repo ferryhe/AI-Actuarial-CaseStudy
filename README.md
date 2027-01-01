@@ -29,6 +29,18 @@ node scripts/preview.ts
 
 Open http://127.0.0.1:8765/ for the preview. If that port is busy, run `node scripts/preview.ts 0` and open the printed URL. The check is read-only. GitHub Pages serves the static files under `docs/`. See the [test guide](tests/README.md) for the Node.js matrix, Playwright tests and index measurements.
 
+## Versions and dependencies
+
+| Tool | Version | Use |
+| --- | --- | --- |
+| Node.js | 26.15.1 in [`.nvmrc`](.nvmrc) | Development. CI also tests the minimum 22.18.0 and the 24.x line. |
+| npm | 12.2.3 on Node.js 26 | Install from [the lockfile](package-lock.json) with `npm ci`. Compatibility jobs use the npm bundled with Node.js. |
+| TypeScript / @types/node | 7.1.2 / 22.20.8 | Compile the site and check scripts against the oldest supported Node.js major. |
+| Playwright | 1.66.1 | Test in headless Chromium on CI or reuse installed Chrome with `npm run test:browser -- --channel chrome`. |
+| d3-array / d3-geo | 3.2.5 / 3.1.2 | Render the globe from local scripts. The browser build copies both scripts and their licenses to [`docs/vendor/`](docs/vendor/). |
+
+Use a full Git checkout and tar for the historical tests. Run `npm run build:browser` after changing browser sources or D3, then `npm run check:browser` to verify the published files. The site needs no package registry or CDN at runtime.
+
 ## Maintainer regeneration and editorial reviews
 
 Publish a discovery in Updates before adding its IAA proposal. Confirm the original URL on the live feed, including for manually reviewed papers. Reuse an existing update when it already covers the same resource. In `docs/contributions/approved-brief.md`, put the original link first and the proposal detail link on the same line. The publisher checks that the original URL matches an update. Dated Markdown archives are exempt.

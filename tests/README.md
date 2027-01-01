@@ -1,6 +1,6 @@
 # Public v1 contract and baseline
 
-Use a full Git clone with the fixture commits available, Git, tar and Node.js 22.18 or newer. CI runs the same tests on Node.js 22.18.0 and 24. Run these commands from the repository root.
+Use a full Git clone with the fixture commits available, Git, tar and Node.js 22.18 or newer. CI runs the same tests on Node.js 22.18.0, 24.x and the [development version](../.nvmrc). See [versions and dependencies](../README.md#versions-and-dependencies). Run these commands from the repository root.
 
 ```sh
 npm ci
@@ -36,10 +36,10 @@ The current publisher also checks and restores the approved section of `docs/dat
 
 ## Building and testing the browser
 
-After `npm ci`, run `npm run build:browser` to compile `site.ts`, `globe.ts` and the shared v1 guards into the checked-in JavaScript under `docs/`. Run `npm run check:browser` to compare a fresh build with those files byte for byte. The site serves these static modules on GitHub Pages.
+After `npm ci`, run `npm run build:browser` to compile the site, Excel directory, theme, globe and shared v1 guards and copy the locked D3 scripts and licenses into `docs/`. Run `npm run check:browser` to compare a fresh build with those files byte for byte. The site serves these static modules on GitHub Pages.
 
 ```sh
-npx playwright install chromium
+npx playwright install --only-shell chromium
 npm run test:browser
 ```
 

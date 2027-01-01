@@ -2,10 +2,11 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "target": "ES2023",
+    "types": [],
     "rootDir": ".",
     "newLine": "lf",
     "noEmit": false,
     "allowImportingTsExtensions": false
   },
-  "include": ["site.ts", "excel.ts", "theme.ts", "globe.ts", "contracts/v1.ts"]
+  "include": ["site.ts", "excel.ts", "theme.ts", "globe.ts", "vendor.d.ts", "contracts/v1.ts"]
 }
