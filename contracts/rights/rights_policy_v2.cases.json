@@ -3,6 +3,7 @@
   "fixture": "rights_policy_v2.example.json",
   "instructions": [
     "Synthetic independent cases. Replace top-level defaults with each case's overrides. An operation identifies the requested purpose and action. Apply matching test audience, channel and target; do not inherit the example title's approval.",
+    "For first_request=true start with a fresh URL or attachment, no target-version evidence, no prior rights_review and no target finding. Use only the existing entry scope and known parent controls. No version-level decision is created before the response. For post-acquisition cases the example defines the record shape; existing decisions are not implied by the fixture unless the case says so.",
     "Each input is a distinct source component. The web component uses the sample evidence. The optional pdf has independent evidence and defaults to not_found. actual_inputs defaults to inputs. An incomplete required check is at collection time, before any review.",
     "review_override and evidence_override mutate the existing automatic review or its bound evidence without recomputing the other. current_finding denotes a new observation evaluated before any automatic review. The found cases use an attribution condition.",
     "expected.result is a test outcome, not a new decision enum. site_scope_only creates no version-level allow. reject_record does not issue or use an automatic decision. unchecked is a collection finding. pending and deny prevent the operation. conditional requires the specified condition and all other checks.",
@@ -160,17 +161,43 @@
     },
     {
       "id": "outside_first_access",
-      "overrides": {"operation":"access.read_page","first_request":true,"entry_in_scope":false},
+      "overrides": {
+        "operation": "access.read_page",
+        "first_request": true,
+        "entry_in_scope": false,
+        "current_finding": null,
+        "required_check": null,
+        "inputs": [],
+        "target_evidence": null,
+        "prior_reviews": []
+      },
       "expected": {"result":"site_scope_only","execute":false}
     },
     {
       "id": "in_scope_first_access",
-      "overrides": {"operation":"access.read_page","first_request":true},
+      "overrides": {
+        "operation": "access.read_page",
+        "first_request": true,
+        "current_finding": null,
+        "required_check": null,
+        "inputs": [],
+        "target_evidence": null,
+        "prior_reviews": []
+      },
       "expected": {"result":"site_scope_only","execute":true}
     },
     {
       "id": "new_file_no_scope",
-      "overrides": {"operation":"access.fetch_file","first_request":true,"entry_in_scope":false},
+      "overrides": {
+        "operation": "access.fetch_file",
+        "first_request": true,
+        "entry_in_scope": false,
+        "current_finding": null,
+        "required_check": null,
+        "inputs": [],
+        "target_evidence": null,
+        "prior_reviews": []
+      },
       "expected": {"result":"site_scope_only","execute":false}
     },
     {
